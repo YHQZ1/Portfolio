@@ -59,10 +59,13 @@ const SETTLE_MIN_MS = 120;
 const SETTLE_MAX_MS = 1800;
 
 // The vendored implementation is the swarm engine in every environment.
-const originalEngine = import.meta.glob<string>("../../vendor/swarm-rebuild.js", {
-  query: "?raw",
-  import: "default",
-});
+const originalEngine = import.meta.glob<string>(
+  "../../vendor/swarm-rebuild.js",
+  {
+    query: "?raw",
+    import: "default",
+  }
+);
 const loadOriginal: (() => Promise<string>) | undefined =
   Object.values(originalEngine)[0];
 
