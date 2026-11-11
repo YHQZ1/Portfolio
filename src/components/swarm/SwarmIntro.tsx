@@ -8,25 +8,53 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
-import { collectTasks } from "./collect";
-import { startSwarm, type Swarm } from "./engine";
-import { useSound } from "../../context/useSound";
 import { playSound } from "../../lib/sounds";
 import { setSwarmActive } from "./swarmActivity";
 import "./swarm.css";
 
-/**
+/*
+ * The page build is Swarm Rebuild by Dhvanil Patel (a tribute to Swarm by
+ * Joel Califa), vendored at src/vendor/swarm-rebuild.js and used with
+ * permission. This component is the site's side of it: the BUILD screen, the
+ * hand-off into the engine, and rebuilding pages as you navigate.
+ *
  * gate     the BUILD button, shown on every fresh load of any page
  * cover    a plain blank screen while a newly navigated page finishes rendering
- * handoff  a solid blank screen held until the original engine's own blank
- *          background is fully up (so the page never shows through)
- * building agents are drawing the page
- * off      page is fully built
+ * handoff  a solid blank screen held until the engine's own blank background
+ *          is fully up (so the page never shows through)
+ * off      the engine has taken over, or the page needs no build
  */
-type Phase = "gate" | "cover" | "handoff" | "building" | "off";
+type Phase = "gate" | "cover" | "handoff" | "off";
 
-/** Resolves once the original engine's blank background is fully opaque. */
-function originalBackdropReady(timeoutMs = 2500): Promise<void> {
+/** After navigating inside the app, build the new page automatically. */
+const BUILD_ON_NAVIGATION = true;
+
+/*
+ * Pages already built in this visit. Each page gets its build once; coming
+ * back to it shows the page instantly. Kept in memory only, so a reload
+ * starts over with the BUILD screen.
+ */
+const builtThisSession = new Set<string>();
+
+const SETTLE_FRAMES = 4;
+const SETTLE_MIN_MS = 120;
+const SETTLE_MAX_MS = 1800;
+
+// The engine's source, loaded as its own chunk the first time it is needed.
+const loadEngine = () =>
+  import("../../vendor/swarm-rebuild.js?raw").then((m) => m.default);
+
+interface EngineApi {
+  start: () => void;
+  stop: (reveal: boolean) => void;
+  app: unknown;
+}
+
+const engineApi = () =>
+  (window as unknown as { __swarmRebuild?: EngineApi }).__swarmRebuild;
+
+/** Resolves once the engine's blank background is fully opaque. */
+function engineBackdropReady(timeoutMs = 2500): Promise<void> {
   const startedAt = performance.now();
   return new Promise((resolve) => {
     const check = () => {
@@ -44,47 +72,13 @@ function originalBackdropReady(timeoutMs = 2500): Promise<void> {
   });
 }
 
-/** After navigating inside the app, build the new page automatically. */
-const BUILD_ON_NAVIGATION = true;
-
-/*
- * Pages already built in this visit. Each page gets its build once; coming
- * back to it shows the page instantly. Kept in memory only, so a reload
- * starts over with the BUILD screen.
- */
-const builtThisSession = new Set<string>();
-
-const SETTLE_FRAMES = 4;
-const SETTLE_MIN_MS = 120;
-const SETTLE_MAX_MS = 1800;
-
-// The vendored implementation is the swarm engine in every environment.
-const originalEngine = import.meta.glob<string>(
-  "../../vendor/swarm-rebuild.js",
-  {
-    query: "?raw",
-    import: "default",
-  }
-);
-const loadOriginal: (() => Promise<string>) | undefined =
-  Object.values(originalEngine)[0];
-
-interface OriginalSwarm {
-  start: () => void;
-  stop: (reveal: boolean) => void;
-  app: unknown;
-}
-
-const originalSwarm = () =>
-  (window as unknown as { __swarmRebuild?: OriginalSwarm }).__swarmRebuild;
-
 /*
  * The engine draws in a <swarm-rebuild> element on <html>. It counts as on
  * screen from just before it starts (so its snapshot of the navbar already
  * shows controls that sit the build out) until that element is removed.
  */
 let watchingHost = false;
-function trackOriginalOnScreen() {
+function trackEngineOnScreen() {
   if (watchingHost) return;
   watchingHost = true;
   new MutationObserver(() => {
@@ -92,9 +86,9 @@ function trackOriginalOnScreen() {
   }).observe(document.documentElement, { childList: true });
 }
 
-async function runOriginal(load: () => Promise<string>) {
-  trackOriginalOnScreen();
-  const existing = originalSwarm();
+async function runEngine() {
+  trackEngineOnScreen();
+  const existing = engineApi();
   if (existing) {
     if (existing.app) existing.stop(true);
     setSwarmActive(true);
@@ -103,7 +97,7 @@ async function runOriginal(load: () => Promise<string>) {
   }
   // The script starts itself as soon as it runs.
   const script = document.createElement("script");
-  script.textContent = await load();
+  script.textContent = await loadEngine();
   setSwarmActive(true);
   document.head.appendChild(script);
 }
@@ -196,73 +190,30 @@ export default function SwarmIntro() {
   const [phase, setPhase] = useState<Phase>(() =>
     prefersReducedMotion() ? "off" : "gate"
   );
-  const hostRef = useRef<HTMLDivElement>(null);
-  const swarmRef = useRef<Swarm | null>(null);
   const runRef = useRef(0);
   const previousPath = useRef(pathname);
-
-  // The swarm outlives any single render, so it reads sound through a ref.
-  const sound = useSound();
-  const soundRef = useRef(sound);
-  useEffect(() => {
-    soundRef.current = sound;
-  }, [sound]);
 
   // `quick` drops the swarm in a quarter second instead of its slower farewell,
   // for when the next page shows straight away.
   const stopCurrent = useCallback((quick = false) => {
-    runRef.current += 1; // detach the old run's onDone before it fires
-    swarmRef.current?.skip();
-    swarmRef.current = null;
-    const original = originalSwarm();
-    if (original?.app) original.stop(!quick);
+    runRef.current += 1; // detach the old run before it finishes
+    const engine = engineApi();
+    if (engine?.app) engine.stop(!quick);
   }, []);
 
-  const begin = useCallback(
-    (origin: { x: number; y: number }) => {
-      builtThisSession.add(window.location.pathname);
-      if (loadOriginal) {
-        stopCurrent();
-        const run = ++runRef.current;
-        // Keep a solid cover up until the engine's own blank background has
-        // fully faded in on top of it; crossfading the two let the page show.
-        setPhase("handoff");
-        void runOriginal(loadOriginal)
-          .then(() => originalBackdropReady())
-          .finally(() => {
-            if (runRef.current === run) setPhase("off");
-          });
-        return;
-      }
-
-      const host = hostRef.current;
-      const root = document.getElementById("root");
-      if (!host || !root) {
-        setPhase("off");
-        return;
-      }
-
-      stopCurrent();
-      const run = ++runRef.current;
-      const tasks = collectTasks(root);
-
-      setPhase("building");
-      swarmRef.current = startSwarm({
-        host,
-        tasks,
-        origin,
-        sound: {
-          isOn: () => soundRef.current.enabled,
-          toggle: () => soundRef.current.toggle(),
-          play: (name) => soundRef.current.play(name),
-        },
-        onDone: () => {
-          if (runRef.current === run) setPhase("off");
-        },
+  const begin = useCallback(() => {
+    builtThisSession.add(window.location.pathname);
+    stopCurrent();
+    const run = ++runRef.current;
+    // Keep a solid cover up until the engine's own blank background has
+    // fully faded in on top of it; crossfading the two let the page show.
+    setPhase("handoff");
+    void runEngine()
+      .then(() => engineBackdropReady())
+      .finally(() => {
+        if (runRef.current === run) setPhase("off");
       });
-    },
-    [stopCurrent]
-  );
+  }, [stopCurrent]);
 
   // A different page was opened from inside the app. A page already built this
   // session shows straight away; a new one is hidden behind a blank cover
@@ -309,7 +260,7 @@ export default function SwarmIntro() {
         (stable >= SETTLE_FRAMES && waited >= SETTLE_MIN_MS) ||
         waited >= SETTLE_MAX_MS
       ) {
-        begin({ x: window.innerWidth / 2, y: window.innerHeight / 2 });
+        begin();
         return;
       }
       frame = requestAnimationFrame(check);
@@ -335,23 +286,13 @@ export default function SwarmIntro() {
 
   useEffect(() => stopCurrent, [stopCurrent]);
 
-  // Starts the build from the BUILD screen, by click or by Enter.
-  const startFromGate = useCallback(
-    (button: Element | null) => {
-      // The click or keypress is the first moment the browser allows sound.
-      // The original swarm's sound is always on, so its BUILD press is too;
-      // our own engine follows the site's sound toggle.
-      if (loadOriginal) playSound("press");
-      else soundRef.current.play("press");
-      const rect = button?.getBoundingClientRect();
-      begin(
-        rect
-          ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
-          : { x: window.innerWidth / 2, y: window.innerHeight / 2 }
-      );
-    },
-    [begin]
-  );
+  // Starts the build from the BUILD screen, by click or by Enter. The click or
+  // keypress is the first moment the browser allows sound, and the engine's
+  // sound is always on, so the BUILD press is too.
+  const startFromGate = useCallback(() => {
+    playSound("press");
+    begin();
+  }, [begin]);
 
   // Enter starts it too, as the hint on the BUILD screen says.
   useEffect(() => {
@@ -362,36 +303,26 @@ export default function SwarmIntro() {
         return;
       }
       event.preventDefault();
-      startFromGate(document.querySelector(".sw-build"));
+      startFromGate();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [phase, startFromGate]);
 
-  if (reduced) return null;
+  if (reduced || phase === "off") return null;
 
   return createPortal(
-    <>
-      <div ref={hostRef} className="sw" aria-hidden="true" />
-      {phase !== "off" && (
-        <div
-          className={`sw-gate${phase === "building" ? " is-leaving" : ""}`}
-          data-swarm-skip
-        >
-          {phase === "gate" && (
-            <div className="sw-gate-card">
-              <p className="mb-12 eyebrow">Uttkarsh Ruparel</p>
-              <BuildButton
-                onClick={(event) => startFromGate(event.currentTarget)}
-              />
-              <p className="sw-gate-hint">
-                Click or press <kbd>Enter</kbd> to build
-              </p>
-            </div>
-          )}
+    <div className="sw-gate">
+      {phase === "gate" && (
+        <div className="sw-gate-card">
+          <p className="mb-12 eyebrow">Uttkarsh Ruparel</p>
+          <BuildButton onClick={startFromGate} />
+          <p className="sw-gate-hint">
+            Click or press <kbd>Enter</kbd> to build
+          </p>
         </div>
       )}
-    </>,
+    </div>,
     document.body
   );
 }
