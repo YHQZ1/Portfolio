@@ -1,8 +1,9 @@
 import { MemoryRouter } from "react-router-dom";
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import Navbar from "./Navbar";
+import { setSwarmActive } from "../../swarm/swarmActivity";
 
 const renderNavbar = () =>
   render(
@@ -44,5 +45,29 @@ describe("mobile menu", () => {
 
     expect(screen.getByRole("button", { name: "Open menu" })).toBeTruthy();
     expect(document.body.style.overflow).toBe("");
+  });
+});
+
+describe("theme toggle during a swarm build", () => {
+  const themeButtons = () =>
+    screen.getAllByRole("button", { name: /Switch to (light|dark) theme/ });
+
+  it("sits out while the swarm is on screen and comes back after", () => {
+    renderNavbar();
+    expect(themeButtons()[0].getAttribute("aria-disabled")).toBeNull();
+
+    act(() => setSwarmActive(true));
+    for (const button of themeButtons()) {
+      expect(button.getAttribute("aria-disabled")).toBe("true");
+      expect(button.getAttribute("title")).toBe(
+        "Available once the page is built"
+      );
+    }
+
+    act(() => setSwarmActive(false));
+    for (const button of themeButtons()) {
+      expect(button.getAttribute("aria-disabled")).toBeNull();
+      expect(button.getAttribute("title")).toBeNull();
+    }
   });
 });

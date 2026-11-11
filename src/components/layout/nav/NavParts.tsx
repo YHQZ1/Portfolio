@@ -8,6 +8,7 @@ import {
   FiVolumeX,
 } from "react-icons/fi";
 import { useSound } from "../../../context/useSound";
+import { useSwarmActive } from "../../swarm/swarmActivity";
 import { socialLinks } from "../../../data/links";
 import resumePDF from "/Resume.pdf";
 import { PAGES, discord, useNavState } from "./useNavState";
@@ -65,13 +66,24 @@ export function NavLinks({ gap = "gap-8" }: { gap?: string }) {
 
 export function ThemeButton() {
   const { darkMode, toggleTheme } = useNavState();
+  // While the swarm's picture covers the page, a theme switch would happen
+  // out of sight and jump in afterwards, so the toggle waits it out.
+  const swarming = useSwarmActive();
 
   return (
     <button
       type="button"
-      onClick={(event) => toggleTheme(event.currentTarget)}
+      onClick={(event) => {
+        if (!swarming) toggleTheme(event.currentTarget);
+      }}
+      aria-disabled={swarming || undefined}
       aria-label={darkMode ? "Switch to light theme" : "Switch to dark theme"}
-      className="flex size-9 cursor-pointer items-center justify-center rounded-full text-muted transition-colors hover:text-fg"
+      title={swarming ? "Available once the page is built" : undefined}
+      className={`flex size-9 items-center justify-center rounded-full text-muted transition-colors ${
+        swarming
+          ? "cursor-not-allowed opacity-35"
+          : "cursor-pointer hover:text-fg"
+      }`}
     >
       {darkMode ? (
         <FaSun key="sun" className="icon-swap size-4" />

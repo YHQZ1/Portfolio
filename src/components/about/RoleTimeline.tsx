@@ -36,7 +36,7 @@ export default function RoleTimeline({ roles }: { roles: Role[] }) {
         ))}
       </ol>
 
-      {/* Desktop: horizontal strip, oldest to newest */}
+      {/* Desktop: horizontal strip, newest first */}
       <ol
         className="relative hidden lg:grid"
         style={{
@@ -47,7 +47,7 @@ export default function RoleTimeline({ roles }: { roles: Role[] }) {
           aria-hidden="true"
           className="absolute inset-x-0 top-[5px] h-0.5 bg-line-strong"
         />
-        {[...roles].reverse().map((role) => (
+        {roles.map((role) => (
           <li
             key={role.title}
             className="group/role relative pt-12 pr-12 last:pr-0"
