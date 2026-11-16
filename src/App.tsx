@@ -5,7 +5,6 @@ import Home from "./pages/Home";
 
 import PageLayout from "./components/layout/PageLayout";
 import ScrollToTop from "./components/layout/ScrollToTop";
-import SwarmIntro from "./components/swarm/SwarmIntro";
 import { SoundProvider } from "./context/SoundContext";
 import { ThemeProvider } from "./context/ThemeContext";
 
@@ -45,7 +44,6 @@ export default function App() {
       <ThemeProvider>
         <Router>
           <ScrollToTop />
-          <SwarmIntro />
           <Routes>
             <Route
               path="/"

@@ -6,7 +6,6 @@ import CodeLink from "../ui/CodeLink";
 import Collapse from "../ui/Collapse";
 import TextLink from "../ui/TextLink";
 import ThemedImage from "../ui/ThemedImage";
-import { useSwarmActive } from "../swarm/swarmActivity";
 import { useSound } from "../../context/useSound";
 
 // Each project borrows its own brand colour, taken from the project itself or
@@ -24,9 +23,6 @@ const ROW_GRID = "grid grid-cols-[minmax(0,1fr)] gap-x-10 md:grid-cols-12";
 
 function ArchiveRow({ project }: { project: Project }) {
   const [open, setOpen] = useState(false);
-  // While the swarm's picture covers the page, opening a row would happen out
-  // of sight, so the row sits the build out (like the theme toggle).
-  const swarming = useSwarmActive();
   const { play } = useSound();
   const panelId = `archive-${project.slug}`;
   const accent = ACCENTS[project.slug] ?? "currentColor";
@@ -51,15 +47,11 @@ function ArchiveRow({ project }: { project: Project }) {
               type="button"
               aria-expanded={open}
               aria-controls={panelId}
-              aria-disabled={swarming || undefined}
-              title={swarming ? "Available once the page is built" : undefined}
               onClick={() => {
-                if (!swarming) {
-                  setOpen((value) => !value);
-                  play("press", { level: 0.35 });
-                }
+                setOpen((value) => !value);
+                play("press", { level: 0.35 });
               }}
-              className={`${swarming ? "cursor-not-allowed" : "cursor-pointer"} text-left underline-offset-4 outline-none focus-visible:underline after:absolute after:inset-0`}
+              className="cursor-pointer text-left underline-offset-4 outline-none focus-visible:underline after:absolute after:inset-0"
             >
               <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
                 {project.title}
@@ -134,10 +126,7 @@ function ArchiveRow({ project }: { project: Project }) {
               label={`${project.title} source code on GitHub`}
               className="relative z-10"
             />
-            <span
-              aria-hidden="true"
-              className={`text-fg transition-opacity ${swarming ? "opacity-35" : ""}`}
-            >
+            <span aria-hidden="true" className="text-fg">
               {open ? <FiMinus /> : <FiPlus />}
             </span>
           </div>
