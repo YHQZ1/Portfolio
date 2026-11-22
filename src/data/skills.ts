@@ -913,7 +913,11 @@ export const technicalSkills: TechnicalSkill[] = [
     logo: "/skills/nagios.webp",
     level: "Beginner",
     experienceStart: "2026-11",
-    category: ["Infrastructure Monitoring", "Alerting", "Service Health Checks"],
+    category: [
+      "Infrastructure Monitoring",
+      "Alerting",
+      "Service Health Checks",
+    ],
     filterCategories: ["devops", "observability"],
   },
   {
@@ -1184,7 +1188,11 @@ export const technicalSkills: TechnicalSkill[] = [
     logo: "/skills/etcd.webp",
     level: "Beginner",
     experienceStart: "2026-11",
-    category: ["Distributed Key-Value Store", "Raft Consensus", "Cluster State"],
+    category: [
+      "Distributed Key-Value Store",
+      "Raft Consensus",
+      "Cluster State",
+    ],
     filterCategories: ["backend", "devops", "cloud"],
   },
   {
