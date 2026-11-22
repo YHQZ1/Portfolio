@@ -854,6 +854,19 @@ export const technicalSkills: TechnicalSkill[] = [
     filterCategories: ["devops", "cloud"],
   },
   {
+    name: "Puppet",
+    tier: "exploration",
+    logo: "https://cdn.simpleicons.org/puppet/FFAE1A",
+    level: "Beginner",
+    experienceStart: "2026-11",
+    category: [
+      "Configuration Management",
+      "Declarative Manifests",
+      "Infrastructure Automation",
+    ],
+    filterCategories: ["devops", "cloud"],
+  },
+  {
     name: "NGINX",
     tier: "core",
     logo: "https://cdn.simpleicons.org/nginx/009639",
@@ -892,6 +905,15 @@ export const technicalSkills: TechnicalSkill[] = [
       "Metrics Visualization",
       "Data Source Integration",
     ],
+    filterCategories: ["devops", "observability"],
+  },
+  {
+    name: "Nagios",
+    tier: "exploration",
+    logo: "/skills/nagios.webp",
+    level: "Beginner",
+    experienceStart: "2026-11",
+    category: ["Infrastructure Monitoring", "Alerting", "Service Health Checks"],
     filterCategories: ["devops", "observability"],
   },
   {
@@ -1155,6 +1177,15 @@ export const technicalSkills: TechnicalSkill[] = [
       "Leader Election",
     ],
     filterCategories: ["big-data", "backend", "devops"],
+  },
+  {
+    name: "etcd",
+    tier: "exploration",
+    logo: "/skills/etcd.webp",
+    level: "Beginner",
+    experienceStart: "2026-11",
+    category: ["Distributed Key-Value Store", "Raft Consensus", "Cluster State"],
+    filterCategories: ["backend", "devops", "cloud"],
   },
   {
     name: "Apache Pig",
