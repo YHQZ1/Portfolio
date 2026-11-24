@@ -146,7 +146,7 @@ export default function About() {
 
           <Organization
             logo="/experience/dsc.webp"
-            name="Developer Student Club (DSC)"
+            name="Google Developer Groups on Campus (GDG)"
             place="SIT Pune"
             span="July 2024 – Present"
           >

@@ -95,7 +95,7 @@ describe("About", () => {
     expect(
       screen.getAllByText("Software Engineer Intern").length
     ).toBeGreaterThan(0);
-    expect(screen.getAllByText("President").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Organizer").length).toBeGreaterThan(0);
   });
 });
 

@@ -50,16 +50,21 @@ export const TRACELINK_ROLES: Role[] = [
     title: "Software Engineer Intern",
     period: "September 2026 – Present",
     current: true,
-    body: "Working across the solution design and solution builder teams as a backend engineer, designing and building solutions in Node.js, Express and Java. The stack includes Redis, S3, OpenSearch, RocksDB and Kafka, shipped through Jenkins pipelines with Docker, Kubernetes and AWS, and watched through Grafana and Jaeger.",
+    body: "Building services in Node.js and Express, backed by Redis and shipped through Jenkins pipelines onto AWS and Kubernetes.",
   },
 ];
 
 export const COMMUNITY_ROLES: Role[] = [
   {
-    title: "President",
-    period: "July 2026 – Present",
+    title: "Mentor",
+    period: "December 2026 – Present",
     current: true,
-    body: "Leading the student developer community at SIT Pune, taking over right after my time as Competitive Programming Co-Head. That means setting the technical direction for a 30+ member team and building a culture where people learn by doing: hands-on sessions, real projects, and pushing members to build things that go beyond coursework.",
+    body: "Guiding the next batch of leads and members at GDG SIT Pune now that I've stepped back from running things day to day. I review ideas and code, help the team plan events and projects, and pass on what I learned the hard way, so the community keeps building well without depending on any one person.",
+  },
+  {
+    title: "Organizer",
+    period: "July 2026 – November 2026",
+    body: "Led GDG SIT Pune, taking over right after my time as Competitive Programming Co-Head. That meant setting the technical direction for a 30+ member team and building a culture where people learn by doing: hands-on sessions, real projects, and pushing members to build things that go beyond coursework.",
   },
   {
     title: "Competitive Programming Co-Head",
