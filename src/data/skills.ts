@@ -921,6 +921,19 @@ export const technicalSkills: TechnicalSkill[] = [
     filterCategories: ["devops", "observability"],
   },
   {
+    name: "Headlamp",
+    tier: "exploration",
+    logo: "/skills/headlamp.webp",
+    level: "Beginner",
+    experienceStart: "2026-12",
+    category: [
+      "Kubernetes Dashboard",
+      "Cluster Management",
+      "Workload Monitoring",
+    ],
+    filterCategories: ["devops", "cloud", "observability"],
+  },
+  {
     name: "OpenTelemetry",
     tier: "applied",
     logo: "https://cdn.simpleicons.org/opentelemetry/000000",
