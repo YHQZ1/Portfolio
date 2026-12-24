@@ -133,6 +133,7 @@ export default function About() {
           <Organization
             logo="/experience/tracelink.webp"
             name="TraceLink"
+            href="https://www.tracelink.com"
             place="Pune, India"
           >
             <RoleTimeline roles={TRACELINK_ROLES} />
@@ -147,6 +148,7 @@ export default function About() {
           <Organization
             logo="/experience/dsc.webp"
             name="Google Developer Groups on Campus (GDG)"
+            href="https://gdg.community.dev/gdg-on-campus-symbiosis-institute-of-technology-pune-india"
             place="SIT Pune"
             span="July 2024 – Present"
           >

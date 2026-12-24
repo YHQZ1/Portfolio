@@ -38,19 +38,34 @@ export const COMPETENCIES = [
   },
 ];
 
-export interface Role {
+export type Role = {
   title: string;
   period: string;
-  body: string;
   current?: boolean;
-}
+} & (
+  | { body: string; bullets?: never }
+  | { body?: never; bullets: { label: string; text: string }[] }
+);
 
 export const TRACELINK_ROLES: Role[] = [
   {
     title: "Software Engineer Intern",
     period: "September 2026 – Present",
     current: true,
-    body: "Building services in Node.js and Express, backed by Redis and shipped through Jenkins pipelines onto AWS and Kubernetes.",
+    bullets: [
+      {
+        label: "Platform integration",
+        text: "Independently delivered Node.js and Express proxy handlers that expose existing reference data operations to TraceLink's OPUS platform. The handlers support creation, querying, bulk retrieval, submission, cloning and default management for standard and company-specific picklists.",
+      },
+      {
+        label: "Dependency reduction",
+        text: "Integrated a JavaScript module to streamline access to a shared data service. Removing an intermediate dependency shortened the request path and simplified how the service accesses shared data.",
+      },
+      {
+        label: "Development infrastructure",
+        text: "Work with GraphQL for API integration and use Kubernetes and Jenkins directly to deploy and validate changes in development environments, following the team's existing delivery workflows.",
+      },
+    ],
   },
 ];
 

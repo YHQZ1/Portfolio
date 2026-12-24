@@ -7,6 +7,24 @@ const nodeClass = (current?: boolean) =>
       : "border-2 border-faint bg-bg group-hover/role:border-fg"
   }`;
 
+function RoleContent({ role, className }: { role: Role; className: string }) {
+  if (role.bullets) {
+    return (
+      <ul
+        className={`body-text list-disc space-y-4 pl-5 marker:text-faint ${className}`}
+      >
+        {role.bullets.map(({ label, text }) => (
+          <li key={label} className="pl-1">
+            <span className="font-medium text-fg">{label}.</span> {text}
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
+  return <p className={`body-text ${className}`}>{role.body}</p>;
+}
+
 export default function RoleTimeline({ roles }: { roles: Role[] }) {
   const single = roles.length === 1;
 
@@ -31,7 +49,7 @@ export default function RoleTimeline({ roles }: { roles: Role[] }) {
             <h3 className="text-2xl leading-[1.3] font-extralight tracking-tight text-fg sm:text-3xl">
               {role.title}
             </h3>
-            <p className="body-text mt-4 max-w-2xl">{role.body}</p>
+            <RoleContent role={role} className="mt-4 max-w-2xl" />
           </li>
         ))}
       </ol>
@@ -71,9 +89,7 @@ export default function RoleTimeline({ roles }: { roles: Role[] }) {
               >
                 {role.title}
               </h3>
-              <p className={`body-text ${single ? "mt-1.5" : "mt-5"}`}>
-                {role.body}
-              </p>
+              <RoleContent role={role} className={single ? "mt-1.5" : "mt-5"} />
             </div>
           </li>
         ))}

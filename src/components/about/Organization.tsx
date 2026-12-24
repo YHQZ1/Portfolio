@@ -1,14 +1,17 @@
 import type { ReactNode } from "react";
+import TextLink from "../ui/TextLink";
 
 export default function Organization({
   logo,
   name,
+  href,
   place,
   span,
   children,
 }: {
   logo?: string;
   name: string;
+  href?: string;
   place: string;
   span?: string;
   children: ReactNode;
@@ -27,7 +30,18 @@ export default function Organization({
           </span>
         )}
         <div>
-          <h3 className="text-xl font-light text-fg">{name}</h3>
+          <h3 className="text-xl font-light text-fg">
+            {href ? (
+              <TextLink
+                href={href}
+                className="text-xl font-light [&>svg]:shrink-0 [&>svg]:text-[1em]"
+              >
+                {name}
+              </TextLink>
+            ) : (
+              name
+            )}
+          </h3>
           <p className="mt-1 text-sm text-faint">{place}</p>
         </div>
         {span && <p className="eyebrow ml-auto hidden sm:block">{span}</p>}
