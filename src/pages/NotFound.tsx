@@ -12,7 +12,10 @@ export default function NotFound() {
   usePageMeta(PAGE_META);
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-bg px-5 text-center">
+    <main
+      data-page-reveal
+      className="flex min-h-screen flex-col items-center justify-center bg-bg px-5 text-center"
+    >
       <h1 className="text-[8rem] leading-none font-extralight tracking-tighter text-fg sm:text-[12rem] lg:text-[16rem]">
         404
       </h1>

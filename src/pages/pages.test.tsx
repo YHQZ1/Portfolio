@@ -69,6 +69,17 @@ describe("Home", () => {
     expect(await screen.findByText("Longest streak")).toBeTruthy();
   });
 
+  it("keeps the hero free of action buttons", () => {
+    renderAt("/");
+    const hero = screen
+      .getByRole("heading", { name: /Uttkarsh Ruparel/i })
+      .closest("section")!;
+    expect(
+      within(hero).queryByRole("button", { name: /explore my work/i })
+    ).toBeNull();
+    expect(within(hero).queryByRole("link", { name: /say hello/i })).toBeNull();
+  });
+
   it("links to the four selected projects", () => {
     renderAt("/");
 

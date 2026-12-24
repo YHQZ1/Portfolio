@@ -1,65 +1,84 @@
-import { useTypewriter } from "../../../hooks/useTypewriter";
+import { Link } from "react-router-dom";
+import { FiArrowUpRight } from "react-icons/fi";
 import SiteStats from "../SiteStats";
-import FailoverDiagram from "./FailoverDiagram";
 import LocalTime from "./LocalTime";
 import WorkTiles from "./WorkTiles";
-import { GREETING, TAGLINE_LEAD, TAGLINE_TAIL } from "./content";
+import styles from "./Hero.module.css";
 
 export default function Hero() {
-  const typed = useTypewriter(GREETING, 80);
-
   return (
-    <section className="flex min-h-[640px] flex-col justify-between gap-14 lg:min-h-[calc(100vh-9rem)]">
-      <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="flex flex-col justify-between gap-12 lg:col-span-7">
-          <div>
-            <p className="mb-8 text-xl font-extralight tracking-tight text-fg sm:text-2xl">
-              {typed}
-              <span className="ml-1 animate-pulse">|</span>
-            </p>
-
-            <h1 className="text-5xl leading-[1.02] font-extralight tracking-tighter text-fg sm:text-6xl xl:text-7xl 2xl:text-8xl">
-              {TAGLINE_LEAD}
-              <br />
-              <span className="text-fg/40">{TAGLINE_TAIL}</span>
+    <div className={`${styles.entrance} flex flex-col`}>
+      <section aria-labelledby="hero-name" className={styles.hero}>
+        <div className={styles.drawing}>
+          <div className={styles.identity}>
+            <h1 id="hero-name" className={styles.name} aria-label="Uttkarsh Ruparel">
+              <span>Uttkarsh</span>
+              <span> Ruparel</span>
             </h1>
+            <p className={styles.focus}>
+              I turn complex backend problems into services I can test, deploy,
+              and debug end to end. I like understanding how requests move
+              through a system, where bottlenecks form, and what happens when a
+              dependency fails. My goal is to make those systems easier to run
+              and maintain.
+            </p>
           </div>
 
-          <div className="max-w-3xl border-t border-line pt-6">
-            <dl className="flex flex-wrap gap-x-14 gap-y-8">
-              <div className="max-w-[17rem]">
-                <dt className="mb-2 eyebrow">Currently</dt>
-                <dd className="text-sm leading-[1.6] text-fg">
-                  Software engineering intern at TraceLink
-                  <span className="mt-1 block text-muted">
-                    Final-year CS student at SIT Pune
-                  </span>
-                </dd>
-              </div>
-
-              <div>
-                <dt className="mb-2 eyebrow">Based in</dt>
-                <dd className="text-sm leading-[1.6] text-fg">
-                  Pune, India
-                  <span className="mt-1 block text-muted">
-                    <LocalTime />
-                  </span>
-                </dd>
-              </div>
-
-              <SiteStats />
-            </dl>
-          </div>
+          <dl className={styles.annotations}>
+            <div className={styles.annotation}>
+              <dt className={styles.annotationIndex}>01 / Practice</dt>
+              <dd>
+                <p>Software engineer</p>
+                <p className={styles.annotationDetail}>Services & APIs</p>
+              </dd>
+            </div>
+            <div className={styles.annotation}>
+              <dt className={styles.annotationIndex}>02 / Focus</dt>
+              <dd>
+                <p>Backend & infrastructure</p>
+                <p className={styles.annotationDetail}>
+                  Go · TypeScript · Rust
+                </p>
+              </dd>
+            </div>
+            <div className={styles.annotation}>
+              <dt className={styles.annotationIndex}>03 / Currently</dt>
+              <dd>
+                <p>
+                  <Link
+                    to="/about#work-experience"
+                    className={styles.detailLink}
+                  >
+                    TraceLink <FiArrowUpRight aria-hidden="true" />
+                  </Link>
+                </p>
+                <p className={styles.annotationDetail}>
+                  Software engineering intern
+                </p>
+              </dd>
+            </div>
+            <div className={styles.annotation}>
+              <dt className={styles.annotationIndex}>04 / Based in</dt>
+              <dd>
+                <p>Pune, India</p>
+                <p className={styles.coordinates}>18.5204° N / 73.8567° E</p>
+              </dd>
+            </div>
+            <div className={styles.annotation}>
+              <dt className={styles.annotationIndex}>05 / Local time</dt>
+              <dd>
+                <LocalTime />
+                <p className={styles.annotationDetail}>UTC +05:30</p>
+              </dd>
+            </div>
+            <SiteStats variant="annotation" label="06 / Visitors" />
+          </dl>
         </div>
+      </section>
 
-        <div className="lg:col-span-5">
-          <div className="border border-line bg-surface p-6 sm:p-8">
-            <FailoverDiagram />
-          </div>
-        </div>
+      <div className={styles.workEntrance} data-page-reveal>
+        <WorkTiles />
       </div>
-
-      <WorkTiles />
-    </section>
+    </div>
   );
 }

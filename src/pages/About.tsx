@@ -42,7 +42,7 @@ export default function About() {
       <ShortcutHint />
 
       <Container>
-        <section className="pb-16 sm:pb-24">
+        <section data-page-reveal className="pb-16 sm:pb-24">
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_clamp(22rem,38%,34rem)] lg:gap-x-16">
             <div>
               <p className="eyebrow mb-8">About</p>
@@ -83,7 +83,7 @@ export default function About() {
 
         <hr className="border-line" />
 
-        <section className="py-16 sm:py-20">
+        <section data-page-reveal className="py-16 sm:py-20">
           <SectionHeading id="core-competencies" title="Core Competencies" />
 
           <ol className="grid border-t border-line md:grid-cols-2">
@@ -127,7 +127,7 @@ export default function About() {
 
         <hr className="border-line" />
 
-        <section className="py-16 sm:py-20">
+        <section data-page-reveal className="py-16 sm:py-20">
           <SectionHeading id="work-experience" title="Work Experience" />
 
           <Organization
@@ -141,7 +141,7 @@ export default function About() {
 
         <hr className="border-line" />
 
-        <section className="py-16 sm:py-20">
+        <section data-page-reveal className="py-16 sm:py-20">
           <SectionHeading id="beyond-the-code" title="Beyond the Code" />
 
           <Organization
@@ -156,7 +156,7 @@ export default function About() {
 
         <hr className="border-line" />
 
-        <section className="py-20 sm:py-28">
+        <section data-page-reveal className="py-20 sm:py-28">
           <p className="eyebrow mb-10">Looking for</p>
 
           <div className="grid gap-14 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-20">

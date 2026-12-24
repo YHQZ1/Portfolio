@@ -89,7 +89,7 @@ export default function Contact() {
 
       <Container>
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-20">
-          <div className="lg:col-span-5">
+          <div data-page-reveal className="lg:col-span-5">
             <p className="mb-8 eyebrow">Contact</p>
             <h1 className="text-4xl leading-[1.12] font-extralight tracking-tighter text-balance text-fg sm:text-5xl">
               Have a role, a project or a question?{" "}
@@ -138,7 +138,7 @@ export default function Contact() {
             </ul>
           </div>
 
-          <div className="lg:col-span-7">
+          <div data-page-reveal className="lg:col-span-7">
             <p className="mb-8 eyebrow">Send a message</p>
 
             <form className="space-y-10" ref={form} onSubmit={sendEmail}>

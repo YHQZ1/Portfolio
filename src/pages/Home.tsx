@@ -14,6 +14,7 @@ import SectionHeading from "../components/ui/SectionHeading";
 import ShortcutHint from "../components/layout/ShortcutHint";
 import StackIndex from "../components/ui/StackIndex";
 import ToolIndex from "../components/ui/ToolIndex";
+import NightwingDivider from "../components/ui/NightwingDivider";
 
 const PAGE_META: PageMeta = {
   title: "Uttkarsh Ruparel | Software Engineer",
@@ -54,10 +55,6 @@ const focusedProjects = projects.filter(
   (project) => project.category === "focused"
 );
 
-function Divider() {
-  return <hr className="border-line" />;
-}
-
 export default function Home() {
   usePageMeta(PAGE_META);
   const { hash, state } = useLocation();
@@ -90,9 +87,9 @@ export default function Home() {
 
         <div className="pb-16 sm:pb-20" />
 
-        <Divider />
+        <NightwingDivider />
 
-        <section className="py-16 sm:py-20">
+        <section data-page-reveal className="py-16 sm:py-20">
           <SectionHeading id="my-work" title="Smaller Builds">
             Tightly scoped builds, tools and experiments.
           </SectionHeading>
@@ -100,9 +97,9 @@ export default function Home() {
           <ProjectArchive projects={focusedProjects} />
         </section>
 
-        <Divider />
+        <NightwingDivider />
 
-        <section className="py-16 sm:py-20">
+        <section data-page-reveal className="py-16 sm:py-20">
           <SectionHeading id="technical-skills" title="Technical Skills">
             A structured overview of the technologies I work with, grouped by
             what they are used for. Hover or tap one for details.
@@ -131,9 +128,9 @@ export default function Home() {
           </div>
         </section>
 
-        <Divider />
+        <NightwingDivider />
 
-        <section className="py-16 sm:py-20">
+        <section data-page-reveal className="py-16 sm:py-20">
           <SectionHeading id="activity" title="Activity">
             Public GitHub contributions over the last 12 months.
           </SectionHeading>
@@ -141,7 +138,7 @@ export default function Home() {
           <GitHubActivity />
         </section>
 
-        <Divider />
+        <hr className="border-line" />
 
         <p className="py-10 text-center text-sm text-faint italic">
           My microservices talk to each other more politely than most humans

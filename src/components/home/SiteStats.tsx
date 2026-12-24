@@ -1,4 +1,5 @@
 import { useSiteStats } from "../../hooks/useSiteStats";
+import styles from "./SiteStats.module.css";
 
 const formatSince = (date: string) =>
   new Date(`${date}T00:00:00`).toLocaleDateString("en-US", {
@@ -6,9 +7,14 @@ const formatSince = (date: string) =>
     year: "numeric",
   });
 
-// One more entry for the hero's facts row. Renders nothing until the counter
-// has answered, and stays hidden if it is not available.
-export default function SiteStats() {
+// Renders nothing until the counter responds, including when it is unavailable.
+export default function SiteStats({
+  variant = "default",
+  label,
+}: {
+  variant?: "default" | "annotation";
+  label?: string;
+}) {
   const stats = useSiteStats();
   if (!stats) return null;
 
@@ -20,11 +26,23 @@ export default function SiteStats() {
     .join(" · ");
 
   return (
-    <div>
-      <dt className="mb-2 eyebrow">Visitors</dt>
+    <div className={variant === "annotation" ? styles.annotation : undefined}>
+      <dt className={variant === "annotation" ? styles.label : "mb-2 eyebrow"}>
+        {label ?? (variant === "annotation" ? "04 / Visitors" : "Visitors")}
+      </dt>
       <dd className="text-sm leading-[1.6] text-fg tabular-nums">
-        {stats.visitors.toLocaleString("en-US")}
-        {detail && <span className="mt-1 block text-muted">{detail}</span>}
+        <span className={variant === "annotation" ? styles.count : undefined}>
+          {stats.visitors.toLocaleString("en-US")}
+        </span>
+        {detail && (
+          <span
+            className={
+              variant === "annotation" ? styles.detail : "mt-1 block text-muted"
+            }
+          >
+            {detail}
+          </span>
+        )}
       </dd>
     </div>
   );

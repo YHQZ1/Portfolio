@@ -148,7 +148,10 @@ export default function ProjectDetail() {
           All projects
         </Link>
 
-        <header className="grid gap-12 pb-16 sm:pb-20 lg:grid-cols-12 lg:gap-16">
+        <header
+          data-page-reveal
+          className="grid gap-12 pb-16 sm:pb-20 lg:grid-cols-12 lg:gap-16"
+        >
           <div className="flex flex-col justify-between gap-12 lg:col-span-7">
             <div>
               <h1 className="text-5xl leading-[1.05] font-extralight tracking-tighter text-fg sm:text-6xl lg:text-7xl xl:text-8xl">
@@ -183,7 +186,10 @@ export default function ProjectDetail() {
         </header>
 
         {architecture && (
-          <section className="border-t border-line py-12 sm:py-16">
+          <section
+            data-page-reveal
+            className="border-t border-line py-12 sm:py-16"
+          >
             <h2 className="mb-8 eyebrow">Architecture</h2>
             <p className="mb-3 text-xs text-faint sm:hidden">
               Swipe sideways to follow the whole flow.
@@ -202,7 +208,10 @@ export default function ProjectDetail() {
           </section>
         )}
 
-        <section className="grid gap-6 border-t border-line py-12 sm:py-16 md:grid-cols-12 md:gap-10">
+        <section
+          data-page-reveal
+          className="grid gap-6 border-t border-line py-12 sm:py-16 md:grid-cols-12 md:gap-10"
+        >
           <h2 className="eyebrow md:col-span-3">Overview</h2>
           <p className="max-w-3xl text-xl leading-[1.8] font-light text-fg/90 sm:text-2xl sm:leading-[1.7] md:col-span-9">
             {project.description}
@@ -210,7 +219,10 @@ export default function ProjectDetail() {
         </section>
 
         {project.highlights && (
-          <section className="border-t border-line py-12 sm:py-16">
+          <section
+            data-page-reveal
+            className="border-t border-line py-12 sm:py-16"
+          >
             <h2 className="mb-10 eyebrow">Highlights</h2>
             <ol className="grid md:grid-cols-2">
               {project.highlights.map((highlight, highlightIndex) => (
@@ -231,7 +243,7 @@ export default function ProjectDetail() {
         )}
 
         {stack.length > 0 && (
-          <section className="pb-16 sm:pb-24">
+          <section data-page-reveal className="pb-16 sm:pb-24">
             <StackIndex groups={[{ label: "Built with", items: stack }]} />
           </section>
         )}

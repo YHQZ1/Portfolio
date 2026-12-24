@@ -35,6 +35,7 @@
   --c-fg: #1a1a1a;
   --c-muted: #5f5f5f;
   --c-faint: #8f8f8f;
+  --c-selection-bg: rgb(0 0 0 / 10%);
 }
 
 .dark {
@@ -46,6 +47,7 @@
   --c-fg: #f5f5f5;
   --c-muted: #a0a0a0;
   --c-faint: #707070;
+  --c-selection-bg: rgb(255 255 255 / 14%);
 }
 
 @theme inline {
@@ -138,6 +140,36 @@ html.theme-switching *::after {
 
 * {
   box-sizing: border-box;
+}
+
+::selection {
+  background-color: var(--c-selection-bg);
+  color: var(--c-fg);
+  text-shadow: none;
+}
+
+@keyframes page-resolve {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal-state="pending"]:not(:focus-within) {
+    opacity: 0;
+  }
+
+  [data-reveal-state="visible"]:not(:focus-within) {
+    animation: page-resolve 750ms cubic-bezier(0.22, 1, 0.36, 1)
+      var(--reveal-delay, 0ms) backwards;
+  }
 }
 
 .scrollbar-hide::-webkit-scrollbar {
