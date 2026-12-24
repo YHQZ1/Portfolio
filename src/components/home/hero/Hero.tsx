@@ -11,7 +11,11 @@ export default function Hero() {
       <section aria-labelledby="hero-name" className={styles.hero}>
         <div className={styles.drawing}>
           <div className={styles.identity}>
-            <h1 id="hero-name" className={styles.name} aria-label="Uttkarsh Ruparel">
+            <h1
+              id="hero-name"
+              className={styles.name}
+              aria-label="Uttkarsh Ruparel"
+            >
               <span>Uttkarsh</span>
               <span> Ruparel</span>
             </h1>

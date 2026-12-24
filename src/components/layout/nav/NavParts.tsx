@@ -8,6 +8,8 @@ import {
   FiVolumeX,
 } from "react-icons/fi";
 import { useSound } from "../../../context/useSound";
+import BookingLink from "../../ui/BookingLink";
+import { FiCalendar } from "react-icons/fi";
 import { socialLinks } from "../../../data/links";
 import resumePDF from "/Resume.pdf";
 import { PAGES, discord, useNavState } from "./useNavState";
@@ -151,6 +153,13 @@ export function ConnectMenu() {
           role="menu"
           className="absolute top-full right-0 mt-5 w-56 overflow-hidden rounded-lg border border-line-strong bg-bg py-1.5 shadow-lg"
         >
+          <BookingLink role="menuitem" className={row}>
+            <span className="flex items-center gap-3">
+              <FiCalendar className="size-4 text-muted" />
+              Book a call
+            </span>
+            <FiArrowUpRight className="text-xs text-faint" />
+          </BookingLink>
           {socialLinks.map(({ name, url, icon: Icon }) => (
             <a
               key={name}

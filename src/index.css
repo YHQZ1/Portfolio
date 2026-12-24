@@ -27,14 +27,14 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --c-bg: #fafafa;
-  --c-surface: #ffffff;
-  --c-raised: #f3f3f3;
-  --c-line: #e8e8e8;
-  --c-line-strong: #d2d2d2;
-  --c-fg: #1a1a1a;
-  --c-muted: #5f5f5f;
-  --c-faint: #8f8f8f;
+  --c-bg: #efeee9;
+  --c-surface: #f5f3ee;
+  --c-raised: #e8e6e0;
+  --c-line: #dcd9d1;
+  --c-line-strong: #c7c3b9;
+  --c-fg: #242320;
+  --c-muted: #57554f;
+  --c-faint: #68655f;
   --c-selection-bg: rgb(0 0 0 / 10%);
 }
 

@@ -5,8 +5,9 @@ import { socialLinks, specialLinks } from "../data/links";
 import { CONTACT_EMAIL, CONTACT_MAIL_HREF } from "../data/site";
 import Container from "../components/ui/Container";
 import LinkRow from "../components/ui/LinkRow";
+import { BOOKING_URL } from "../components/ui/BookingLink";
 import ScrollProgress from "../components/layout/ScrollProgress";
-import { FiArrowRight, FiCheck, FiCopy } from "react-icons/fi";
+import { FiArrowRight, FiArrowUpRight, FiCheck, FiCopy } from "react-icons/fi";
 
 const PAGE_META: PageMeta = {
   title: "Contact | Uttkarsh Ruparel",
@@ -108,6 +109,19 @@ export default function Contact() {
                   hint={CONTACT_EMAIL}
                   hideHintOnMobile
                 />
+              </li>
+              <li>
+                <a
+                  href={BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex w-full items-center justify-between gap-4 border-b border-line py-5 text-left text-2xl font-extralight tracking-tight text-fg"
+                >
+                  <span className="transition-transform duration-300 group-hover:translate-x-1">
+                    Book a call
+                  </span>
+                  <FiArrowUpRight className="shrink-0 text-lg transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
               </li>
               {socialLinks.map(({ name, url }) => (
                 <li key={name}>
