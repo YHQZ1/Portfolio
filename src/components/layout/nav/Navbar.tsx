@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
 import { socialLinks } from "../../../data/links";
+import { BOOKING_URL } from "../../ui/BookingLink";
 import resumePDF from "/Resume.pdf";
 import {
   ConnectMenu,
@@ -107,6 +108,17 @@ export default function Navbar() {
               >
                 Resume
                 <FiArrowUpRight className="text-2xl" />
+              </a>
+            </li>
+            <li>
+              <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 py-2 text-4xl font-extralight tracking-tight text-fg opacity-60"
+              >
+                Book a call
+                <FiArrowUpRight aria-hidden="true" className="text-2xl" />
               </a>
             </li>
           </ul>
