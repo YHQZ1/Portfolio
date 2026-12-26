@@ -495,6 +495,15 @@ export const technicalSkills: TechnicalSkill[] = [
     filterCategories: ["frontend"],
   },
   {
+    name: "Sass",
+    tier: "exploration",
+    logo: "/skills/sass.webp",
+    level: "Beginner",
+    experienceStart: "2026-12",
+    category: ["SCSS", "Nesting", "Mixins & Variables"],
+    filterCategories: ["frontend"],
+  },
+  {
     name: "Redux",
     tier: "exploration",
     logo: "https://cdn.simpleicons.org/redux/764ABC",
