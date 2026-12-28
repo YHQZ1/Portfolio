@@ -129,7 +129,7 @@ describe("About", () => {
     ).toBeTruthy();
     expect(screen.getByText("Core Competencies")).toBeTruthy();
     expect(screen.getByText("Work Experience")).toBeTruthy();
-    expect(screen.getByText("Beyond the Code")).toBeTruthy();
+    expect(screen.getByText("Outside the Terminal")).toBeTruthy();
     expect(
       screen.getAllByText("Software Engineer Intern").length
     ).toBeGreaterThan(0);

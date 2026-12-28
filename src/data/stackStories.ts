@@ -1,156 +1,210 @@
 export interface StackStory {
   why: string;
-  uses: { slug?: string; project: string; what: string }[];
+  tags?: string[];
+  uses: { slug?: string; project: string; lead?: string; what: string }[];
+  path?: { label: string; steps: string[] };
 }
 
 export const STACK_STORIES: Record<string, StackStory> = {
   Go: {
-    why: "It's what I reach for on the backend: simple to read, easy to run many things at once, and it ships as a single binary.",
+    why: "My first pick when a system has many things happening at once.",
+    tags: ["Microservices", "Concurrency", "gRPC", "Kafka"],
     uses: [
       {
         slug: "esx",
         project: "ESX",
-        what: "Eight services that take an order all the way to settlement.",
+        lead: "8 services",
+        what: "that take an order from intake to settlement, talking over Kafka and gRPC.",
       },
       {
         slug: "kprobe",
         project: "kprobe",
-        what: "The engine that works out what caused a failure, and replays it.",
+        lead: "A causal engine",
+        what: "that turns kernel events into a graph of what caused what.",
       },
       {
         slug: "hatch",
         project: "Hatch",
-        what: "The whole deploy platform, in one binary.",
+        lead: "One binary",
+        what: "that builds, pushes and runs a deploy, and streams its logs.",
       },
       {
         slug: "sandboxed",
         project: "Sandboxed",
-        what: "A judge that runs each submission in its own container.",
+        lead: "5 languages",
+        what: "judged, each submission in its own isolated container.",
       },
     ],
+    path: {
+      label: "An order through ESX",
+      steps: ["Order", "Risk", "Match", "Clear", "Settle"],
+    },
   },
   Redis: {
     why: "Fast memory for the things that get asked for again and again, or need to wait their turn.",
+    tags: ["Job queues", "Caching"],
     uses: [
       {
         slug: "provenance",
         project: "Provenance",
-        what: "The job queue and cache behind invoice processing.",
+        lead: "A job queue and cache",
+        what: "behind invoice processing.",
       },
       {
         slug: "bitlink",
         project: "BitLink",
-        what: "Serves the hot links, with MongoDB behind it.",
+        lead: "Hot links",
+        what: "served from it, with MongoDB behind.",
       },
       {
         slug: "sandboxed",
         project: "Sandboxed",
-        what: "Part of the contest platform's stack.",
+        lead: "Contests",
+        what: "run on a stack that includes it.",
       },
     ],
   },
   Kafka: {
     why: "When services shouldn't have to wait on each other, I put a log between them.",
+    tags: ["Event streaming", "Async services"],
     uses: [
       {
         slug: "esx",
         project: "ESX",
-        what: "How the services of the exchange talk to each other.",
+        lead: "Service to service",
+        what: "is how the parts of the exchange talk.",
       },
       {
         slug: "kprobe",
         project: "kprobe",
-        what: "Streams kernel events into storage and the causal engine.",
+        lead: "Kernel events",
+        what: "streamed into storage and the causal engine.",
       },
     ],
+    path: {
+      label: "A kernel event through kprobe",
+      steps: ["Capture", "Stream", "Correlate", "Analyze", "Serve"],
+    },
   },
   TypeScript: {
     why: "My go-to alongside Go. Types catch the silly mistakes before anyone else does.",
+    tags: ["Strict mode", "React"],
     uses: [
       {
         project: "This site",
-        what: "Written in strict TypeScript, so a type error fails the build.",
+        lead: "Strict TypeScript",
+        what: "so a type error fails the build.",
       },
     ],
   },
   Kubernetes: {
     why: "Where things go once they need to run across more than one machine.",
+    tags: ["Deployments", "DaemonSets"],
     uses: [
       {
         project: "TraceLink",
-        what: "Deploying and checking changes in development environments.",
+        lead: "Dev environments",
+        what: "where I deploy and check changes.",
       },
       {
         slug: "kprobe",
         project: "kprobe",
-        what: "Puts the probe on every node as a DaemonSet.",
+        lead: "Every node",
+        what: "gets the probe, as a DaemonSet.",
       },
       {
         slug: "provenance",
         project: "Provenance",
-        what: "Runs its five services, as an alternative to Compose.",
+        lead: "5 services",
+        what: "run on it, as an alternative to Compose.",
       },
     ],
   },
   Docker: {
     why: "So it runs the same on my laptop as it does anywhere else.",
+    tags: ["Containers", "Isolation", "Compose"],
     uses: [
       {
         slug: "sandboxed",
         project: "Sandboxed",
-        what: "Every submission runs in a throwaway, network-isolated container.",
+        lead: "A throwaway container",
+        what: "for every submission, cut off from the network.",
       },
       {
         slug: "hatch",
         project: "Hatch",
-        what: "Builds each connected repo from its Dockerfile.",
+        lead: "Each connected repo",
+        what: "is built from its Dockerfile.",
       },
       {
         slug: "provenance",
         project: "Provenance",
-        what: "Brings up all five services together.",
+        lead: "5 services",
+        what: "brought up together.",
       },
     ],
   },
   PostgreSQL: {
     why: "My default database: transactions I can trust.",
+    tags: ["Transactions", "Ledgers"],
     uses: [
       {
         slug: "esx",
         project: "ESX",
-        what: "One database per service, with an atomic double-entry ledger.",
+        lead: "One database per service",
+        what: "with an atomic double-entry ledger.",
       },
-      { slug: "hatch", project: "Hatch", what: "Backs the deploy platform." },
-      { slug: "overclock", project: "Overclock", what: "Keeps match results." },
+      {
+        slug: "hatch",
+        project: "Hatch",
+        lead: "A change and its job",
+        what: "saved in the same transaction.",
+      },
+      {
+        slug: "overclock",
+        project: "Overclock",
+        lead: "Match results",
+        what: "kept here.",
+      },
     ],
   },
   AWS: {
     why: "Where my deploys end up.",
+    tags: ["ECR", "ECS Fargate", "EC2"],
     uses: [
       {
         slug: "hatch",
         project: "Hatch",
-        what: "Pushes images to ECR and runs them on ECS Fargate in your account.",
+        lead: "ECR and Fargate",
+        what: "hold the images and run them, in your account.",
       },
       {
         slug: "bitlink",
         project: "BitLink",
-        what: "Ran on EC2 behind Nginx while it was live.",
+        lead: "EC2 behind Nginx",
+        what: "while it was live.",
       },
     ],
+    path: {
+      label: "A deploy through Hatch",
+      steps: ["Connect", "Build", "Push", "Run"],
+    },
   },
   Rust: {
     why: "For the low-level work, where I want control without giving up safety.",
+    tags: ["eBPF", "Systems", "Memory"],
     uses: [
       {
         slug: "kprobe",
         project: "kprobe",
-        what: "eBPF probes written with Aya, from kernel to userspace.",
+        lead: "eBPF probes",
+        what: "written with Aya, from kernel to userspace.",
       },
       {
         slug: "bumper",
         project: "Bumper",
-        what: "A memory allocator written from scratch.",
+        lead: "A memory allocator",
+        what: "written from scratch.",
       },
     ],
   },

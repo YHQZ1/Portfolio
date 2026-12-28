@@ -31,7 +31,7 @@ const PAGE_META: PageMeta = {
 const COMMANDS = [
   { label: "Core Competencies", id: "core-competencies" },
   { label: "Work Experience", id: "work-experience" },
-  { label: "Beyond the Code", id: "beyond-the-code" },
+  { label: "Outside the Terminal", id: "beyond-the-code" },
 ];
 
 function Chapter({
@@ -177,7 +177,7 @@ export default function About() {
           </Organization>
         </Chapter>
 
-        <Chapter id="beyond-the-code" title="Beyond the Code">
+        <Chapter id="beyond-the-code" title="Outside the Terminal">
           <Organization
             logo="/experience/gdg.webp"
             name="Google Developer Groups on Campus (GDG)"

@@ -6,6 +6,7 @@ import { getLogo } from "../../data/logos";
 import type { StackStory } from "../../data/stackStories";
 import ThemedImage from "../ui/ThemedImage";
 import { prefersReducedMotion } from "../../lib/motion";
+import { useSound } from "../../context/useSound";
 
 interface StackCardProps {
   name: string;
@@ -29,12 +30,16 @@ const stage = (t: number, start: number, end: number) => {
   return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
 };
 
-const cardSize = () => {
-  const { innerWidth: vw, innerHeight: vh } = window;
-  if (vw < 560) return { width: vw - 32, height: Math.min(vh - 40, 640) };
+const MIN_HEIGHT = 280;
 
-  const side = Math.min(500, vh - 32);
-  return { width: side, height: side };
+const cardSize = (measured: number) => {
+  const { innerWidth: vw, innerHeight: vh } = window;
+  const width = vw < 560 ? vw - 32 : 500;
+
+  return {
+    width,
+    height: Math.min(Math.max(measured + 2, MIN_HEIGHT), vh - 32),
+  };
 };
 
 const FACES = ["front", "back", "right", "left", "top", "bottom"] as const;
@@ -52,6 +57,53 @@ const behind = ({ left, right, top, bottom, width }: DOMRect) => {
 const SEAMS =
   "repeating-linear-gradient(to top, transparent 0 calc(12.5% - 1px), var(--c-faint) calc(12.5% - 1px) 12.5%)";
 
+function Path({ label, steps }: NonNullable<StackStory["path"]>) {
+  const width = steps.length * 100;
+  const line = `M50 6H${width - 50}`;
+
+  return (
+    <figure className="mt-6">
+      <figcaption className="eyebrow">{label}</figcaption>
+      <svg
+        aria-hidden="true"
+        viewBox={`0 0 ${width} 12`}
+        className="mt-3 w-full text-line-strong"
+        fill="none"
+        stroke="currentColor"
+      >
+        <path d={line} />
+        <path
+          d={line}
+          pathLength="100"
+          strokeWidth="2"
+          strokeDasharray="18 200"
+          className="streak stroke-fg"
+          style={{
+            animationDuration: "2.8s",
+            ["--from" as string]: 18,
+          }}
+        />
+        {steps.map((step, index) => (
+          <circle
+            key={step}
+            cx={index * 100 + 50}
+            cy="6"
+            r="4"
+            className="fill-face stroke-faint"
+          />
+        ))}
+      </svg>
+      <ol className="mt-1 flex text-center text-xs text-muted">
+        {steps.map((step) => (
+          <li key={step} className="flex-1">
+            {step}
+          </li>
+        ))}
+      </ol>
+    </figure>
+  );
+}
+
 export default function StackCard({
   name,
   story,
@@ -64,6 +116,7 @@ export default function StackCard({
   const box = useRef<HTMLDivElement>(null);
   const faces = useRef<Partial<Record<Face, HTMLDivElement>>>({});
   const content = useRef<HTMLDivElement>(null);
+  const body = useRef<HTMLDivElement>(null);
   const emblem = useRef<HTMLDivElement>(null);
   const backdrop = useRef<HTMLDivElement>(null);
   const holes = useRef<(HTMLDivElement | null)[]>([]);
@@ -72,11 +125,13 @@ export default function StackCard({
   const frame = useRef(0);
   const closing = useRef(false);
   const logo = getLogo(name);
+  const { play: sound } = useSound();
 
   const draw = useCallback(
     (t: number) => {
       progress.current = t;
-      const card = cardSize();
+      body.current!.style.width = `${cardSize(0).width - 2}px`;
+      const card = cardSize(body.current!.offsetHeight);
       const scale = origin.width / BOX.drawnWidth;
 
       const lift = stage(t, 0, 0.3);
@@ -121,8 +176,9 @@ export default function StackCard({
       }
 
       content.current!.style.opacity = String(stage(t, 0.82, 1));
-      emblem.current!.style.opacity = String(
-        stage(t, 0.3, 0.55) * (1 - stage(t, 0.74, 0.86))
+      emblem.current?.style.setProperty(
+        "opacity",
+        String(stage(t, 0.3, 0.55) * (1 - stage(t, 0.74, 0.86)))
       );
       backdrop.current!.style.opacity = String(stage(t, 0.15, 0.8));
       inFront.forEach((block, i) => {
@@ -172,8 +228,9 @@ export default function StackCard({
   const close = useCallback(() => {
     if (closing.current) return;
     closing.current = true;
+    sound("press");
     play(0, CLOSE_MS, onClose);
-  }, [play, onClose]);
+  }, [play, onClose, sound]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -272,71 +329,88 @@ export default function StackCard({
               )}
               <div
                 ref={content}
-                className="relative h-full overflow-y-auto p-7 sm:p-9"
+                className="relative h-full overflow-x-hidden overflow-y-auto"
               >
-                <div className="flex items-center gap-4">
-                  {logo && (
-                    <ThemedImage
-                      light={logo.logo}
-                      dark={logo.darkLogo}
-                      alt=""
-                      className="size-10"
-                      eager
-                    />
+                <div ref={body} className="p-7 sm:p-9">
+                  <div className="flex items-center gap-4">
+                    {logo && (
+                      <ThemedImage
+                        light={logo.logo}
+                        dark={logo.darkLogo}
+                        alt=""
+                        className="size-10"
+                        eager
+                      />
+                    )}
+                    <h2 className="text-3xl font-extralight tracking-tight text-fg">
+                      {name}
+                    </h2>
+                    <button
+                      ref={closeButton}
+                      type="button"
+                      onClick={close}
+                      aria-label="Close"
+                      className="ml-auto cursor-pointer p-2 text-muted transition-colors hover:text-fg"
+                    >
+                      <FiX />
+                    </button>
+                  </div>
+
+                  <p className="mt-5 text-xl leading-normal font-light text-fg">
+                    {story.why}
+                  </p>
+
+                  {story.tags && (
+                    <ul className="mt-4 flex flex-wrap gap-2">
+                      {story.tags.map((tag) => (
+                        <li
+                          key={tag}
+                          className="border border-line-strong px-2.5 py-1 text-xs text-muted"
+                        >
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
                   )}
-                  <h2 className="text-3xl font-extralight tracking-tight text-fg">
-                    {name}
-                  </h2>
-                  <button
-                    ref={closeButton}
-                    type="button"
-                    onClick={close}
-                    aria-label="Close"
-                    className="ml-auto cursor-pointer p-2 text-muted transition-colors hover:text-fg"
-                  >
-                    <FiX />
-                  </button>
+
+                  {story.path && <Path {...story.path} />}
+
+                  <ul className="mt-6">
+                    {story.uses.map(({ slug, project, lead, what }) => {
+                      const row = (
+                        <>
+                          <span className="w-24 shrink-0 text-fg">
+                            {project}
+                          </span>
+                          <span className="text-muted transition-colors group-hover:text-fg">
+                            {lead && (
+                              <span className="font-medium text-fg">
+                                {lead}{" "}
+                              </span>
+                            )}
+                            {what}
+                          </span>
+                        </>
+                      );
+                      const layout = "flex gap-4 py-3 text-sm leading-[1.6]";
+
+                      return (
+                        <li key={project} className="border-t border-line">
+                          {slug ? (
+                            <Link
+                              to={`/projects/${slug}`}
+                              className={`group ${layout}`}
+                            >
+                              {row}
+                            </Link>
+                          ) : (
+                            <div className={layout}>{row}</div>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </div>
-
-                <p className="mt-5 text-base leading-[1.7] text-fg">
-                  {story.why}
-                </p>
-
-                <ul className="mt-6">
-                  {story.uses.map(({ slug, project, what }) => {
-                    const row = (
-                      <>
-                        <span className="w-24 shrink-0 text-fg">{project}</span>
-                        <span className="text-muted transition-colors group-hover:text-fg">
-                          {what}
-                        </span>
-                      </>
-                    );
-                    const layout = "flex gap-4 py-3 text-sm leading-[1.6]";
-
-                    return (
-                      <li key={project} className="border-t border-line">
-                        {slug ? (
-                          <Link
-                            to={`/projects/${slug}`}
-                            className={`group ${layout}`}
-                          >
-                            {row}
-                          </Link>
-                        ) : (
-                          <div className={layout}>{row}</div>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-
-                <Link
-                  to="/stack"
-                  className="link-line mt-6 inline-block text-xs text-muted hover:text-fg"
-                >
-                  See the full stack
-                </Link>
               </div>
             </div>
           </div>

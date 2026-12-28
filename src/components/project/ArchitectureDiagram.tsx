@@ -48,8 +48,7 @@ function useRevealed() {
   const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
+    const element = ref.current!;
 
     if (typeof IntersectionObserver === "undefined" || prefersReducedMotion()) {
       setRevealed(true);

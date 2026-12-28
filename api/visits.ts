@@ -59,10 +59,9 @@ async function readStats(creds: Credentials) {
   };
 }
 
-async function fingerprint(request: Request, day: string) {
+async function fingerprint(request: Request, agent: string, day: string) {
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  const agent = request.headers.get("user-agent") ?? "";
   const data = new TextEncoder().encode(`${ip}|${agent}|${day}`);
   const digest = await crypto.subtle.digest("SHA-256", data);
   return Array.from(new Uint8Array(digest), (byte) =>
@@ -105,7 +104,7 @@ export async function POST(request: Request) {
       const [fresh] = await redis(creds, [
         [
           "SET",
-          `seen:${await fingerprint(request, day)}`,
+          `seen:${await fingerprint(request, agent, day)}`,
           "1",
           "NX",
           "EX",

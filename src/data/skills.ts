@@ -66,7 +66,7 @@ export const technicalSkills: TechnicalSkill[] = [
   {
     name: "TypeScript",
     tier: "core",
-    logo: "https://cdn.simpleicons.org/typescript/3178C6",
+    logo: "/skills/typescript-3178c6.svg",
     level: "Intermediate",
     experienceStart: "2025-10",
     category: ["Static Typing", "Interface Contracts", "Scalable Codebases"],
@@ -75,7 +75,7 @@ export const technicalSkills: TechnicalSkill[] = [
   {
     name: "Go",
     tier: "core",
-    logo: "https://cdn.simpleicons.org/go/00ADD8",
+    logo: "/skills/go-00add8.svg",
     level: "Intermediate",
     experienceStart: "2026-03",
     category: ["Goroutine Concurrency", "Microservices", "Systems Programming"],
@@ -84,8 +84,8 @@ export const technicalSkills: TechnicalSkill[] = [
   {
     name: "Rust",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/rust/000000",
-    darkLogo: "https://cdn.simpleicons.org/rust/FFFFFF",
+    logo: "/skills/rust-000000.svg",
+    darkLogo: "/skills/rust-ffffff.svg",
     level: "Intermediate",
     experienceStart: "2026-04",
     category: [
@@ -373,8 +373,8 @@ export const technicalSkills: TechnicalSkill[] = [
   {
     name: "Kafka",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/apachekafka/231F20",
-    darkLogo: "https://cdn.simpleicons.org/apachekafka/FFFFFF",
+    logo: "/skills/apachekafka-231f20.svg",
+    darkLogo: "/skills/apachekafka-ffffff.svg",
     level: "Intermediate",
     experienceStart: "2025-12",
     category: [
@@ -551,7 +551,7 @@ export const technicalSkills: TechnicalSkill[] = [
   {
     name: "PostgreSQL",
     tier: "core",
-    logo: "https://cdn.simpleicons.org/postgresql/4169E1",
+    logo: "/skills/postgresql-4169e1.svg",
     level: "Advanced",
     experienceStart: "2025-03",
     category: [
@@ -723,7 +723,7 @@ export const technicalSkills: TechnicalSkill[] = [
   {
     name: "Docker",
     tier: "core",
-    logo: "https://cdn.simpleicons.org/docker/2496ED",
+    logo: "/skills/docker-2496ed.svg",
     level: "Advanced",
     experienceStart: "2025-06",
     category: [
@@ -762,7 +762,7 @@ export const technicalSkills: TechnicalSkill[] = [
   {
     name: "Kubernetes",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/kubernetes/326CE5",
+    logo: "/skills/kubernetes-326ce5.svg",
     level: "Intermediate",
     experienceStart: "2025-09",
     category: [

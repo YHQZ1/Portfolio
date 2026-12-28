@@ -140,3 +140,51 @@ describe("visits API", () => {
     expect((await POST(request())).status).toBe(502);
   });
 });
+
+describe("visits API edge cases", () => {
+  it("fails when Redis reports an error", async () => {
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      json: async () => [{ error: "WRONGTYPE" }],
+    });
+
+    expect((await GET()).status).toBe(502);
+  });
+
+  it("reads an empty database as zero", async () => {
+    fetchMock.mockReturnValueOnce(reply(null, null, null));
+
+    expect(await (await GET()).json()).toEqual({
+      visitors: 0,
+      countries: 0,
+      since: null,
+    });
+  });
+
+  it("does not count a caller with no user agent", async () => {
+    fetchMock.mockReturnValueOnce(reply("1", 1, null));
+
+    const response = await POST(
+      new Request("http://localhost/api/visits", { method: "POST" })
+    );
+
+    expect(response.status).toBe(200);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("counts a caller with no forwarded address", async () => {
+    fetchMock
+      .mockReturnValueOnce(reply("OK"))
+      .mockReturnValueOnce(reply(1, 1))
+      .mockReturnValueOnce(reply("1", 0, null));
+
+    const response = await POST(
+      new Request("http://localhost/api/visits", {
+        method: "POST",
+        headers: { "user-agent": "Mozilla/5.0" },
+      })
+    );
+
+    expect(response.status).toBe(200);
+  });
+});

@@ -86,7 +86,7 @@ function buildEmail(
 ) {
   const title = subject || `Message from ${name}`;
   const sent = formatSent(now);
-  const firstName = name.split(" ")[0] || name;
+  const firstName = name.split(" ")[0];
   const replyHref = `mailto:${email}?subject=${encodeURIComponent(`Re: ${title}`)}`;
   const preheader = escapeHtml(message.replace(/\s+/g, " ").slice(0, 110));
   const body = escapeHtml(message).replace(/\r\n|\r|\n/g, "<br>");

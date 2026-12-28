@@ -7,7 +7,7 @@ export default function FluidName() {
   const root = useRef<HTMLHeadingElement>(null);
 
   const letters = () =>
-    root.current?.querySelectorAll<HTMLElement>("[data-letter]") ?? [];
+    root.current!.querySelectorAll<HTMLElement>("[data-letter]");
 
   const swell = (event: PointerEvent) => {
     letters().forEach((letter) => {

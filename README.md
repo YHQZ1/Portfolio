@@ -30,6 +30,7 @@ Projects, skills and background, built as a fast, data-driven single page app.
 - [Scripts](#scripts)
 - [Editing the content](#editing-the-content)
 - [Deployment](#deployment)
+- [Testing](#testing)
 - [Code quality](#code-quality)
 
 ---
@@ -40,20 +41,21 @@ This site is the single place that presents my work: the systems I have built, t
 
 It is a client-rendered React application with a handful of pages, a small dependency footprint and one small serverless function (the contact form). All pages ship in one bundle, so a reload or a page change never waits on a second download. The contact form posts to that function, which sends the message through Resend.
 
-| Route             | Page                                                                                                                                                                                                                                                                                                              |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`               | Home: a single screen with a short introduction that names the current role, three featured projects and nine featured skills (picked in `src/data/featured.ts`)                                                                                                                                                  |
-| `/projects`       | Projects: selected work, smaller builds and GitHub activity                                                                                                                                                                                                                                                       |
-| `/stack`          | Stack: technical skills and tools                                                                                                                                                                                                                                                                                 |
-| `/projects/:slug` | Project detail for a selected project: logo panel, architecture diagram, overview, highlights and the stack it uses                                                                                                                                                                                               |
-| `/about`          | About: short statement and a continuous intro beside a tall portrait, core competencies with the technologies behind each, work experience, the community journey as a timeline (horizontal on desktop, a LinkedIn-style vertical strip on smaller screens) and a closing statement with contact and resume links |
-| `/contact`        | Contact: statement, direct channels and a message form delivered through Resend                                                                                                                                                                                                                                   |
-| `*`               | Not found                                                                                                                                                                                                                                                                                                         |
+| Route             | Page                                                                                                                 |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `/`               | Home: a short introduction, an interactive diagram of nine featured tools, three featured projects and visit numbers |
+| `/projects`       | Projects: selected work, smaller builds and GitHub activity                                                          |
+| `/stack`          | Stack: technical skills and tools                                                                                    |
+| `/projects/:slug` | A selected project: logo panel, architecture diagram, overview, highlights and the stack it uses                     |
+| `/about`          | About: introduction and portrait, key figures, core competencies, work experience and community roles                |
+| `/contact`        | Contact: direct channels, call booking and a message form delivered through Resend                                   |
+| `*`               | Not found                                                                                                            |
 
 ## Features
 
 - **Skills index.** All skills are listed by what they are used for (languages, backend, frontend, data stores, cloud and DevOps, big data, AI and data science, testing), as logos and names in aligned columns. Core skills are shown brightest. Hovering or tapping one reveals its level, an experience duration calculated from its start date (so it never goes stale) and what it is used for.
-- **Project showcase.** Selected projects are tiles in the hero that open a detail page with a logo panel, an animated architecture diagram (logo and name on one row, centred in each node), an overview, highlights and a logo list of the stack used, taken from the diagram; hovering one dims the others and draws a line across its top. Focused projects live in an expandable archive list. Each links to its repository and, when one exists, a live demo.
+- **Stack diagram.** The home page draws nine featured tools as blocks joined by wires. Clicking a block lifts it into a card that says why the tool is used and where; the text is in `src/data/stackStories.ts`.
+- **Project showcase.** Selected projects appear as line drawings that dim the others on hover and open a detail page with a logo panel, an animated architecture diagram, an overview, highlights and the stack used. Focused projects live in an expandable list. Each links to its repository and, when one exists, a live demo.
 - **Tools and workflow.** The editors, API clients, package managers and collaboration tools I work with, grouped and shown right under the skills.
 - **GitHub activity.** Total contributions, active days, longest streak and busiest month for the last 12 months, above a grayscale contribution grid (hover or tap a day for its count; phones show the latest six months). Data comes from the public contributions API.
 - **Command palette.** Press `Ctrl+K` or `Cmd+K` on the projects, stack and about pages to jump to any section, with full keyboard navigation.
@@ -69,7 +71,7 @@ It is a client-rendered React application with a handful of pages, a small depen
 | Routing   | React Router 7                                                       |
 | Build     | Vite 6 with the React plugin                                         |
 | Styling   | Tailwind CSS 4, PostCSS, self-hosted Raleway                         |
-| Icons     | React Icons, plus local and CDN logos for skills                     |
+| Icons     | React Icons, plus local and remote logos for skills                  |
 | Data      | Public GitHub contributions API                                      |
 | Email     | Resend, called from a Vercel function (`api/contact.ts`)             |
 | Quality   | tsc, ESLint 9, Prettier, Vitest with Testing Library, GitHub Actions |
@@ -82,27 +84,31 @@ It is a client-rendered React application with a handful of pages, a small depen
 ├── public/
 │   ├── fonts/               Self-hosted Raleway (preloaded, no flash of unstyled text)
 │   ├── projects/            Light and dark logo variants for selected projects
-│   ├── skills/              Local logos for skills and tools (WebP, at most 96px, about 390 KB in total)
+│   ├── skills/              Local logos for skills and tools (mostly small WebP, some SVG)
+│   ├── contact/             Logos on the contact page
+│   ├── experience/          Organization logos on the about page
 │   ├── Resume.pdf
 │   ├── sitemap.xml
 │   └── robots.txt
 ├── src/
 │   ├── components/
 │   │   ├── ui/              Small reusable pieces: Container, SectionHeading, TextLink,
-│   │   │                    LinkRow, CodeLink, ThemedImage, ProjectLogo, Collapse, StackIndex
+│   │   │                    LinkRow, CodeLink, ThemedImage, ProjectLogo, Collapse, StackIndex,
+│   │   │                    ToolIndex, BookingLink, PageHeader, HoverHeading
 │   │   ├── layout/          PageLayout, ErrorBoundary, nav/ (Navbar and its parts),
 │   │   │                    ScrollProgress, ScrollToTop, ScrollToTopButton,
 │   │   │                    CommandPalette, ShortcutHint
-│   │   ├── home/            FluidName, ProjectDrawing, SiteStats, StackCluster
+│   │   ├── home/            FluidName, ProjectDrawing, SiteStats, StackCluster, StackCard
 │   │   ├── project/         ProjectShowcase, ProjectArchive, GitHubActivity,
 │   │   │                    ArchitectureDiagram, ProjectPager
-│   │   └── about/           Organization, RoleTimeline
+│   │   └── about/           Organization
 │   ├── context/             ThemeProvider and SoundProvider with their hooks
 │   ├── data/
 │   │   ├── skills.ts        Skills, tiers, levels and topics
 │   │   ├── tools.ts         Tools and workflow
 │   │   ├── projects.ts      Selected and focused projects
 │   │   ├── featured.ts      Projects and skills shown on the home page
+│   │   ├── stackStories.ts  Text on the home page's tool cards
 │   │   ├── about.ts         About page copy, competencies and roles
 │   │   ├── links.ts         Social and contact links
 │   │   ├── site.ts          Site URL, email and GitHub username
@@ -110,11 +116,11 @@ It is a client-rendered React application with a handful of pages, a small depen
 │   │   ├── logos.ts         Logo lookup by name
 │   │   └── types.ts         Shared data shapes
 │   ├── hooks/               usePageMeta, useContributions and other hooks
-│   ├── lib/                 sounds.ts, the Web Audio sound engine
+│   ├── lib/                 sounds.ts (Web Audio sound engine) and motion.ts
 │   ├── pages/               Home, Projects, Stack, ProjectDetail, About, Contact, NotFound
 │   ├── App.tsx              Routes
 │   ├── main.tsx             Application entry point
-│   ├── test/                Vitest setup (browser API stubs)
+│   ├── test/                Vitest setup, helpers and tests that need mocked data
 │   └── index.css            Tailwind import, color tokens, the eyebrow and body-text utilities and global styles
 ├── api/                     contact.ts and visits.ts, the Vercel functions (one self-contained file each)
 ├── .github/                 CI workflow, Dependabot config and PR template
@@ -129,7 +135,7 @@ It is a client-rendered React application with a handful of pages, a small depen
 
 ## Getting started
 
-You need Node.js 20 or newer.
+You need Node.js 22.22 or newer (24 is what CI uses).
 
 ```bash
 git clone https://github.com/YHQZ1/Portfolio.git
@@ -158,9 +164,9 @@ npm run preview
 | `npm run lint`         | Run ESLint and fail on any warning          |
 | `npm test`             | Run the Vitest suite once                   |
 | `npm run test:watch`   | Run Vitest in watch mode                    |
+| `npm run coverage`     | Run the tests and require 100% coverage     |
 | `npm run format`       | Format the repository with Prettier         |
 | `npm run format:check` | Check formatting without writing changes    |
-| `./git.sh "message"`   | Stage everything, commit and push to `main` |
 
 ## Editing the content
 
@@ -207,11 +213,11 @@ All content lives in `src/data`. Add, change or remove an entry and the page upd
   live: null,
   logo: { light: "/projects/hatch-light.svg", dark: "/projects/hatch-dark.svg" },
   highlights: ["..."],
-  architecture: { cols: 3, nodes: [...], edges: [...], note: "..." },
+  architecture: { stages: [...], nodes: [...], edges: [...] },
 }
 ```
 
-`category` is `selected` or `focused`. Selected projects get a card with a logo and a detail page at `/projects/<slug>`, and the card grid adapts to any number of them. Focused projects only need `slug`, `title`, `summary`, `description`, `tags`, `github` and `live`, and appear in the expandable archive. When `live` is `null`, the demo link is hidden.
+`category` is `selected` or `focused`. Selected projects get a drawing on the projects page (add one for the new slug in `src/components/home/ProjectDrawing.tsx`) and a detail page at `/projects/<slug>`. Focused projects only need `slug`, `title`, `summary`, `description`, `tags`, `github` and `live`, and appear in the expandable list. When `live` is `null`, the demo link is hidden.
 
 Architecture diagrams are plain data and flow left to right: `stages` are the labelled columns, and each node has a `col` (its stage) and a `row` (rows can be fractional, for example `0.5`, to centre a node between two others), a `title`, an optional `sub` line, optional `icons` (names of skills or tools, so their logos are reused, including dark variants) and a `kind` of `service`, `store` or `external`. Each edge connects two node ids. The diagram is drawn from this and follows the light and dark themes.
 
@@ -259,16 +265,27 @@ docker run --rm -p 8080:80 portfolio
 
 The site is then available at [http://localhost:8080](http://localhost:8080).
 
+## Testing
+
+Tests use Vitest with Testing Library and live next to the code they cover.
+
+```bash
+npm test
+npm run coverage
+```
+
+`npm run coverage` measures every file in `src` and `api` and fails if statements, branches, functions or lines fall below 100%. It prints a summary and writes a browsable report to `coverage/index.html`. The thresholds are set in `vite.config.ts`.
+
+The suite renders every route, drives the interactive parts (navigation, the command palette, the tool cards, the GitHub grid, the contact form), tests both serverless functions, and checks the data: project slugs are unique, architecture diagrams are consistent, diagram icons resolve to logos and every local logo file exists. Coverage shows that code ran under test; it does not check how the pages look.
+
 ## Code quality
 
 - **TypeScript** runs in strict mode. `npm run build` type-checks before bundling, so a type error fails the build. Skills, tools, projects and links are typed in `src/data`, so a mistyped tier, level or filter key is a compile error.
 - **ESLint** runs the recommended rules with typescript-eslint, React Hooks and React Refresh checks. `npm run lint` fails on any warning.
 - **Prettier** formats the whole repository. Its settings are in `.prettierrc`, and `.prettierignore` skips build output, dependencies and static assets.
-- **Design tokens.** Every colour is one of eight semantic tokens (`bg`, `surface`, `raised`, `line`, `line-strong`, `fg`, `muted`, `faint`) defined once in `src/index.css` for light and dark, and used as Tailwind classes such as `bg-surface` or `text-muted`. Components never hard-code colours, and switching theme only flips a class on the page. Two shared recipes, `eyebrow` (small uppercase labels) and `body-text` (long-form copy), are defined next to the tokens. `index.html` repeats the two background colours so the page does not flash before the CSS loads; keep them in sync.
-- **Mobile and tablet.** Every page is checked from 320px up, with no horizontal scroll at any width. Below 1024px the navbar becomes a full-screen menu that locks page scroll and closes on Escape or navigation. Small controls get larger invisible tap areas (the `tap-area` utility); the contribution grid shows the latest 18 weeks on phones and can be scrubbed by dragging a finger across it; the architecture diagram keeps its text readable and scrolls sideways; the skills lists flow as wrapped rows on phones (a grid from tablet up); the About portrait comes first on phones; form fields use 18px text so iOS does not zoom in on focus.
+- **Design tokens.** Colours are semantic tokens (`bg`, `face`, `surface`, `raised`, `line`, `line-strong`, `fg`, `muted`, `faint`) defined once in `src/index.css` for light (warm cream) and dark, and used as Tailwind classes such as `bg-surface` or `text-muted`. Switching theme flips a class on the page. Brand colours for logos and projects are the exception. Shared recipes such as `eyebrow`, `body-text` and `link-line` (the underline that draws in on hover) sit next to the tokens. `index.html` repeats the two background colours so the page does not flash before the CSS loads; keep them in sync.
+- **Screen sizes.** Layouts adapt from small phones to wide monitors. Below 1024px the navbar becomes a full-screen menu that locks page scroll and closes on Escape or navigation. The contribution grid shows the latest 18 weeks on phones and can be scrubbed by dragging across it, and the architecture diagram scrolls sideways to keep its text readable.
 - **Theme switching.** The theme change spreads across the page in a circle from the toggle button (the View Transitions API, with a half-second clip-path animation on the new theme; the toggle icon turns in step). It falls back to an instant switch in browsers without the API, when the person prefers reduced motion, or if the browser never renders the transition (a safety timeout applies the theme anyway). CSS transitions are paused for the swap (the `theme-switching` class), so every colour changes in the same frame.
-- **Sound (opt-in).** The speaker button in the navbar turns on small synthesized sounds (Web Audio, so no audio files): a pitched tick as you move across the contribution grid, a sweep with the theme change, a click when you copy the Discord handle and a chime when a message sends. It is off by default, remembers your choice, stays silent until you have interacted with the page, and never plays in a background tab. The engine is in `src/lib/sounds.ts` and the opt-in state in `src/context/SoundContext.tsx`.
+- **Sound (opt-in).** The speaker button in the navbar turns on small synthesized sounds (Web Audio, so no audio files): a pitched tick as you move across the contribution grid, a sweep with the theme change, a key press when you open or close a tool card or a smaller build, a click when you copy the Discord handle, a chime when a message sends and a low tone when it fails. It is off by default, remembers your choice, stays silent until you have interacted with the page, and never plays in a background tab. The engine is in `src/lib/sounds.ts` and the opt-in state in `src/context/SoundContext.tsx`.
 - **Resilience.** An error boundary in `PageLayout` shows a reload prompt if a page throws, and resets when you navigate.
-- **Tests** use Vitest with Testing Library. Unit tests cover the contribution statistics and the contact function (validation, honeypot, rate limit, escaping, Resend failures); data tests check that project slugs are unique, every architecture diagram is internally consistent, every diagram icon resolves to a logo and every local logo file exists; page tests render each route and exercise the contact form, including the success and failure paths with the API mocked.
-- **CI** (`.github/workflows/ci.yml`) runs a clean install, the formatting check, type check, lint, tests and a production build on every pull request and on pushes to `main`. Dependabot proposes grouped weekly dependency updates and monthly GitHub Actions and Docker updates.
-- Comments are kept for the non-obvious why (browser quirks, deliberate trade-offs); names and structure carry the rest.
+- **CI** (`.github/workflows/ci.yml`) runs a clean install, the formatting check, type check, lint, the tests with the coverage requirement and a production build on every pull request and on pushes to `main`. Dependabot proposes grouped weekly dependency updates and monthly GitHub Actions and Docker updates.

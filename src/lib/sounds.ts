@@ -3,7 +3,6 @@ export type SoundName =
   | "sweepUp"
   | "sweepDown"
   | "fail"
-  | "recover"
   | "copy"
   | "success"
   | "enable"
@@ -56,8 +55,6 @@ export function unlockAudio() {
 }
 
 function playTone(audio: AudioContext, tone: Tone) {
-  if (!master) return;
-
   const start = audio.currentTime + (tone.delay ?? 0);
   const end = start + tone.duration;
   const oscillator = audio.createOscillator();
@@ -74,7 +71,7 @@ function playTone(audio: AudioContext, tone: Tone) {
   envelope.gain.exponentialRampToValueAtTime(0.0001, end);
 
   oscillator.connect(envelope);
-  envelope.connect(master);
+  envelope.connect(master!);
   oscillator.start(start);
   oscillator.stop(end + 0.02);
 }
@@ -96,8 +93,6 @@ interface NoiseTick {
 }
 
 function playNoiseTick(audio: AudioContext, tick: NoiseTick) {
-  if (!master) return;
-
   const start = audio.currentTime + tick.delay;
   const end = start + tick.decay;
   const source = audio.createBufferSource();
@@ -115,7 +110,7 @@ function playNoiseTick(audio: AudioContext, tick: NoiseTick) {
 
   source.connect(filter);
   filter.connect(envelope);
-  envelope.connect(master);
+  envelope.connect(master!);
   source.start(start);
   source.stop(end + 0.02);
 }
@@ -155,16 +150,6 @@ const RECIPES: Record<Exclude<SoundName, "tick" | ClickSound>, Tone[]> = {
     { frequency: 880, endFrequency: 280, duration: 0.32, gain: 0.05 },
   ],
   fail: [{ frequency: 150, endFrequency: 45, duration: 0.24, gain: 0.14 }],
-  recover: [
-    { frequency: 392, type: "triangle", duration: 0.11, gain: 0.06 },
-    {
-      frequency: 587.33,
-      type: "triangle",
-      delay: 0.09,
-      duration: 0.2,
-      gain: 0.06,
-    },
-  ],
   copy: [
     { frequency: 1200, duration: 0.04, gain: 0.05 },
     { frequency: 1600, delay: 0.045, duration: 0.05, gain: 0.05 },

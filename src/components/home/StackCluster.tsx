@@ -3,6 +3,7 @@ import { getLogo } from "../../data/logos";
 import { FEATURED_SKILLS } from "../../data/featured";
 import { STACK_STORIES } from "../../data/stackStories";
 import StackCard from "./StackCard";
+import { useSound } from "../../context/useSound";
 
 const W = 34;
 const H = 17;
@@ -163,9 +164,11 @@ export default function StackCluster({
     inFront: DOMRect[];
   } | null>(null);
   const trigger = useRef<SVGGElement | null>(null);
+  const { play } = useSound();
 
   const open = (name: string) => (block: SVGGElement) => {
     trigger.current = block;
+    play("press");
     const origin = block.getBoundingClientRect();
     const inFront: DOMRect[] = [];
     let next = block.nextElementSibling as SVGGElement | null;

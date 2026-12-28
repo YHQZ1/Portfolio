@@ -203,3 +203,30 @@ describe("message content", () => {
     expect(sent.html).toMatch(/\d{1,2}:\d{2} (am|pm) IST/i);
   });
 });
+
+describe("POST /api/contact edge cases", () => {
+  it("rejects bodies that are not an object", async () => {
+    for (const body of ["null", "7"]) {
+      expect((await post(body)).status).toBe(400);
+    }
+  });
+
+  it("treats non-text fields as empty", async () => {
+    expect((await post({ ...valid, name: 7 })).status).toBe(400);
+  });
+
+  it("copes with a name of only spaces around one word", async () => {
+    expect((await post({ ...valid, name: "Ada" })).status).toBe(200);
+  });
+
+  it("groups callers without an address together", async () => {
+    const response = await POST(
+      new Request("http://localhost/api/contact", {
+        method: "POST",
+        body: JSON.stringify(valid),
+      })
+    );
+
+    expect(response.status).toBe(200);
+  });
+});

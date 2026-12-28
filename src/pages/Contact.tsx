@@ -89,6 +89,7 @@ export default function Contact() {
       setFormData({ user_name: "", user_email: "", subject: "", message: "" });
     } catch {
       setSubmitStatus("error");
+      play("fail");
     } finally {
       setIsSubmitting(false);
     }
