@@ -39,6 +39,9 @@ updates:
     schedule:
       interval: monthly
     ignore:
+      # keep the image on the Node version that CI runs
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
       # odd-numbered Node releases never become long-term support
       - dependency-name: node
         versions: ["25.x", "27.x"]
