@@ -1,6 +1,5 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { CONTACT_EMAIL } from "../src/data/site";
 import { POST } from "./contact";
 
 let visitor = 0;
@@ -45,7 +44,7 @@ afterEach(() => {
 });
 
 describe("POST /api/contact", () => {
-  it("delivers only to the site address, whatever the environment says", async () => {
+  it("delivers only to the fixed inbox, whatever the environment says", async () => {
     const response = await post(valid);
 
     expect(response.status).toBe(200);
@@ -57,7 +56,7 @@ describe("POST /api/contact", () => {
     expect(init.headers.authorization).toBe("Bearer re_test_key");
 
     const sent = JSON.parse(init.body);
-    expect(sent.to).toEqual([CONTACT_EMAIL]);
+    expect(sent.to).toEqual(["rupareluttkarsh2309@gmail.com"]);
     expect(sent.reply_to).toBe("ada@example.com");
     expect(sent.subject).toBe("[Portfolio] Hello");
     expect(sent.from).toContain("onboarding@resend.dev");

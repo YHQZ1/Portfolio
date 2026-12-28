@@ -233,7 +233,7 @@ The notification is a hand-written, email-safe HTML template (table layout, inli
 
 What the function does: accepts `POST` only, caps the request at 16 KB, limits one sender to 5 messages per 10 minutes (per serverless instance, so add a Vercel firewall rule for a hard limit), validates every field, strips line breaks from header fields, escapes HTML, silently drops submissions that fill the hidden `website` honeypot field, and sets the visitor's address as `Reply-To` so you can answer directly.
 
-Messages are always delivered to the address in `src/data/site.ts` (`rupareluttkarsh2309@gmail.com`, the email of the Resend account). The recipient is deliberately not configurable, so it cannot be redirected through the environment. Set these environment variables (see `.env.example`):
+Messages are always delivered to the address in `api/contact.ts` (`rupareluttkarsh2309@gmail.com`, the email of the Resend account). The recipient is deliberately not configurable, so it cannot be redirected through the environment. Set these environment variables (see `.env.example`):
 
 | Variable             | Required | Purpose                                                                                                                                                   |
 | -------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
