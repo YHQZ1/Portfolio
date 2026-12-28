@@ -13,6 +13,14 @@ updates:
       # v7 adds React Compiler rules that flag several effects; adopt on purpose
       - dependency-name: eslint-plugin-react-hooks
         update-types: ["version-update:semver-major"]
+      # match the Node version that CI runs
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # move to v10 together with the plugins that support it
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
     groups:
       production:
         dependency-type: production
