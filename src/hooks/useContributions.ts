@@ -41,7 +41,6 @@ export function computeStats(days: ContributionDay[]): ContributionStats {
     months.set(key, (months.get(key) ?? 0) + day.count);
   }
 
-  // today may not have any activity yet, so the streak ends at yesterday
   let currentStreak = 0;
   let index = days.length - 1;
   if (index >= 0 && days[index].count === 0) index -= 1;

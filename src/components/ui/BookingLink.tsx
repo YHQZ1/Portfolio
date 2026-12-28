@@ -29,7 +29,6 @@ export default function BookingLink({
     setStatus("loading");
 
     try {
-      // Keep the SDK out of the initial bundle and load it on demand.
       const { getCalApi } = await import("@calcom/embed-react");
       const cal = await getCalApi();
       const script = document.querySelector<HTMLScriptElement>(

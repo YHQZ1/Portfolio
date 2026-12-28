@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import type { Architecture, DiagramNode } from "../../data/projects";
 import { getLogo } from "../../data/logos";
 import ThemedImage from "../ui/ThemedImage";
+import { prefersReducedMotion } from "../../lib/motion";
 
 const NODE_W = 188;
 const NODE_H = 80;
@@ -50,10 +51,7 @@ function useRevealed() {
     const element = ref.current;
     if (!element) return;
 
-    if (
-      typeof IntersectionObserver === "undefined" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    if (typeof IntersectionObserver === "undefined" || prefersReducedMotion()) {
       setRevealed(true);
       return;
     }
@@ -91,8 +89,6 @@ export default function ArchitectureDiagram({
   const height = y(maxRow) + NODE_H + PAD;
   const byId = new Map(nodes.map((node) => [node.id, node]));
 
-  // Everything is laid out in the same coordinate space as the SVG viewBox and
-  // converted to percentages / container-query units so text scales with it.
   const pctX = (value: number) => `${(value / width) * 100}%`;
   const pctY = (value: number) => `${(value / height) * 100}%`;
   const unit = (value: number) => `${(value / width) * 100}cqw`;
@@ -102,7 +98,7 @@ export default function ArchitectureDiagram({
       ref={ref}
       role="img"
       aria-label={`${title} architecture diagram`}
-      className="relative mx-auto w-full min-w-(--diagram-min-phone) sm:min-w-(--diagram-min)"
+      className="relative mx-auto w-full min-w-(--diagram-min-phone) lg:min-w-(--diagram-min)"
       style={
         {
           containerType: "inline-size",

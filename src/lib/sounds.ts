@@ -9,7 +9,6 @@ export type SoundName =
   | "enable"
   | "press";
 
-// Short mechanical clicks, built from filtered noise rather than tones.
 type ClickSound = "press";
 
 export interface SoundOptions {
@@ -28,8 +27,6 @@ interface Tone {
 const MASTER_GAIN = 0.8;
 const TICK_INTERVAL = 45;
 
-// Pentatonic notes (C5 D5 E5 G5 A5) so scrubbing across values always sounds
-// pleasant, whatever order the days are visited in.
 const TICK_NOTES = [523.25, 587.33, 659.25, 783.99, 880];
 
 let context: AudioContext | null = null;
@@ -38,7 +35,6 @@ let lastTick = 0;
 let noise: AudioBuffer | null = null;
 
 function getContext(): AudioContext | null {
-  // Browsers only allow audio after the person has interacted with the page.
   if (navigator.userActivation && !navigator.userActivation.hasBeenActive) {
     return null;
   }
@@ -83,7 +79,6 @@ function playTone(audio: AudioContext, tone: Tone) {
   oscillator.stop(end + 0.02);
 }
 
-// A shared half-second of white noise; click sounds are shaped from it.
 function getNoise(audio: AudioContext): AudioBuffer {
   if (noise && noise.sampleRate === audio.sampleRate) return noise;
   noise = audio.createBuffer(1, audio.sampleRate / 2, audio.sampleRate);
@@ -96,12 +91,10 @@ interface NoiseTick {
   delay: number;
   frequency: number;
   q: number;
-  /** Seconds until it has faded out. */
   decay: number;
   gain: number;
 }
 
-// A single filtered click shaped from the shared noise buffer.
 function playNoiseTick(audio: AudioContext, tick: NoiseTick) {
   if (!master) return;
 
@@ -127,8 +120,6 @@ function playNoiseTick(audio: AudioContext, tick: NoiseTick) {
   source.stop(end + 0.02);
 }
 
-// A button being pressed: a sharp click with a soft low thock under it, then
-// a lighter click as it comes back up.
 function playPress(audio: AudioContext) {
   const jitter = () => 0.9 + Math.random() * 0.2;
   playNoiseTick(audio, {

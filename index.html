@@ -7,7 +7,7 @@
 
     <style>
       html {
-        background-color: #efeee9;
+        background-color: #f7f3ea;
         color-scheme: light;
       }
       html.dark {
@@ -31,7 +31,7 @@
     <meta
       name="theme-color"
       media="(prefers-color-scheme: light)"
-      content="#efeee9"
+      content="#f7f3ea"
     />
     <meta
       name="theme-color"
@@ -48,6 +48,18 @@
     />
 
     <title>Uttkarsh Ruparel | Software Engineer</title>
+    <script>
+      (function () {
+        var names = {
+          projects: "Projects",
+          stack: "Stack",
+          about: "About",
+          contact: "Contact",
+        };
+        var name = names[location.pathname.split("/")[1]];
+        if (name) document.title = name + " | Uttkarsh Ruparel";
+      })();
+    </script>
 
     <meta
       name="description"

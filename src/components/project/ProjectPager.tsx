@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import type { Project } from "../../data/projects";
 
 function PagerLink({
@@ -10,8 +9,6 @@ function PagerLink({
   direction: "previous" | "next";
 }) {
   const isNext = direction === "next";
-  // "Escrow Stock Exchange | ESX": show the short form quietly after the name
-  // instead of letting the pipe wrap onto its own line.
   const [name, short] = project.title.split(" | ");
 
   return (
@@ -24,13 +21,9 @@ function PagerLink({
       }`}
     >
       <span className="flex items-center gap-2 eyebrow transition-colors duration-300 group-hover:text-fg group-focus-visible:text-fg">
-        {!isNext && (
-          <FiArrowLeft className="transition-transform duration-300 group-hover:-translate-x-1" />
-        )}
-        {isNext ? "Next project" : "Previous project"}
-        {isNext && (
-          <FiArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
-        )}
+        <span className="link-line">
+          {isNext ? "Next project" : "Previous project"}
+        </span>
       </span>
       <span className="text-3xl leading-[1.15] font-extralight tracking-tight text-balance text-fg sm:text-4xl lg:text-5xl">
         {name}

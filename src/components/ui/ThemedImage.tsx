@@ -3,6 +3,7 @@ interface ThemedImageProps {
   dark?: string;
   alt: string;
   className?: string;
+  eager?: boolean;
 }
 
 const layer = "absolute inset-0 h-full w-full object-contain";
@@ -12,7 +13,10 @@ export default function ThemedImage({
   dark,
   alt,
   className = "",
+  eager = false,
 }: ThemedImageProps) {
+  const loading = eager ? "eager" : "lazy";
+
   if (!dark || dark === light) {
     return (
       <img
@@ -20,6 +24,8 @@ export default function ThemedImage({
         alt={alt}
         className={`${className} object-contain`}
         draggable={false}
+        loading={loading}
+        decoding="async"
       />
     );
   }
@@ -31,6 +37,8 @@ export default function ThemedImage({
         alt={alt}
         className={`${layer} dark:opacity-0`}
         draggable={false}
+        loading={loading}
+        decoding="async"
       />
       <img
         src={dark}
@@ -38,6 +46,8 @@ export default function ThemedImage({
         aria-hidden="true"
         className={`${layer} opacity-0 dark:opacity-100`}
         draggable={false}
+        loading={loading}
+        decoding="async"
       />
     </span>
   );

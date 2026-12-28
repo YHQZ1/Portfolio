@@ -14,7 +14,6 @@ function request(headers: Record<string, string> = {}) {
   });
 }
 
-// Upstash answers each pipeline with one { result } entry per command.
 const reply = (...results: unknown[]) =>
   Promise.resolve({
     ok: true,

@@ -1,12 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaMoon, FaSun } from "react-icons/fa";
-import {
-  FiArrowUpRight,
-  FiChevronDown,
-  FiVolume2,
-  FiVolumeX,
-} from "react-icons/fi";
+import { FiChevronDown, FiVolume2, FiVolumeX } from "react-icons/fi";
 import { useSound } from "../../../context/useSound";
 import BookingLink from "../../ui/BookingLink";
 import { FiCalendar } from "react-icons/fi";
@@ -21,6 +16,16 @@ export function Logo({ className = "h-8 w-8" }: { className?: string }) {
       alt="Portfolio Logo"
       className={`${className} shrink-0 cursor-default select-none`}
       draggable={false}
+    />
+  );
+}
+
+function NavUnderline({ active = false }: { active?: boolean }) {
+  return (
+    <span
+      className={`absolute inset-x-0 -bottom-0.5 h-px origin-left bg-current transition-transform duration-300 ${
+        active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+      }`}
     />
   );
 }
@@ -40,13 +45,7 @@ export function NavLinks({ gap = "gap-8" }: { gap?: string }) {
             }`}
           >
             {label}
-            <span
-              className={`absolute inset-x-0 -bottom-0.5 h-px origin-left bg-current transition-transform duration-300 ${
-                isActive(to)
-                  ? "scale-x-100"
-                  : "scale-x-0 group-hover:scale-x-100"
-              }`}
-            />
+            <NavUnderline active={isActive(to)} />
           </Link>
         </li>
       ))}
@@ -55,10 +54,10 @@ export function NavLinks({ gap = "gap-8" }: { gap?: string }) {
           href={resumePDF}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-1 py-1 opacity-60 transition-opacity hover:opacity-100"
+          className="group relative block py-1 opacity-60 transition-opacity hover:opacity-100"
         >
           Resume
-          <FiArrowUpRight className="text-xs transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          <NavUnderline />
         </a>
       </li>
     </ul>
@@ -158,7 +157,6 @@ export function ConnectMenu() {
               <FiCalendar className="size-4 text-muted" />
               Book a call
             </span>
-            <FiArrowUpRight className="text-xs text-faint" />
           </BookingLink>
           {socialLinks.map(({ name, url, icon: Icon }) => (
             <a
@@ -173,7 +171,6 @@ export function ConnectMenu() {
                 <Icon className="size-4 text-muted" />
                 {name}
               </span>
-              <FiArrowUpRight className="text-xs text-faint" />
             </a>
           ))}
           {discord && DiscordIcon && (

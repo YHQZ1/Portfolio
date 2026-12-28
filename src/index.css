@@ -27,19 +27,23 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --c-bg: #efeee9;
-  --c-surface: #f5f3ee;
-  --c-raised: #e8e6e0;
-  --c-line: #dcd9d1;
-  --c-line-strong: #c7c3b9;
-  --c-fg: #242320;
-  --c-muted: #57554f;
-  --c-faint: #68655f;
-  --c-selection-bg: rgb(0 0 0 / 10%);
+  --c-bg: #f7f3ea;
+  --c-face: #fffdf8;
+  --c-surface: #fcf9f2;
+  --c-raised: #eee8da;
+  --c-line: #e5ddcc;
+  --c-line-strong: #c9bea6;
+  --c-fg: #1d1a15;
+  --c-muted: #4d483f;
+  --c-faint: #756e60;
+  --c-accent-shade: 28%;
+  --c-selection-bg: rgb(29 26 21 / 12%);
 }
 
 .dark {
   --c-bg: #0a0a0a;
+  --c-face: #0a0a0a;
+  --c-accent-shade: 0%;
   --c-surface: #0f0f0f;
   --c-raised: #151515;
   --c-line: #1f1f1f;
@@ -52,6 +56,7 @@
 
 @theme inline {
   --color-bg: var(--c-bg);
+  --color-face: var(--c-face);
   --color-surface: var(--c-surface);
   --color-raised: var(--c-raised);
   --color-line: var(--c-line);
@@ -108,6 +113,22 @@ html.theme-switching *::after {
   }
 }
 
+@utility link-line {
+  padding-bottom: 2px;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px
+    no-repeat;
+  transition:
+    background-size 300ms,
+    color 300ms;
+
+  &:hover,
+  a:hover &,
+  a:focus-visible &,
+  button:hover & {
+    background-size: 100% 1px;
+  }
+}
+
 @utility tap-area {
   position: relative;
 
@@ -150,25 +171,14 @@ html.theme-switching *::after {
 
 @keyframes page-resolve {
   from {
-    opacity: 0;
-    filter: blur(10px);
-    translate: 0 12px;
-  }
-  to {
-    opacity: 1;
-    filter: none;
-    translate: 0 0;
+    opacity: 0.35;
+    filter: blur(8px);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-reveal-state="pending"]:not(:focus-within) {
-    opacity: 0;
-  }
-
-  [data-reveal-state="visible"]:not(:focus-within) {
-    animation: page-resolve 750ms cubic-bezier(0.22, 1, 0.36, 1)
-      var(--reveal-delay, 0ms) backwards;
+  .page-enter {
+    animation: page-resolve 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
 }
 
@@ -184,29 +194,8 @@ html {
   overflow-x: hidden;
 }
 
-/* clip, not hidden: hidden would turn the body into a scroll container and
-   break position: sticky for everything inside it. */
 body {
   overflow-x: clip;
-}
-
-.sig-stroke {
-  stroke-dasharray: 1 2;
-  stroke-dashoffset: 1;
-  animation: sig-draw 1s ease-in-out forwards;
-}
-
-@keyframes sig-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sig-stroke {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
 }
 
 .edge-flow {
@@ -225,5 +214,38 @@ body {
     animation: none;
     stroke-dasharray: none;
     opacity: 0;
+  }
+}
+
+@keyframes scan {
+  to {
+    translate: 73px 37px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scan {
+    animation: scan 3.2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes streak {
+  from {
+    stroke-dashoffset: var(--from);
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .streak {
+    animation: streak linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streak {
+    display: none;
   }
 }

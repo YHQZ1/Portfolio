@@ -192,7 +192,8 @@ export const toolsAndWorkflow: Tool[] = [
   {
     name: "Notion",
     group: "Collaboration",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/4/45/Notion_app_logo.png",
+    logo: "https://cdn.simpleicons.org/notion/000000",
+    darkLogo: "https://cdn.simpleicons.org/notion/FFFFFF",
     category: ["Documentation", "Project Planning", "Team Wikis"],
   },
 ];

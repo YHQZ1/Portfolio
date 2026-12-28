@@ -1,0 +1,13 @@
+export const FEATURED_PROJECTS = ["provenance", "kprobe", "esx"];
+
+export const FEATURED_SKILLS = [
+  "Go",
+  "TypeScript",
+  "Kafka",
+  "Kubernetes",
+  "AWS",
+  "PostgreSQL",
+  "Redis",
+  "Docker",
+  "Rust",
+];

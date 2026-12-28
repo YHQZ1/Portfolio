@@ -9,6 +9,8 @@ import Contact from "./Contact";
 import Home from "./Home";
 import NotFound from "./NotFound";
 import ProjectDetail from "./ProjectDetail";
+import Projects from "./Projects";
+import Stack from "./Stack";
 
 const contactApi = vi.fn();
 
@@ -18,6 +20,8 @@ function renderAt(path: string, ui?: ReactNode) {
       <MemoryRouter initialEntries={[path]}>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/stack" element={<Stack />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/projects/:slug" element={<ProjectDetail />} />
@@ -51,44 +55,67 @@ beforeEach(() => {
   );
 });
 
+const hrefs = () =>
+  screen.getAllByRole("link").map((link) => link.getAttribute("href"));
+
 describe("Home", () => {
-  it("renders the main sections and the activity stats", async () => {
+  it("introduces Uttkarsh and points to the other pages", () => {
     renderAt("/");
 
-    for (const heading of [
-      "Smaller Builds",
-      "Technical Skills",
-      "Tools & Workflow",
-      "Activity",
-    ]) {
-      expect(
-        screen.getByRole("heading", { name: new RegExp(heading) })
-      ).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { level: 1, name: /Hey, I'm Uttkarsh/ })
+    ).toBeTruthy();
+
+    for (const path of ["/about", "/contact"]) {
+      expect(hrefs()).toContain(path);
+    }
+  });
+
+  it("features three projects and leaves the rest to the projects page", () => {
+    renderAt("/");
+
+    expect(hrefs().filter((href) => href?.startsWith("/projects/"))).toEqual([
+      "/projects/provenance",
+      "/projects/kprobe",
+      "/projects/esx",
+    ]);
+    expect(screen.queryByText("Smaller Builds")).toBeNull();
+    expect(screen.queryByText("Technical Skills")).toBeNull();
+  });
+
+  it.each([
+    ["/#selected-work", /Things I've built/],
+    ["/#my-work", /Things I've built/],
+    ["/#activity", /Things I've built/],
+    ["/#technical-skills", /My toolkit/],
+    ["/#tools-and-workflow", /My toolkit/],
+  ])("sends the old %s link to its new page", (path, title) => {
+    renderAt(path);
+    expect(screen.getByRole("heading", { level: 1, name: title })).toBeTruthy();
+  });
+});
+
+describe("Projects", () => {
+  it("lists selected and smaller projects with the activity stats", async () => {
+    renderAt("/projects");
+
+    for (const heading of ["Selected Work", "Smaller Builds", "Activity"]) {
+      expect(screen.getByRole("heading", { name: heading })).toBeTruthy();
+    }
+    for (const slug of ["kprobe", "esx", "provenance", "hatch"]) {
+      expect(hrefs()).toContain(`/projects/${slug}`);
     }
 
     expect(await screen.findByText("Longest streak")).toBeTruthy();
   });
+});
 
-  it("keeps the hero free of action buttons", () => {
-    renderAt("/");
-    const hero = screen
-      .getByRole("heading", { name: /Uttkarsh Ruparel/i })
-      .closest("section")!;
-    expect(
-      within(hero).queryByRole("button", { name: /explore my work/i })
-    ).toBeNull();
-    expect(within(hero).queryByRole("link", { name: /say hello/i })).toBeNull();
-  });
+describe("Stack", () => {
+  it("renders skills and tools", () => {
+    renderAt("/stack");
 
-  it("links to the four selected projects", () => {
-    renderAt("/");
-
-    const links = screen
-      .getAllByRole("link")
-      .map((link) => link.getAttribute("href"));
-
-    for (const slug of ["kprobe", "esx", "provenance", "hatch"]) {
-      expect(links).toContain(`/projects/${slug}`);
+    for (const name of ["Technical Skills", "Tools & Workflow"]) {
+      expect(screen.getByRole("heading", { name })).toBeTruthy();
     }
   });
 });

@@ -38,11 +38,13 @@ Projects, skills and background, built as a fast, data-driven single page app.
 
 This site is the single place that presents my work: the systems I have built, the technologies I use and how deeply, and the experience behind them. Every list on the site (projects, skills, tools and social links) is plain data in `src/data`, so updating the portfolio means editing a file, not touching components.
 
-It is a client-rendered React application with a handful of pages, a small dependency footprint and one small serverless function (the contact form). Only the home page ships in the first bundle; the other routes are lazy-loaded and prefetched when the browser is idle. The contact form posts to that function, which sends the message through Resend.
+It is a client-rendered React application with a handful of pages, a small dependency footprint and one small serverless function (the contact form). All pages ship in one bundle, so a reload or a page change never waits on a second download. The contact form posts to that function, which sends the message through Resend.
 
 | Route             | Page                                                                                                                                                                                                                                                                                                              |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`               | Home: selected work, focused projects, technical skills, activity and tools                                                                                                                                                                                                                                       |
+| `/`               | Home: a single screen with a short introduction that names the current role, three featured projects and nine featured skills (picked in `src/data/featured.ts`)                                                                                                                                                  |
+| `/projects`       | Projects: selected work, smaller builds and GitHub activity                                                                                                                                                                                                                                                       |
+| `/stack`          | Stack: technical skills and tools                                                                                                                                                                                                                                                                                 |
 | `/projects/:slug` | Project detail for a selected project: logo panel, architecture diagram, overview, highlights and the stack it uses                                                                                                                                                                                               |
 | `/about`          | About: short statement and a continuous intro beside a tall portrait, core competencies with the technologies behind each, work experience, the community journey as a timeline (horizontal on desktop, a LinkedIn-style vertical strip on smaller screens) and a closing statement with contact and resume links |
 | `/contact`        | Contact: statement, direct channels and a message form delivered through Resend                                                                                                                                                                                                                                   |
@@ -54,7 +56,7 @@ It is a client-rendered React application with a handful of pages, a small depen
 - **Project showcase.** Selected projects are tiles in the hero that open a detail page with a logo panel, an animated architecture diagram (logo and name on one row, centred in each node), an overview, highlights and a logo list of the stack used, taken from the diagram; hovering one dims the others and draws a line across its top. Focused projects live in an expandable archive list. Each links to its repository and, when one exists, a live demo.
 - **Tools and workflow.** The editors, API clients, package managers and collaboration tools I work with, grouped and shown right under the skills.
 - **GitHub activity.** Total contributions, active days, longest streak and busiest month for the last 12 months, above a grayscale contribution grid (hover or tap a day for its count; phones show the latest six months). Data comes from the public contributions API.
-- **Command palette.** Press `Ctrl+K` or `Cmd+K` on the home and about pages to jump to any section, with full keyboard navigation.
+- **Command palette.** Press `Ctrl+K` or `Cmd+K` on the projects, stack and about pages to jump to any section, with full keyboard navigation.
 - **Light and dark themes.** Follows the system preference on first visit, then remembers your choice.
 - **Search and sharing metadata.** Open Graph and Twitter card tags, a JSON-LD `Person` schema, a sitemap and a `robots.txt`.
 
@@ -91,25 +93,26 @@ It is a client-rendered React application with a handful of pages, a small depen
 │   │   ├── layout/          PageLayout, ErrorBoundary, nav/ (Navbar and its parts),
 │   │   │                    ScrollProgress, ScrollToTop, ScrollToTopButton,
 │   │   │                    CommandPalette, ShortcutHint
-│   │   ├── home/            hero/ (Hero, failover diagram, signature, project tiles),
-│   │   │                    ProjectArchive, GitHubActivity
-│   │   ├── project/         ArchitectureDiagram
+│   │   ├── home/            FluidName, ProjectDrawing, SiteStats, StackCluster
+│   │   ├── project/         ProjectShowcase, ProjectArchive, GitHubActivity,
+│   │   │                    ArchitectureDiagram, ProjectPager
 │   │   └── about/           Organization, RoleTimeline
 │   ├── context/             ThemeProvider and SoundProvider with their hooks
 │   ├── data/
 │   │   ├── skills.ts        Skills, tiers, levels and topics
 │   │   ├── tools.ts         Tools and workflow
 │   │   ├── projects.ts      Selected and focused projects
+│   │   ├── featured.ts      Projects and skills shown on the home page
 │   │   ├── about.ts         About page copy, competencies and roles
 │   │   ├── links.ts         Social and contact links
 │   │   ├── site.ts          Site URL, email and GitHub username
 │   │   ├── stackGroups.ts   Skills and tools grouped for display
 │   │   ├── logos.ts         Logo lookup by name
 │   │   └── types.ts         Shared data shapes
-│   ├── hooks/               usePageMeta, useTypewriter and useContributions
+│   ├── hooks/               usePageMeta, useContributions and other hooks
 │   ├── lib/                 sounds.ts, the Web Audio sound engine
-│   ├── pages/               Home, ProjectDetail, About, Contact, NotFound
-│   ├── App.tsx              Lazy routes and route prefetching
+│   ├── pages/               Home, Projects, Stack, ProjectDetail, About, Contact, NotFound
+│   ├── App.tsx              Routes
 │   ├── main.tsx             Application entry point
 │   ├── test/                Vitest setup (browser API stubs)
 │   └── index.css            Tailwind import, color tokens, the eyebrow and body-text utilities and global styles
@@ -264,8 +267,8 @@ The site is then available at [http://localhost:8080](http://localhost:8080).
 - **Design tokens.** Every colour is one of eight semantic tokens (`bg`, `surface`, `raised`, `line`, `line-strong`, `fg`, `muted`, `faint`) defined once in `src/index.css` for light and dark, and used as Tailwind classes such as `bg-surface` or `text-muted`. Components never hard-code colours, and switching theme only flips a class on the page. Two shared recipes, `eyebrow` (small uppercase labels) and `body-text` (long-form copy), are defined next to the tokens. `index.html` repeats the two background colours so the page does not flash before the CSS loads; keep them in sync.
 - **Mobile and tablet.** Every page is checked from 320px up, with no horizontal scroll at any width. Below 1024px the navbar becomes a full-screen menu that locks page scroll and closes on Escape or navigation. Small controls get larger invisible tap areas (the `tap-area` utility); the contribution grid shows the latest 18 weeks on phones and can be scrubbed by dragging a finger across it; the architecture diagram keeps its text readable and scrolls sideways; the skills lists flow as wrapped rows on phones (a grid from tablet up); the About portrait comes first on phones; form fields use 18px text so iOS does not zoom in on focus.
 - **Theme switching.** The theme change spreads across the page in a circle from the toggle button (the View Transitions API, with a half-second clip-path animation on the new theme; the toggle icon turns in step). It falls back to an instant switch in browsers without the API, when the person prefers reduced motion, or if the browser never renders the transition (a safety timeout applies the theme anyway). CSS transitions are paused for the swap (the `theme-switching` class), so every colour changes in the same frame.
-- **Sound (opt-in).** The speaker button in the navbar turns on small synthesized sounds (Web Audio, so no audio files): a pitched tick as you move across the contribution grid, a sweep with the theme change, a thud and a chime when you break and recover a service in the hero diagram, a click when you copy the Discord handle and a chime when a message sends. It is off by default, remembers your choice, stays silent until you have interacted with the page, and never plays in a background tab. The engine is in `src/lib/sounds.ts` and the opt-in state in `src/context/SoundContext.tsx`.
-- **Resilience.** An error boundary in `PageLayout` shows a reload prompt if a page throws or a lazy chunk fails to load (for example after a deploy), and resets when you navigate.
+- **Sound (opt-in).** The speaker button in the navbar turns on small synthesized sounds (Web Audio, so no audio files): a pitched tick as you move across the contribution grid, a sweep with the theme change, a click when you copy the Discord handle and a chime when a message sends. It is off by default, remembers your choice, stays silent until you have interacted with the page, and never plays in a background tab. The engine is in `src/lib/sounds.ts` and the opt-in state in `src/context/SoundContext.tsx`.
+- **Resilience.** An error boundary in `PageLayout` shows a reload prompt if a page throws, and resets when you navigate.
 - **Tests** use Vitest with Testing Library. Unit tests cover the contribution statistics and the contact function (validation, honeypot, rate limit, escaping, Resend failures); data tests check that project slugs are unique, every architecture diagram is internally consistent, every diagram icon resolves to a logo and every local logo file exists; page tests render each route and exercise the contact form, including the success and failure paths with the API mocked.
 - **CI** (`.github/workflows/ci.yml`) runs a clean install, the formatting check, type check, lint, tests and a production build on every pull request and on pushes to `main`. Dependabot proposes grouped weekly dependency updates and monthly GitHub Actions and Docker updates.
 - Comments are kept for the non-obvious why (browser quirks, deliberate trade-offs); names and structure carry the rest.

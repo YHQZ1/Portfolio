@@ -1,9 +1,7 @@
 import { afterEach, vi } from "vitest";
 import { cleanup } from "@testing-library/react";
 
-// Server-side tests run in a plain Node environment with no browser APIs.
 if (typeof window !== "undefined") {
-  // jsdom does not implement these browser APIs that the site relies on.
   Object.defineProperty(window, "matchMedia", {
     writable: true,
     value: (query: string) => ({

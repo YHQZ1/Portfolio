@@ -10,7 +10,6 @@ import {
 const STORAGE_KEY = "sound";
 
 export function SoundProvider({ children }: { children: ReactNode }) {
-  // Sound is opt-in: it stays off until someone turns it on.
   const [enabled, setEnabled] = useState(
     () => localStorage.getItem(STORAGE_KEY) === "on"
   );

@@ -8,15 +8,13 @@ import TextLink from "../ui/TextLink";
 import ThemedImage from "../ui/ThemedImage";
 import { useSound } from "../../context/useSound";
 
-// Each project borrows its own brand colour, taken from the project itself or
-// the technology it is built on. Sandboxed stays neutral, like the product.
 const ACCENTS: Record<string, string> = {
-  trixie: "#d97757", // Claude
-  bitlink: "#76b900", // BitLink green
-  sandboxed: "#8a8a8a", // monochrome product
-  overclock: "#ffd23f", // Overclock yellow
-  vouch: "#3395ff", // Razorpay blue
-  bumper: "#c8501f", // Rust
+  trixie: "#d97757",
+  bitlink: "#76b900",
+  sandboxed: "#8a8a8a",
+  overclock: "#ffd23f",
+  vouch: "#3395ff",
+  bumper: "#c8501f",
 };
 
 const ROW_GRID = "grid grid-cols-[minmax(0,1fr)] gap-x-10 md:grid-cols-12";

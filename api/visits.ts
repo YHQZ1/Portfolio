@@ -1,16 +1,5 @@
 /// <reference types="node" />
 
-// Anonymous visit counter. One self-contained file on purpose: Vercel runs
-// functions as native ES modules, where extensionless relative imports fail.
-//
-// Storage is Upstash Redis through its REST API (added from the Vercel
-// Marketplace, which sets the environment variables below). Without it the
-// endpoint answers 503 and the site simply hides the counter.
-//
-// Privacy: no cookies and no raw IPs are stored. A visitor is counted once per
-// day, identified only by a hash of IP + user agent + date that expires after
-// a day, so it cannot be used to follow anyone around.
-
 const KEYS = {
   total: "visitors:total",
   countries: "visitors:countries",

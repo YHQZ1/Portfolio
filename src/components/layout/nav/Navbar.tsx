@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
+import { FiMenu, FiX } from "react-icons/fi";
 import { socialLinks } from "../../../data/links";
 import { BOOKING_URL } from "../../ui/BookingLink";
 import resumePDF from "/Resume.pdf";
@@ -46,7 +46,7 @@ export default function Navbar() {
     >
       <nav
         aria-label="Main"
-        className="flex h-16 items-center justify-between px-5 sm:px-8 lg:px-10"
+        className="mx-auto flex h-16 max-w-[100rem] items-center justify-between px-4 sm:px-6 lg:px-8"
       >
         <div className="flex items-center gap-3">
           <Logo />
@@ -84,7 +84,7 @@ export default function Navbar() {
       </nav>
 
       {menuOpen && (
-        <div className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto overscroll-contain border-t border-line bg-bg px-5 pt-4 pb-8 sm:px-8 lg:hidden">
+        <div className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto overscroll-contain border-t border-line bg-bg px-4 pt-4 pb-8 sm:px-6 lg:hidden">
           <ul>
             {PAGES.map(({ to, label }) => (
               <li key={to}>
@@ -107,7 +107,6 @@ export default function Navbar() {
                 className="flex items-center gap-2 py-2 text-4xl font-extralight tracking-tight text-fg opacity-60"
               >
                 Resume
-                <FiArrowUpRight className="text-2xl" />
               </a>
             </li>
             <li>
@@ -118,7 +117,6 @@ export default function Navbar() {
                 className="flex items-center gap-2 py-2 text-4xl font-extralight tracking-tight text-fg opacity-60"
               >
                 Book a call
-                <FiArrowUpRight aria-hidden="true" className="text-2xl" />
               </a>
             </li>
           </ul>

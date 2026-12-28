@@ -17,7 +17,7 @@ export default function Organization({
   children: ReactNode;
 }) {
   return (
-    <article className="border-t border-line pt-8 md:pt-10">
+    <article>
       <div className="flex items-center gap-5">
         {logo && (
           <span className="flex h-12 shrink-0 items-center justify-center">

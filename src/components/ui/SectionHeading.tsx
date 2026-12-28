@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import HoverHeading from "./HoverHeading";
 
 interface SectionHeadingProps {
   id?: string;
@@ -13,10 +14,7 @@ export default function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div id={id} className="mb-10 scroll-mt-28 sm:mb-12">
-      <h2 className="group relative mb-3 inline-block text-3xl leading-[1.2] font-extralight tracking-tight text-fg sm:text-4xl md:text-5xl">
-        {title}
-        <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-current transition-all duration-300 group-hover:w-full" />
-      </h2>
+      <HoverHeading title={title} className="mb-2 inline-block" />
       {children && (
         <p className="max-w-3xl text-sm leading-[1.7] text-muted">{children}</p>
       )}

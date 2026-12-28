@@ -1,8 +1,5 @@
 /// <reference types="node" />
 
-// Keep in sync with CONTACT_EMAIL in src/data/site.ts (a test checks they match).
-// The function is deliberately one self-contained file: Vercel runs it as
-// native ES modules, where extensionless relative imports fail at runtime.
 const CONTACT_EMAIL = "rupareluttkarsh2309@gmail.com";
 
 const LIMITS = {
@@ -26,8 +23,6 @@ type ParseResult =
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Header fields must stay on one line, otherwise a crafted value could inject
-// extra headers into the outgoing email.
 const singleLine = (value: string) =>
   value.replace(/[\r\n\u2028\u2029]+/g, " ").trim();
 
@@ -85,8 +80,6 @@ const formatSent = (now: Date) =>
     hour12: true,
   })} IST`;
 
-// Email clients ignore most modern CSS, so the layout is a plain table with
-// inline styles. The <style> block only adds dark-mode colours where supported.
 function buildEmail(
   { name, email, subject, message }: ContactMessage,
   now = new Date()
@@ -190,13 +183,8 @@ function createRateLimiter({
 }
 
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
-// Messages are only ever delivered to the address in src/data/site.ts. It is
-// deliberately not configurable, so a leaked or misused request can never
-// redirect mail somewhere else.
 const DEFAULT_FROM = "Portfolio Contact <onboarding@resend.dev>";
 
-// Best effort: each serverless instance keeps its own counter, which is enough
-// to blunt a burst from one visitor. Add a Vercel firewall rule for more.
 const allow = createRateLimiter({ limit: 5, windowMs: 10 * 60 * 1000 });
 
 const json = (body: Record<string, unknown>, status = 200) =>
@@ -230,8 +218,6 @@ export async function POST(request: Request) {
   const parsed = parseContact(body);
   if (!parsed.ok) return json({ error: parsed.error }, 400);
 
-  // Real visitors never see this field, so any value means a bot. Answer as if
-  // it worked so the bot learns nothing.
   if (parsed.value.website) return json({ ok: true });
 
   const email = buildEmail(parsed.value);

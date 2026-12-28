@@ -6,6 +6,8 @@ import { specialLinks } from "../../../data/links";
 
 export const PAGES = [
   { to: "/", label: "Home" },
+  { to: "/projects", label: "Projects" },
+  { to: "/stack", label: "Stack" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ];
@@ -19,9 +21,7 @@ export function useNavState() {
   const [copied, setCopied] = useState(false);
 
   const isActive = (to: string) =>
-    to === "/"
-      ? pathname === "/" || pathname.startsWith("/projects/")
-      : pathname === to;
+    pathname === to || (to !== "/" && pathname.startsWith(`${to}/`));
 
   const copyDiscord = () => {
     if (!discord || discord.type !== "copy") return;

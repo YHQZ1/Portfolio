@@ -1,44 +1,19 @@
-import { lazy, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home";
+import Projects from "./pages/Projects";
+import Stack from "./pages/Stack";
+import ProjectDetail from "./pages/ProjectDetail";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+import NotFound from "./pages/NotFound";
 
 import PageLayout from "./components/layout/PageLayout";
 import ScrollToTop from "./components/layout/ScrollToTop";
 import { SoundProvider } from "./context/SoundContext";
 import { ThemeProvider } from "./context/ThemeContext";
 
-const loadProjectDetail = () => import("./pages/ProjectDetail");
-const loadAbout = () => import("./pages/About");
-const loadContact = () => import("./pages/Contact");
-
-const ProjectDetail = lazy(loadProjectDetail);
-const About = lazy(loadAbout);
-const Contact = lazy(loadContact);
-const NotFound = lazy(() => import("./pages/NotFound"));
-
-// Warm the other routes once the landing page is idle so navigation feels instant.
-function usePrefetchRoutes() {
-  useEffect(() => {
-    const prefetch = () => {
-      void loadAbout();
-      void loadContact();
-      void loadProjectDetail();
-    };
-
-    if (typeof window.requestIdleCallback === "function") {
-      const id = window.requestIdleCallback(prefetch, { timeout: 4000 });
-      return () => window.cancelIdleCallback(id);
-    }
-
-    const id = window.setTimeout(prefetch, 2000);
-    return () => window.clearTimeout(id);
-  }, []);
-}
-
 export default function App() {
-  usePrefetchRoutes();
-
   return (
     <SoundProvider>
       <ThemeProvider>
@@ -50,6 +25,22 @@ export default function App() {
               element={
                 <PageLayout>
                   <Home />
+                </PageLayout>
+              }
+            />
+            <Route
+              path="/projects"
+              element={
+                <PageLayout>
+                  <Projects />
+                </PageLayout>
+              }
+            />
+            <Route
+              path="/stack"
+              element={
+                <PageLayout>
+                  <Stack />
                 </PageLayout>
               }
             />

@@ -21,7 +21,7 @@ function remember() {
   try {
     window.localStorage.setItem(STORAGE_KEY, today());
   } catch {
-    // Private windows can refuse storage; the server de-duplicates anyway.
+    return;
   }
 }
 
@@ -32,8 +32,6 @@ function isStats(value: unknown): value is SiteStats {
   );
 }
 
-// Registers today's visit once per browser and returns the running totals.
-// Stays null (so nothing is shown) whenever the counter is unavailable.
 export function useSiteStats() {
   const [stats, setStats] = useState<SiteStats | null>(null);
 

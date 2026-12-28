@@ -3,8 +3,6 @@ import { loadEnv, type Plugin } from "vite";
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 
-// Serves /api/* from the same functions Vercel runs in production, so the
-// contact form works with a plain `npm run dev`.
 const MAX_BODY = 16_000;
 
 function devApi(): Plugin {
@@ -70,8 +68,6 @@ function devApi(): Plugin {
             );
             res.end(Buffer.from(await response.arrayBuffer()));
           } catch {
-            // A dropped connection or a bug in the handler must never take the
-            // dev server down with it.
             fail(500);
           }
         });

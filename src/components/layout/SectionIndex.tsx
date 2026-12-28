@@ -5,8 +5,6 @@ interface Section {
   label: string;
 }
 
-// Which section the reader is in: the last one whose top has passed roughly
-// the upper third of the viewport.
 function currentSection(sections: Section[]) {
   const line = window.innerHeight * 0.35;
   let current = "";

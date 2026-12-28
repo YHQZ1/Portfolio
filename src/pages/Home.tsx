@@ -1,20 +1,13 @@
-import { useEffect } from "react";
-import { useLocation, useNavigationType } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
 import { usePageMeta, type PageMeta } from "../hooks/usePageMeta";
+import { FEATURED_PROJECTS } from "../data/featured";
 import { projects } from "../data/projects";
-import { skillGroups, toolGroups } from "../data/stackGroups";
-import CommandPalette from "../components/layout/CommandPalette";
+import FluidName from "../components/home/FluidName";
+import ProjectDrawing from "../components/home/ProjectDrawing";
+import StackCluster from "../components/home/StackCluster";
+import SiteStats from "../components/home/SiteStats";
 import Container from "../components/ui/Container";
-import GitHubActivity from "../components/home/GitHubActivity";
-import Hero from "../components/home/hero/Hero";
-import ProjectArchive from "../components/home/ProjectArchive";
-import SectionIndex from "../components/layout/SectionIndex";
-import ScrollProgress from "../components/layout/ScrollProgress";
-import SectionHeading from "../components/ui/SectionHeading";
-import ShortcutHint from "../components/layout/ShortcutHint";
-import StackIndex from "../components/ui/StackIndex";
-import ToolIndex from "../components/ui/ToolIndex";
-import NightwingDivider from "../components/ui/NightwingDivider";
+import TextLink from "../components/ui/TextLink";
 
 const PAGE_META: PageMeta = {
   title: "Uttkarsh Ruparel | Software Engineer",
@@ -23,126 +16,79 @@ const PAGE_META: PageMeta = {
   path: "/",
 };
 
-const tierCount = (tier: string) =>
-  skillGroups.flatMap((group) => group.items).filter((i) => i.tier === tier)
-    .length;
+const MOVED_SECTIONS: Record<string, string> = {
+  "#selected-work": "/projects",
+  "#my-work": "/projects",
+  "#activity": "/projects",
+  "#technical-skills": "/stack",
+  "#tools-and-workflow": "/stack",
+};
 
-const TIER_LEGEND = [
-  { label: "Core", note: "daily use", className: "text-fg", tier: "core" },
-  {
-    label: "Applied",
-    note: "used on real work",
-    className: "text-muted",
-    tier: "applied",
-  },
-  {
-    label: "Exploring",
-    note: "still learning",
-    className: "text-faint",
-    tier: "exploration",
-  },
-];
-
-const COMMANDS = [
-  { label: "Selected Work", id: "selected-work" },
-  { label: "Smaller Builds", id: "my-work" },
-  { label: "Technical Skills", id: "technical-skills" },
-  { label: "Tools & Workflow", id: "tools-and-workflow" },
-  { label: "Activity", id: "activity" },
-];
-
-const focusedProjects = projects.filter(
-  (project) => project.category === "focused"
+const featuredProjects = FEATURED_PROJECTS.flatMap(
+  (slug) => projects.find((project) => project.slug === slug) ?? []
 );
 
 export default function Home() {
   usePageMeta(PAGE_META);
-  const { hash, state } = useLocation();
-  const navigationType = useNavigationType();
-  // A requested scroll target only applies to fresh navigations. Going back
-  // restores the saved position instead (see ScrollToTop).
-  const requested =
-    navigationType === "POP"
-      ? ""
-      : ((state as { scrollTo?: string } | null)?.scrollTo ?? "");
-  const target = hash.slice(1) || requested;
+  const { hash } = useLocation();
+  const movedTo = MOVED_SECTIONS[hash];
 
-  useEffect(() => {
-    if (!target) return;
-    const timer = setTimeout(() => {
-      document.getElementById(target)?.scrollIntoView({ behavior: "smooth" });
-    }, 100);
-    return () => clearTimeout(timer);
-  }, [target]);
+  if (movedTo) return <Navigate to={`${movedTo}${hash}`} replace />;
 
   return (
-    <main className="min-h-screen bg-bg">
-      <ScrollProgress />
-      <CommandPalette commands={COMMANDS} />
-      <ShortcutHint />
-      <SectionIndex sections={COMMANDS} />
+    <main className="flex min-h-screen flex-col overflow-x-clip bg-bg pt-16">
+      <Container className="flex w-full flex-1 flex-col justify-between gap-6 py-0!">
+        <div className="my-auto grid items-center gap-12 pt-6 lg:grid-cols-[1.4fr_1fr]">
+          <div>
+            <div className="@container">
+              <FluidName />
+            </div>
+            <div className="mt-8">
+              <p className="mb-5 max-w-2xl text-2xl leading-[1.4] font-light tracking-tight text-fg sm:text-3xl">
+                I build software, and I like understanding how it works all the
+                way down.
+              </p>
+              <p className="max-w-2xl text-lg leading-[1.8] text-muted sm:text-xl">
+                I'm a final-year computer science student, already shipping
+                backend work as a software engineer intern at TraceLink. Give me
+                a problem and I'll take it from "no idea yet" to working,
+                including the unglamorous parts. I also mentor at GDG SIT Pune.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-8">
+                <TextLink to="/about">Get to know me</TextLink>
+                <TextLink to="/contact">Say hi</TextLink>
+              </div>
+              <SiteStats />
+            </div>
+          </div>
+          <div className="flex flex-col items-center">
+            <StackCluster className="w-full max-w-[min(34rem,66svh)]" />
+          </div>
+        </div>
 
-      <Container>
-        <Hero />
-
-        <div className="pb-16 sm:pb-20" />
-
-        <NightwingDivider />
-
-        <section data-page-reveal className="py-16 sm:py-20">
-          <SectionHeading id="my-work" title="Smaller Builds">
-            Tightly scoped builds, tools and experiments.
-          </SectionHeading>
-
-          <ProjectArchive projects={focusedProjects} />
-        </section>
-
-        <NightwingDivider />
-
-        <section data-page-reveal className="py-16 sm:py-20">
-          <SectionHeading id="technical-skills" title="Technical Skills">
-            A structured overview of the technologies I work with, grouped by
-            what they are used for. Hover or tap one for details.
-          </SectionHeading>
-          <ul className="mb-8 flex flex-wrap gap-x-8 gap-y-2 text-sm">
-            {TIER_LEGEND.map(({ label, note, className, tier }) => (
-              <li key={tier} className={className}>
-                {label}
-                <span className="ml-2 text-xs text-faint">
-                  {tierCount(tier)} · {note}
-                </span>
+        <div>
+          <ul className="group/list grid gap-8 pb-6 sm:grid-cols-3 sm:gap-12">
+            {featuredProjects.map((project) => (
+              <li key={project.slug}>
+                <Link
+                  to={`/projects/${project.slug}`}
+                  className="group block text-center transition-opacity duration-500 group-hover/list:not-hover:opacity-35"
+                >
+                  <ProjectDrawing
+                    slug={project.slug}
+                    className="mb-4 h-32 w-full text-faint transition-colors duration-500 group-focus-within:text-(--accent) group-hover:text-(--accent)"
+                  />
+                  <h2 className="text-xl font-light tracking-tight text-fg">
+                    {project.title.split(" | ")[0]}
+                  </h2>
+                  <p className="mx-auto mt-2 max-w-xs text-sm leading-[1.7] text-muted">
+                    {project.tagline}
+                  </p>
+                </Link>
               </li>
             ))}
           </ul>
-          <StackIndex groups={skillGroups} />
-
-          <div id="tools-and-workflow" className="mt-20 scroll-mt-28">
-            <h3 className="mb-2 text-2xl font-extralight text-fg sm:text-3xl">
-              Tools & Workflow
-            </h3>
-            <p className="mb-8 max-w-3xl text-sm text-muted">
-              Supporting tools used for development, testing, deployment, and
-              collaboration.
-            </p>
-            <ToolIndex groups={toolGroups} />
-          </div>
-        </section>
-
-        <NightwingDivider />
-
-        <section data-page-reveal className="py-16 sm:py-20">
-          <SectionHeading id="activity" title="Activity">
-            Public GitHub contributions over the last 12 months.
-          </SectionHeading>
-
-          <GitHubActivity />
-        </section>
-
-        <hr className="border-line" />
-
-        <p className="py-10 text-center text-sm text-faint italic">
-          My microservices talk to each other more politely than most humans
-        </p>
+        </div>
       </Container>
     </main>
   );

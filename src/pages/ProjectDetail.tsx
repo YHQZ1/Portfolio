@@ -1,5 +1,4 @@
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
-import { FiArrowLeft } from "react-icons/fi";
 import { usePageMeta, type PageMeta } from "../hooks/usePageMeta";
 import { getProject, projects, type Project } from "../data/projects";
 import { getLogo } from "../data/logos";
@@ -132,26 +131,22 @@ export default function ProjectDetail() {
 
       <Container>
         <Link
-          to="/"
-          state={{ scrollTo: "selected-work" }}
+          to="/projects"
           onClick={(event) => {
-            // Arrived from the home page: behave like the browser's back button,
-            // so the address stays clean and the scroll position is restored.
-            if ((location.state as { fromHome?: boolean } | null)?.fromHome) {
+            if (
+              (location.state as { fromProjects?: boolean } | null)
+                ?.fromProjects
+            ) {
               event.preventDefault();
               navigate(-1);
             }
           }}
           className="group tap-area mb-12 inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-fg sm:mb-16"
         >
-          <FiArrowLeft className="text-xs transition-transform duration-300 group-hover:-translate-x-1" />
-          All projects
+          <span className="link-line">All projects</span>
         </Link>
 
-        <header
-          data-page-reveal
-          className="grid gap-12 pb-16 sm:pb-20 lg:grid-cols-12 lg:gap-16"
-        >
+        <header className="grid gap-12 pb-16 sm:pb-20 lg:grid-cols-12 lg:gap-16">
           <div className="flex flex-col justify-between gap-12 lg:col-span-7">
             <div>
               <h1 className="text-5xl leading-[1.05] font-extralight tracking-tighter text-fg sm:text-6xl lg:text-7xl xl:text-8xl">
@@ -186,12 +181,9 @@ export default function ProjectDetail() {
         </header>
 
         {architecture && (
-          <section
-            data-page-reveal
-            className="border-t border-line py-12 sm:py-16"
-          >
+          <section className="border-t border-line py-12 sm:py-16">
             <h2 className="mb-8 eyebrow">Architecture</h2>
-            <p className="mb-3 text-xs text-faint sm:hidden">
+            <p className="mb-3 text-xs text-faint lg:hidden">
               Swipe sideways to follow the whole flow.
             </p>
             <div className="overflow-x-auto border border-line p-4 sm:p-8">
@@ -208,10 +200,7 @@ export default function ProjectDetail() {
           </section>
         )}
 
-        <section
-          data-page-reveal
-          className="grid gap-6 border-t border-line py-12 sm:py-16 md:grid-cols-12 md:gap-10"
-        >
+        <section className="grid gap-6 border-t border-line py-12 sm:py-16 md:grid-cols-12 md:gap-10">
           <h2 className="eyebrow md:col-span-3">Overview</h2>
           <p className="max-w-3xl text-xl leading-[1.8] font-light text-fg/90 sm:text-2xl sm:leading-[1.7] md:col-span-9">
             {project.description}
@@ -219,10 +208,7 @@ export default function ProjectDetail() {
         </section>
 
         {project.highlights && (
-          <section
-            data-page-reveal
-            className="border-t border-line py-12 sm:py-16"
-          >
+          <section className="border-t border-line py-12 sm:py-16">
             <h2 className="mb-10 eyebrow">Highlights</h2>
             <ol className="grid md:grid-cols-2">
               {project.highlights.map((highlight, highlightIndex) => (
@@ -243,7 +229,7 @@ export default function ProjectDetail() {
         )}
 
         {stack.length > 0 && (
-          <section data-page-reveal className="pb-16 sm:pb-24">
+          <section className="pb-16 sm:pb-24">
             <StackIndex groups={[{ label: "Built with", items: stack }]} />
           </section>
         )}

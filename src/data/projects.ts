@@ -34,7 +34,6 @@ export interface Project {
   title: string;
   category: ProjectCategory;
   summary: string;
-  /** One short line for the home page tiles. Falls back to the first tag. */
   tagline?: string;
   description: string;
   tags: string[];

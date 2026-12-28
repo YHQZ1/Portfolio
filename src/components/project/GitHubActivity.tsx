@@ -65,8 +65,6 @@ function Grid({ days }: { days: ContributionDay[] }) {
     [days]
   );
 
-  // Fingers cover several small cells at once, so dragging across the grid
-  // reads out whichever day is under the finger.
   const scrub = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "mouse") return;
     const target = document.elementFromPoint(event.clientX, event.clientY);
