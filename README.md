@@ -58,7 +58,7 @@ It is a client-rendered React application with a handful of pages, a small depen
 - **Project showcase.** Selected projects appear as line drawings that dim the others on hover and open a detail page with a logo panel, an animated architecture diagram, an overview, highlights and the stack used. Focused projects live in an expandable list. Each links to its repository and, when one exists, a live demo.
 - **Tools and workflow.** The editors, API clients, package managers and collaboration tools I work with, grouped and shown right under the skills.
 - **GitHub activity.** Total contributions, active days, longest streak and busiest month for the last 12 months, above a grayscale contribution grid (hover or tap a day for its count; phones show the latest six months). Data comes from the public contributions API.
-- **Command palette.** Press `Ctrl+K` or `Cmd+K` on the projects, stack and about pages to jump to any section, with full keyboard navigation.
+- **Command palette.** Press `Ctrl+K` or `Cmd+K` on the projects and about pages to jump to any section, with full keyboard navigation.
 - **Light and dark themes.** Follows the system preference on first visit, then remembers your choice.
 - **Search and sharing metadata.** Open Graph and Twitter card tags, a JSON-LD `Person` schema, a sitemap and a `robots.txt`.
 
@@ -94,7 +94,7 @@ It is a client-rendered React application with a handful of pages, a small depen
 │   ├── components/
 │   │   ├── ui/              Small reusable pieces: Container, SectionHeading, TextLink,
 │   │   │                    LinkRow, CodeLink, ThemedImage, ProjectLogo, Collapse, StackIndex,
-│   │   │                    ToolIndex, BookingLink, PageHeader, HoverHeading
+│   │   │                    StackDrawers, BookingLink, PageHeader, HoverHeading
 │   │   ├── layout/          PageLayout, ErrorBoundary, nav/ (Navbar and its parts),
 │   │   │                    ScrollProgress, ScrollToTop, ScrollToTopButton,
 │   │   │                    CommandPalette, ShortcutHint
@@ -190,7 +190,7 @@ All content lives in `src/data`. Add, change or remove an entry and the page upd
 
 | Field              | Notes                                                                                                                                                                                      |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `tier`             | `core`, `applied` or `exploration`. Decides which section the skill appears in.                                                                                                            |
+| `tier`             | `core`, `applied` or `exploration`. Sets the order within its category, `core` first.                                                                                                      |
 | `level`            | `Beginner`, `Intermediate` or `Advanced`.                                                                                                                                                  |
 | `experienceStart`  | `YYYY-MM`. The experience label (for example `2 years`) is derived from this.                                                                                                              |
 | `category`         | Exactly three short descriptive tags.                                                                                                                                                      |

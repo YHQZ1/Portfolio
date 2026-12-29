@@ -18,7 +18,7 @@ describe("App", () => {
   it.each([
     ["/", /Hey, I'm Uttkarsh/],
     ["/projects", /Things I've built/],
-    ["/stack", /My toolkit/],
+    ["/stack", /What I build with/],
     ["/about", /Drawn to the parts/],
     ["/contact", /Have a role/],
     ["/projects/kprobe", /kprobe/],

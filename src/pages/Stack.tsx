@@ -1,15 +1,11 @@
+import { useLocation, useNavigate } from "react-router-dom";
 import { usePageMeta, type PageMeta } from "../hooks/usePageMeta";
-import { useScrollToHash } from "../hooks/useScrollToHash";
-import CommandPalette from "../components/layout/CommandPalette";
 import ScrollProgress from "../components/layout/ScrollProgress";
-import ShortcutHint from "../components/layout/ShortcutHint";
-import SectionIndex from "../components/layout/SectionIndex";
-import SectionHeading from "../components/ui/SectionHeading";
-import StackIndex from "../components/ui/StackIndex";
-import ToolIndex from "../components/ui/ToolIndex";
+import StackDrawers from "../components/ui/StackDrawers";
 import { skillGroups, toolGroups } from "../data/stackGroups";
 import Container from "../components/ui/Container";
 import PageHeader from "../components/ui/PageHeader";
+import { useSound } from "../context/useSound";
 
 const PAGE_META: PageMeta = {
   title: "Stack | Uttkarsh Ruparel",
@@ -18,77 +14,48 @@ const PAGE_META: PageMeta = {
   path: "/stack",
 };
 
-const tierCount = (tier: string) =>
-  skillGroups.flatMap((group) => group.items).filter((i) => i.tier === tier)
-    .length;
-
-const TIER_LEGEND = [
-  { label: "Core", note: "daily use", className: "text-fg", tier: "core" },
-  {
-    label: "Applied",
-    note: "used on real work",
-    className: "text-muted",
-    tier: "applied",
-  },
-  {
-    label: "Exploring",
-    note: "still learning",
-    className: "text-faint",
-    tier: "exploration",
-  },
-];
-
-const SECTIONS = [
-  { label: "Technical Skills", id: "technical-skills" },
-  { label: "Tools & Workflow", id: "tools-and-workflow" },
+const TABS = [
+  { label: "Skills", id: "technical-skills", groups: skillGroups },
+  { label: "Tools", id: "tools-and-workflow", groups: toolGroups },
 ];
 
 export default function Stack() {
   usePageMeta(PAGE_META);
-  useScrollToHash();
+  const { hash } = useLocation();
+  const navigate = useNavigate();
+  const { play } = useSound();
+  const active = TABS.find((tab) => `#${tab.id}` === hash) ?? TABS[0];
 
   return (
     <main className="min-h-screen bg-bg">
       <ScrollProgress />
-      <CommandPalette commands={SECTIONS} />
-      <ShortcutHint />
-      <SectionIndex sections={SECTIONS} />
 
       <Container>
         <div className="pb-10">
-          <PageHeader
-            label="Stack"
-            title="My toolkit,"
-            faint="all in one place."
-          />
+          <PageHeader label="Stack" title="What I" faint="build with." />
         </div>
 
         <section className="pb-16 sm:pb-20">
-          <SectionHeading id="technical-skills" title="Technical Skills">
-            A structured overview of the technologies I work with, grouped by
-            what they are used for. Hover or tap one for details.
-          </SectionHeading>
-          <ul className="mb-8 flex flex-wrap gap-x-8 gap-y-2 text-sm">
-            {TIER_LEGEND.map(({ label, note, className, tier }) => (
-              <li key={tier} className={className}>
-                {label}
-                <span className="ml-2 text-xs text-faint">
-                  {tierCount(tier)} · {note}
-                </span>
-              </li>
+          <div role="tablist" className="mb-10 flex gap-8">
+            {TABS.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                id={tab.id}
+                aria-selected={tab === active}
+                onClick={() => {
+                  navigate({ hash: tab.id }, { replace: true });
+                  play("press", { level: 0.35 });
+                }}
+                className={`cursor-pointer border-b pb-2 text-lg transition-colors ${tab === active ? "border-fg text-fg" : "border-transparent text-muted hover:text-fg"}`}
+              >
+                {tab.label}
+              </button>
             ))}
-          </ul>
-          <StackIndex groups={skillGroups} />
-
-          <div id="tools-and-workflow" className="mt-20 scroll-mt-28">
-            <h3 className="mb-2 text-2xl font-extralight text-fg sm:text-3xl">
-              Tools & Workflow
-            </h3>
-            <p className="mb-8 max-w-3xl text-sm text-muted">
-              Supporting tools used for development, testing, deployment, and
-              collaboration.
-            </p>
-            <ToolIndex groups={toolGroups} />
+          </div>
+          <div role="tabpanel" aria-labelledby={active.id}>
+            <StackDrawers key={active.id} groups={active.groups} />
           </div>
         </section>
       </Container>

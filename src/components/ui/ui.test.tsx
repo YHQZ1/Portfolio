@@ -7,7 +7,6 @@ import BookingLink from "./BookingLink";
 import LinkRow from "./LinkRow";
 import StackIndex from "./StackIndex";
 import ThemedImage from "./ThemedImage";
-import ToolIndex from "./ToolIndex";
 
 const cal = vi.hoisted(() => ({ getCalApi: vi.fn() }));
 vi.mock("@calcom/embed-react", () => cal);
@@ -156,16 +155,6 @@ describe("StackIndex", () => {
 
     fireEvent.click(item("Bare"));
     expect(screen.queryByRole("tooltip")).toBeNull();
-  });
-});
-
-describe("ToolIndex", () => {
-  it("counts tiers only for groups that have them", () => {
-    render(<ToolIndex groups={groups} />);
-
-    expect(screen.getAllByText("Core")).toHaveLength(1);
-    expect(screen.queryByText("Applied")).toBeNull();
-    expect(screen.getByText("About these.")).toBeTruthy();
   });
 });
 

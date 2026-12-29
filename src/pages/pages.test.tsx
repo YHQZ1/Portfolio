@@ -1,6 +1,12 @@
 import type { ReactNode } from "react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ThemeProvider } from "../context/ThemeContext";
@@ -88,8 +94,8 @@ describe("Home", () => {
     ["/#selected-work", /Things I've built/],
     ["/#my-work", /Things I've built/],
     ["/#activity", /Things I've built/],
-    ["/#technical-skills", /My toolkit/],
-    ["/#tools-and-workflow", /My toolkit/],
+    ["/#technical-skills", /What I build with/],
+    ["/#tools-and-workflow", /What I build with/],
   ])("sends the old %s link to its new page", (path, title) => {
     renderAt(path);
     expect(screen.getByRole("heading", { level: 1, name: title })).toBeTruthy();
@@ -112,12 +118,57 @@ describe("Projects", () => {
 });
 
 describe("Stack", () => {
-  it("renders skills and tools", () => {
+  const rows = () =>
+    screen
+      .getAllByRole("button", { expanded: false })
+      .filter((button) => button.closest("h2"));
+
+  it("starts on skills with every category closed", () => {
     renderAt("/stack");
 
-    for (const name of ["Technical Skills", "Tools & Workflow"]) {
-      expect(screen.getByRole("heading", { name })).toBeTruthy();
-    }
+    expect(
+      screen.getByRole("tab", { name: "Skills", selected: true })
+    ).toBeTruthy();
+    expect(screen.queryAllByRole("button", { expanded: true })).toHaveLength(0);
+    expect(screen.getByRole("button", { name: "Languages" })).toBeTruthy();
+    expect(rows().length).toBeGreaterThan(2);
+  });
+
+  it("opens one category at a time and closes it again", () => {
+    renderAt("/stack");
+    const languages = screen.getByRole("button", { name: "Languages" });
+    const frontend = screen.getByRole("button", { name: "Frontend" });
+
+    fireEvent.click(languages);
+    expect(languages.getAttribute("aria-expanded")).toBe("true");
+
+    fireEvent.click(frontend);
+    expect(languages.getAttribute("aria-expanded")).toBe("false");
+    expect(frontend.getAttribute("aria-expanded")).toBe("true");
+
+    fireEvent.click(frontend);
+    expect(frontend.getAttribute("aria-expanded")).toBe("false");
+  });
+
+  it("switches between skills and tools", () => {
+    renderAt("/stack");
+
+    fireEvent.click(screen.getByRole("tab", { name: "Tools" }));
+
+    expect(
+      screen.getByRole("tab", { name: "Tools", selected: true })
+    ).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "AI Coding" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "AI Coding" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Languages" })).toBeNull();
+  });
+
+  it("opens the tools tab from its link", () => {
+    renderAt("/stack#tools-and-workflow");
+
+    expect(
+      screen.getByRole("tab", { name: "Tools", selected: true })
+    ).toBeTruthy();
   });
 });
 
