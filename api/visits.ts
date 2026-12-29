@@ -6,6 +6,7 @@ const KEYS = {
   since: "visitors:since",
 } as const;
 
+const STARTING_VISITORS = 2000;
 const DAY_SECONDS = 25 * 60 * 60;
 const BOT =
   /bot|crawl|spider|slurp|preview|monitor|headless|lighthouse|curl|wget|python-requests|facebookexternalhit/i;
@@ -53,7 +54,7 @@ async function readStats(creds: Credentials) {
   ]);
 
   return {
-    visitors: Number(total ?? 0),
+    visitors: STARTING_VISITORS + Number(total ?? 0),
     countries: Number(countries ?? 0),
     since: typeof since === "string" ? since : null,
   };

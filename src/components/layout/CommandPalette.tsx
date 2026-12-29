@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-export interface Command {
+interface Command {
   label: string;
   id: string;
 }

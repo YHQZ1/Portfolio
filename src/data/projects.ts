@@ -1,6 +1,6 @@
-export type ProjectCategory = "selected" | "focused";
+type ProjectCategory = "selected" | "focused";
 
-export type DiagramNodeKind = "service" | "store" | "external";
+type DiagramNodeKind = "service" | "store" | "external";
 
 export interface DiagramNode {
   id: string;
@@ -12,7 +12,7 @@ export interface DiagramNode {
   kind?: DiagramNodeKind;
 }
 
-export interface DiagramEdge {
+interface DiagramEdge {
   from: string;
   to: string;
 }

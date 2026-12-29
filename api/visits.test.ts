@@ -66,7 +66,7 @@ describe("visits API", () => {
 
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({
-      visitors: 42,
+      visitors: 2042,
       countries: 5,
       since: "2026-11-06",
     });
@@ -81,7 +81,7 @@ describe("visits API", () => {
     const response = await POST(request({ "x-vercel-ip-country": "IN" }));
     const commands = sentCommands(1).map(([name]) => name);
 
-    expect((await response.json()).visitors).toBe(43);
+    expect((await response.json()).visitors).toBe(2043);
     expect(commands).toEqual(["INCR", "SETNX", "SADD"]);
     expect(sentCommands(1)[2]).toEqual(["SADD", "visitors:countries", "IN"]);
   });
@@ -105,7 +105,7 @@ describe("visits API", () => {
 
     const response = await POST(request());
 
-    expect((await response.json()).visitors).toBe(43);
+    expect((await response.json()).visitors).toBe(2043);
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(sentCommands(0)[0][0]).toBe("SET");
   });
@@ -151,11 +151,11 @@ describe("visits API edge cases", () => {
     expect((await GET()).status).toBe(502);
   });
 
-  it("reads an empty database as zero", async () => {
+  it("starts from 2,000 on an empty database", async () => {
     fetchMock.mockReturnValueOnce(reply(null, null, null));
 
     expect(await (await GET()).json()).toEqual({
-      visitors: 0,
+      visitors: 2000,
       countries: 0,
       since: null,
     });

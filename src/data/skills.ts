@@ -1,6 +1,6 @@
 export type SkillTier = "core" | "applied" | "exploration";
 
-export type SkillLevel = "Beginner" | "Intermediate" | "Advanced";
+type SkillLevel = "Beginner" | "Intermediate" | "Advanced";
 
 export type FilterKey =
   | "languages"
@@ -17,7 +17,7 @@ export type FilterKey =
   | "ai-ml"
   | "testing";
 
-export interface TechnicalSkill {
+interface TechnicalSkill {
   name: string;
   tier: SkillTier;
   logo: string;
@@ -48,7 +48,7 @@ export function calculateExperience(dateString: string): string {
   return `${years} years`;
 }
 
-export const technicalSkills: TechnicalSkill[] = [
+const technicalSkills: TechnicalSkill[] = [
   {
     name: "JavaScript",
     tier: "core",

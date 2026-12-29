@@ -71,13 +71,14 @@ describe("Home", () => {
     }
   });
 
-  it("features three projects and leaves the rest to the projects page", () => {
+  it("features four projects and leaves the rest to the projects page", () => {
     renderAt("/");
 
     expect(hrefs().filter((href) => href?.startsWith("/projects/"))).toEqual([
       "/projects/provenance",
       "/projects/kprobe",
       "/projects/esx",
+      "/projects/hatch",
     ]);
     expect(screen.queryByText("Smaller Builds")).toBeNull();
     expect(screen.queryByText("Technical Skills")).toBeNull();

@@ -98,7 +98,7 @@ It is a client-rendered React application with a handful of pages, a small depen
 │   │   ├── layout/          PageLayout, ErrorBoundary, nav/ (Navbar and its parts),
 │   │   │                    ScrollProgress, ScrollToTop, ScrollToTopButton,
 │   │   │                    CommandPalette, ShortcutHint
-│   │   ├── home/            FluidName, ProjectDrawing, SiteStats, StackCluster, StackCard
+│   │   ├── home/            FluidName, ProjectDrawing, RightNow, SiteStats, StackCluster, StackCard
 │   │   ├── project/         ProjectShowcase, ProjectArchive, GitHubActivity,
 │   │   │                    ArchitectureDiagram, ProjectPager
 │   │   └── about/           Organization
@@ -246,7 +246,7 @@ On Vercel, add them under Project Settings, Environment Variables (Production an
 
 ### Visit counter
 
-The line under the home page ("1,284 visitors · 23 countries · since Nov 2026") comes from `api/visits.ts`, a small function backed by Upstash Redis. It is optional: without the database the endpoint answers 503 and the line is simply not shown.
+The home page shows the count ("2,041 people have stopped by"), which starts at 2,000 and adds the visitors counted. It comes from `api/visits.ts`, a small function backed by Upstash Redis. It is optional: without the database the endpoint answers 503 and the home page says "Thanks for stopping by." instead.
 
 It is cookieless. A visitor is counted once per day, identified only by a SHA-256 hash of IP, user agent and date that expires after a day, so no IP is ever stored. Crawlers are ignored, and the country comes from Vercel's `x-vercel-ip-country` header. To turn it on, add the Upstash Redis integration to the Vercel project from the Marketplace, which sets `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (the `KV_REST_API_*` names also work), then redeploy.
 
