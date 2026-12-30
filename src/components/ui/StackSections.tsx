@@ -25,15 +25,15 @@ function Item({ name, logo, darkLogo, level, since, tags }: StackItem) {
         if (event.pointerType === "mouse") play("hover");
       }}
       onMouseLeave={(event) => event.currentTarget.blur()}
-      className={`group min-w-0 text-xs leading-[1.7] text-faint outline-none transition-opacity delay-100 duration-500 ${EASE}`}
+      className={`group min-w-0 text-center text-xs sm:text-left leading-[1.7] text-faint outline-none transition-opacity delay-100 duration-500 ${EASE}`}
     >
       <div
-        className={`flex size-9 origin-bottom-left transition-transform duration-700 group-hover:scale-[1.3] group-focus:scale-[1.3] ${EASE}`}
+        className={`mx-auto flex size-9 origin-bottom sm:mx-0 sm:origin-bottom-left transition-transform duration-700 group-hover:scale-[1.3] group-focus:scale-[1.3] ${EASE}`}
       >
         <ThemedImage light={logo} dark={darkLogo} alt="" className="size-9" />
       </div>
       <h3
-        className={`mt-4 mb-1 w-fit bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 text-[15px] leading-snug text-fg transition-[background-size] duration-500 group-hover:bg-[length:100%_1px] group-focus:bg-[length:100%_1px] ${EASE}`}
+        className={`mx-auto mt-4 mb-1 w-fit bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-bottom bg-no-repeat pb-0.5 sm:mx-0 sm:bg-left-bottom text-sm leading-snug wrap-anywhere sm:text-[15px] text-fg transition-[background-size] duration-500 group-hover:bg-[length:100%_1px] group-focus:bg-[length:100%_1px] ${EASE}`}
       >
         {name}
       </h3>
@@ -45,7 +45,7 @@ function Item({ name, logo, darkLogo, level, since, tags }: StackItem) {
             <p>{level}</p>
             <p>Since {formatSince(since!)}</p>
           </div>
-          <ul className="pointer-events-none absolute inset-x-0 top-0 text-xs leading-[1.35] text-fg">
+          <ul className="pointer-events-none absolute inset-x-0 top-0 text-[11px] leading-[1.35] wrap-anywhere text-fg sm:text-xs">
             {tags?.map((tag, index) => (
               <li
                 key={tag}
@@ -83,7 +83,7 @@ function Section({ label, items }: StackGroupData) {
           {items.length}
         </span>
       </div>
-      <ul className="grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-x-6 gap-y-11 [&:has(>li:focus)>li:not(:focus)]:opacity-30 [&:has(>li:hover)>li:not(:hover)]:opacity-30">
+      <ul className="grid grid-cols-3 gap-x-4 sm:grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] sm:gap-x-6 gap-y-14 sm:gap-y-11 [&:has(>li:focus)>li:not(:focus)]:opacity-30 [&:has(>li:hover)>li:not(:hover)]:opacity-30">
         {items.map((item) => (
           <Item key={item.name} {...item} />
         ))}
