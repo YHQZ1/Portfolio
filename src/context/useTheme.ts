@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 
-export interface ThemeContextValue {
+interface ThemeContextValue {
   darkMode: boolean;
   toggleTheme: (origin?: Element | null) => void;
 }

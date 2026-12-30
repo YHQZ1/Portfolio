@@ -2,7 +2,6 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import { createElement, type ReactNode } from "react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { calculateExperience } from "../data/skills";
 import { prefersReducedMotion } from "../lib/motion";
 import { useContributions } from "./useContributions";
 import { usePageMeta } from "./usePageMeta";
@@ -102,17 +101,6 @@ describe("useSiteStats", () => {
 });
 
 describe("small helpers", () => {
-  it("counts whole years of experience", () => {
-    vi.useFakeTimers();
-    vi.setSystemTime(new Date("2026-06-15T12:00:00"));
-
-    expect(calculateExperience("2026-01-01")).toBe("<1 year");
-    expect(calculateExperience("2025-06-15")).toBe("1 year");
-    expect(calculateExperience("2024-06-16")).toBe("1 year");
-    expect(calculateExperience("2024-07-01")).toBe("1 year");
-    expect(calculateExperience("2023-01-01")).toBe("3 years");
-  });
-
   it("assumes motion is fine where it cannot ask", () => {
     vi.stubGlobal("matchMedia", undefined);
 

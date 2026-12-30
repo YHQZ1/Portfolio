@@ -96,7 +96,6 @@ interface Click {
   gain: number;
 }
 
-// A few milliseconds of high-passed noise: a light edge in front of a tone.
 function playClick(audio: AudioContext, click: Click) {
   const start = audio.currentTime + (click.delay ?? 0);
   const end = start + 0.016;
@@ -125,7 +124,6 @@ interface Recipe {
 }
 
 const RECIPES: Record<Exclude<SoundName, "tick">, Recipe> = {
-  // Slow to start and very quiet, since it fires as the pointer crosses a grid.
   hover: {
     tones: [{ frequency: 659.25, duration: 0.12, gain: 0.018, attack: 0.02 }],
   },

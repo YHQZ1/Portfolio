@@ -1,7 +1,7 @@
 import { createContext, useContext } from "react";
 import type { SoundName, SoundOptions } from "../lib/sounds";
 
-export interface SoundContextValue {
+interface SoundContextValue {
   enabled: boolean;
   toggle: () => void;
   play: (name: SoundName, options?: SoundOptions) => void;

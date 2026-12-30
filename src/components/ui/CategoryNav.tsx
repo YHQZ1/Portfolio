@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 
-export interface Category {
+interface Category {
   id: string;
   label: string;
 }
 
-// A section counts as current once its top passes under the navbar and this row.
 const LINE = 160;
 
 export default function CategoryNav({
@@ -16,8 +15,6 @@ export default function CategoryNav({
   const [active, setActive] = useState(categories[0]?.id);
   const [line, setLine] = useState({ left: 0, width: 0 });
   const row = useRef<HTMLUListElement>(null);
-  // Set while a click is scrolling the page, so the underline goes straight
-  // to its target without stopping at every category on the way.
   const jumping = useRef(false);
 
   useEffect(() => {
@@ -25,7 +22,6 @@ export default function CategoryNav({
 
     const update = () => {
       if (jumping.current) {
-        // The jump is over once scrolling has been quiet for a moment.
         window.clearTimeout(settle);
         settle = window.setTimeout(release, 150);
         return;
@@ -66,7 +62,6 @@ export default function CategoryNav({
     return () => window.removeEventListener("resize", measure);
   }, [active, categories]);
 
-  // Keep the current name in view when the row is wider than the screen.
   useEffect(() => {
     const list = row.current;
     const button = list?.querySelector<HTMLElement>("[aria-current]");

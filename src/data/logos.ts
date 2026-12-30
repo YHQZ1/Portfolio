@@ -1,7 +1,7 @@
 import { skills } from "./skills";
 import { toolsAndWorkflow } from "./tools";
 
-export interface LogoSource {
+interface LogoSource {
   logo: string;
   darkLogo?: string;
 }

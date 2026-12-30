@@ -6,7 +6,7 @@ export interface ContributionDay {
   level: 0 | 1 | 2 | 3 | 4;
 }
 
-export interface ContributionStats {
+interface ContributionStats {
   total: number;
   activeDays: number;
   longestStreak: number;

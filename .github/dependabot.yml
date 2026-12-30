@@ -7,16 +7,12 @@ updates:
       interval: weekly
     open-pull-requests-limit: 5
     ignore:
-      # typescript-eslint does not support TypeScript 7 yet
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
-      # v7 adds React Compiler rules that flag several effects; adopt on purpose
       - dependency-name: eslint-plugin-react-hooks
         update-types: ["version-update:semver-major"]
-      # match the Node version that CI runs
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
-      # move to v10 together with the plugins that support it
       - dependency-name: eslint
         update-types: ["version-update:semver-major"]
       - dependency-name: "@eslint/js"
@@ -39,9 +35,7 @@ updates:
     schedule:
       interval: monthly
     ignore:
-      # keep the image on the Node version that CI runs
       - dependency-name: node
         update-types: ["version-update:semver-major"]
-      # odd-numbered Node releases never become long-term support
       - dependency-name: node
         versions: ["25.x", "27.x"]

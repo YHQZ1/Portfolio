@@ -1,7 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { StackGroupData } from "../../data/types";
 import Organization from "../about/Organization";
 import BookingLink from "./BookingLink";
 import LinkRow from "./LinkRow";
@@ -101,60 +100,21 @@ describe("ThemedImage", () => {
   });
 });
 
-const groups: StackGroupData[] = [
-  {
-    label: "Mixed",
-    blurb: "About these.",
-    items: [
-      {
-        name: "Full",
-        logo: "a.svg",
-        tier: "core",
-        meta: "Daily",
-        tags: ["x", "y"],
-        tagsLabel: "Uses",
-      },
-      { name: "Tagged", logo: "a.svg", tags: ["z"] },
-      { name: "Noted", logo: "a.svg", meta: "Sometimes" },
-      { name: "Bare", logo: "a.svg" },
-    ],
-  },
-  { label: "Plain", items: [{ name: "Only", logo: "a.svg" }] },
-];
-
 describe("StackIndex", () => {
-  const item = (name: string) =>
-    screen.getByRole("button", { name: new RegExp(`^${name}`) });
-  const place = (left: number) =>
-    vi
-      .spyOn(Element.prototype, "getBoundingClientRect")
-      .mockReturnValue({ left, width: 20 } as DOMRect);
+  it("lists each item under its label with a count", () => {
+    render(
+      <StackIndex
+        label="Built with"
+        items={[
+          { name: "Go", logo: "a.svg" },
+          { name: "Redis", logo: "b.svg" },
+        ]}
+      />
+    );
 
-  it("shows details for the item in use and hides them again", () => {
-    render(<StackIndex groups={groups} />);
-
-    place(500);
-    fireEvent.mouseEnter(item("Full"));
-    expect(screen.getByRole("tooltip").textContent).toContain("Uses: x · y");
-    fireEvent.mouseLeave(item("Full"));
-    expect(screen.queryByRole("tooltip")).toBeNull();
-
-    place(0);
-    fireEvent.focus(item("Tagged"));
-    expect(screen.getByRole("tooltip").className).toContain("left-0");
-    fireEvent.blur(item("Tagged"));
-
-    place(window.innerWidth - 20);
-    fireEvent.click(item("Noted"));
-    expect(screen.getByRole("tooltip").className).toContain("right-0");
-
-    fireEvent.pointerDown(item("Noted"));
-    expect(screen.getByRole("tooltip")).toBeTruthy();
-    fireEvent.pointerDown(document.body);
-    expect(screen.queryByRole("tooltip")).toBeNull();
-
-    fireEvent.click(item("Bare"));
-    expect(screen.queryByRole("tooltip")).toBeNull();
+    expect(screen.getByRole("heading").textContent).toContain("Built with");
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
+    expect(screen.getByText("02")).toBeTruthy();
   });
 });
 

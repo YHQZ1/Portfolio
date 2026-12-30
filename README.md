@@ -53,10 +53,10 @@ It is a client-rendered React application with a handful of pages, a small depen
 
 ## Features
 
-- **Skills index.** All skills are listed by what they are used for (languages, backend, frontend, data stores, cloud and DevOps, big data, AI and data science, testing), as logos and names in aligned columns. Core skills are shown brightest. Hovering or tapping one reveals its level, an experience duration calculated from its start date (so it never goes stale) and what it is used for.
+- **Skills index.** Skills are grouped by what they are used for (languages, backend, frontend, data stores, cloud and DevOps, big data, AI and data science, testing) and drawn as a grid of logos with level and start date. Hovering or tapping one enlarges it, dims the others and reveals what it is used for. A row of category links stays at the top while you scroll.
 - **Stack diagram.** The home page draws nine featured tools as blocks joined by wires. Clicking a block lifts it into a card that says why the tool is used and where; the text is in `src/data/stackStories.ts`.
 - **Project showcase.** Selected projects appear as line drawings that dim the others on hover and open a detail page with a logo panel, an animated architecture diagram, an overview, highlights and the stack used. Focused projects live in an expandable list. Each links to its repository and, when one exists, a live demo.
-- **Tools and workflow.** The editors, API clients, package managers and collaboration tools I work with, grouped and shown right under the skills.
+- **Tools and workflow.** The editors, API clients, package managers and collaboration tools I work with, grouped the same way on a second tab of the stack page.
 - **GitHub activity.** Total contributions, active days, longest streak and busiest month for the last 12 months, above a grayscale contribution grid (hover or tap a day for its count; phones show the latest six months). Data comes from the public contributions API.
 - **Command palette.** Press `Ctrl+K` or `Cmd+K` on the projects and about pages to jump to any section, with full keyboard navigation.
 - **Light and dark themes.** Follows the system preference on first visit, then remembers your choice.
@@ -69,7 +69,7 @@ It is a client-rendered React application with a handful of pages, a small depen
 | UI        | React 19                                                             |
 | Language  | TypeScript 6 in strict mode                                          |
 | Routing   | React Router 7                                                       |
-| Build     | Vite 6 with the React plugin                                         |
+| Build     | Vite 8 with the React plugin                                         |
 | Styling   | Tailwind CSS 4, PostCSS, self-hosted Raleway                         |
 | Icons     | React Icons, plus local and remote logos for skills                  |
 | Data      | Public GitHub contributions API                                      |
@@ -184,18 +184,18 @@ All content lives in `src/data`. Add, change or remove an entry and the page upd
   level: "Intermediate",
   experienceStart: "2026-03",
   category: ["Goroutine Concurrency", "Microservices", "Systems Programming"],
-  filterCategories: ["languages", "backend", "low-level"],
+  group: "languages",
 }
 ```
 
-| Field              | Notes                                                                                                                                                                                      |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `tier`             | `core`, `applied` or `exploration`. Sets the order within its category, `core` first.                                                                                                      |
-| `level`            | `Beginner`, `Intermediate` or `Advanced`.                                                                                                                                                  |
-| `experienceStart`  | `YYYY-MM`. The experience label (for example `2 years`) is derived from this.                                                                                                              |
-| `category`         | Exactly three short descriptive tags.                                                                                                                                                      |
-| `filterCategories` | Topic keys kept in the data: `languages`, `frontend`, `backend`, `real-time`, `low-level`, `database`, `cloud`, `devops`, `observability`, `big-data`, `data-science`, `ai-ml`, `testing`. |
-| `logo`, `darkLogo` | A URL or a path under `public/skills` (use a small WebP, 96px on the longest side). `darkLogo` is optional and used in dark mode.                                                          |
+| Field              | Notes                                                                                                                                                            |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tier`             | `core`, `applied` or `exploration`. Sets the order within its category, `core` first.                                                                            |
+| `level`            | `Beginner`, `Intermediate` or `Advanced`.                                                                                                                        |
+| `experienceStart`  | `YYYY-MM`. Shown as the start date, for example `Since Mar 2026`.                                                                                                |
+| `category`         | Exactly three short descriptive tags.                                                                                                                            |
+| `group`            | Where the skill is listed: `languages`, `frontend`, `backend`, `database`, `cloud`, `devops`, `observability`, `big-data`, `data-science`, `ai-ml` or `testing`. |
+| `logo`, `darkLogo` | A URL or a path under `public/skills` (use a small WebP, 96px on the longest side). `darkLogo` is optional and used in dark mode.                                |
 
 ### Projects
 
@@ -280,7 +280,7 @@ The suite renders every route, drives the interactive parts (navigation, the com
 
 ## Code quality
 
-- **TypeScript** runs in strict mode. `npm run build` type-checks before bundling, so a type error fails the build. Skills, tools, projects and links are typed in `src/data`, so a mistyped tier, level or filter key is a compile error.
+- **TypeScript** runs in strict mode. `npm run build` type-checks before bundling, so a type error fails the build. Skills, tools, projects and links are typed in `src/data`, so a mistyped tier, level or group is a compile error.
 - **ESLint** runs the recommended rules with typescript-eslint, React Hooks and React Refresh checks. `npm run lint` fails on any warning.
 - **Prettier** formats the whole repository. Its settings are in `.prettierrc`, and `.prettierignore` skips build output, dependencies and static assets.
 - **Design tokens.** Colours are semantic tokens (`bg`, `face`, `surface`, `raised`, `line`, `line-strong`, `fg`, `muted`, `faint`) defined once in `src/index.css` for light (warm cream) and dark, and used as Tailwind classes such as `bg-surface` or `text-muted`. Switching theme flips a class on the page. Brand colours for logos and projects are the exception. Shared recipes such as `eyebrow`, `body-text` and `link-line` (the underline that draws in on hover) sit next to the tokens. `index.html` repeats the two background colours so the page does not flash before the CSS loads; keep them in sync.

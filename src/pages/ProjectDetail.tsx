@@ -230,7 +230,7 @@ export default function ProjectDetail() {
 
         {stack.length > 0 && (
           <section className="pb-16 sm:pb-24">
-            <StackIndex groups={[{ label: "Built with", items: stack }]} />
+            <StackIndex label="Built with" items={stack} />
           </section>
         )}
 

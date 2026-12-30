@@ -6,8 +6,6 @@ export type FilterKey =
   | "languages"
   | "frontend"
   | "backend"
-  | "real-time"
-  | "low-level"
   | "database"
   | "cloud"
   | "devops"
@@ -17,7 +15,7 @@ export type FilterKey =
   | "ai-ml"
   | "testing";
 
-interface TechnicalSkill {
+export interface Skill {
   name: string;
   tier: SkillTier;
   logo: string;
@@ -25,30 +23,10 @@ interface TechnicalSkill {
   level: SkillLevel;
   experienceStart: string;
   category: string[];
-  filterCategories: FilterKey[];
+  group: FilterKey;
 }
 
-export interface Skill extends TechnicalSkill {
-  experience: string;
-}
-
-export function calculateExperience(dateString: string): string {
-  const start = new Date(dateString);
-  const now = new Date();
-
-  let years = now.getFullYear() - start.getFullYear();
-  const monthDiff = now.getMonth() - start.getMonth();
-
-  if (monthDiff < 0 || (monthDiff === 0 && now.getDate() < start.getDate())) {
-    years--;
-  }
-
-  if (years <= 0) return "<1 year";
-  if (years === 1) return "1 year";
-  return `${years} years`;
-}
-
-const technicalSkills: TechnicalSkill[] = [
+export const skills: Skill[] = [
   {
     name: "JavaScript",
     tier: "core",
@@ -61,7 +39,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Full-stack Web",
       "DOM & Browser APIs",
     ],
-    filterCategories: ["languages", "frontend", "backend"],
+    group: "languages",
   },
   {
     name: "TypeScript",
@@ -70,7 +48,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-10",
     category: ["Static Typing", "Interface Contracts", "Scalable Codebases"],
-    filterCategories: ["languages", "frontend", "backend"],
+    group: "languages",
   },
   {
     name: "Go",
@@ -79,7 +57,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2026-03",
     category: ["Goroutine Concurrency", "Microservices", "Systems Programming"],
-    filterCategories: ["languages", "backend", "low-level"],
+    group: "languages",
   },
   {
     name: "Rust",
@@ -93,7 +71,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Zero-cost Abstractions",
       "Memory-safe Systems",
     ],
-    filterCategories: ["languages", "backend", "low-level"],
+    group: "languages",
   },
   {
     name: "Python",
@@ -102,7 +80,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Advanced",
     experienceStart: "2023-07",
     category: ["Backend APIs", "Automation & Scripting", "Data Processing"],
-    filterCategories: ["languages", "backend", "ai-ml", "data-science"],
+    group: "languages",
   },
   {
     name: "Java",
@@ -115,7 +93,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Data Structures",
       "JVM Ecosystem",
     ],
-    filterCategories: ["languages", "backend"],
+    group: "languages",
   },
   {
     name: "C",
@@ -128,7 +106,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Pointer Arithmetic",
       "Raw Socket Servers",
     ],
-    filterCategories: ["languages", "low-level"],
+    group: "languages",
   },
   {
     name: "C++",
@@ -141,7 +119,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Object-Oriented Design",
       "Performance Optimization",
     ],
-    filterCategories: ["languages", "low-level"],
+    group: "languages",
   },
   {
     name: "Swift",
@@ -154,7 +132,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Structured Concurrency",
       "Native macOS Apps",
     ],
-    filterCategories: ["languages", "frontend"],
+    group: "languages",
   },
   {
     name: "C#",
@@ -163,7 +141,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2026-08",
     category: ["LINQ & Generics", "CLR Ecosystem", "Async/Await Tasks"],
-    filterCategories: ["languages", "backend"],
+    group: "languages",
   },
   {
     name: "Scala",
@@ -172,7 +150,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2026-07",
     category: ["JVM Language", "Functional Programming", "Spark Development"],
-    filterCategories: ["languages", "big-data", "backend"],
+    group: "languages",
   },
   {
     name: "SQL",
@@ -181,7 +159,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-02",
     category: ["Relational Queries", "Joins & Aggregations", "Data Modeling"],
-    filterCategories: ["languages", "database"],
+    group: "languages",
   },
   {
     name: "Bash",
@@ -190,7 +168,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2024-08",
     category: ["Shell Scripting", "System Automation", "CLI Tooling"],
-    filterCategories: ["languages", "devops"],
+    group: "languages",
   },
   {
     name: "Node.js",
@@ -199,7 +177,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Advanced",
     experienceStart: "2024-10",
     category: ["Event Loop", "Backend Services", "Streams & Async I/O"],
-    filterCategories: ["backend"],
+    group: "backend",
   },
   {
     name: "Bun",
@@ -208,7 +186,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2026-01",
     category: ["JavaScript Runtime", "Built-in Bundler", "Package Management"],
-    filterCategories: ["backend"],
+    group: "backend",
   },
   {
     name: "Express.js",
@@ -218,7 +196,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Advanced",
     experienceStart: "2024-10",
     category: ["REST APIs", "Middleware Architecture", "Web Servers"],
-    filterCategories: ["backend"],
+    group: "backend",
   },
   {
     name: "FastAPI",
@@ -227,7 +205,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Advanced",
     experienceStart: "2025-06",
     category: ["Async APIs", "Pydantic Validation", "OpenAPI Docs"],
-    filterCategories: ["backend"],
+    group: "backend",
   },
   {
     name: "Gin",
@@ -236,7 +214,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2026-03",
     category: ["Radix-tree Routing", "Middleware Chains", "JSON Binding"],
-    filterCategories: ["backend"],
+    group: "backend",
   },
   {
     name: "Fiber",
@@ -245,7 +223,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2026-03",
     category: ["Fasthttp Engine", "Express-style Routing", "Low-latency APIs"],
-    filterCategories: ["backend"],
+    group: "backend",
   },
   {
     name: "Fastify",
@@ -259,7 +237,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Schema Validation",
       "Plugin Architecture",
     ],
-    filterCategories: ["backend"],
+    group: "backend",
   },
   {
     name: "NestJS",
@@ -268,7 +246,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2026-03",
     category: ["Modular Architecture", "REST & GraphQL APIs", "Microservices"],
-    filterCategories: ["backend"],
+    group: "backend",
   },
   {
     name: "ASP.NET Core",
@@ -278,7 +256,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2026-08",
     category: ["Web APIs", "Middleware Pipeline", "MVC Architecture"],
-    filterCategories: ["backend"],
+    group: "backend",
   },
   {
     name: "GraphQL",
@@ -287,7 +265,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-10",
     category: ["Schema Design", "Query Resolution", "API Aggregation"],
-    filterCategories: ["backend", "frontend"],
+    group: "backend",
   },
   {
     name: "gRPC",
@@ -301,7 +279,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Service Contracts",
       "Low-latency Services",
     ],
-    filterCategories: ["backend", "low-level"],
+    group: "backend",
   },
   {
     name: "Protocol Buffers",
@@ -314,7 +292,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Binary Serialization",
       "Cross-service Contracts",
     ],
-    filterCategories: ["backend", "low-level"],
+    group: "backend",
   },
   {
     name: "OpenAPI",
@@ -323,7 +301,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2026-01",
     category: ["API Specification", "Contract-first Design", "Code Generation"],
-    filterCategories: ["backend", "frontend"],
+    group: "backend",
   },
   {
     name: "tRPC",
@@ -332,7 +310,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2026-05",
     category: ["Typesafe APIs", "End-to-end Type Safety", "RPC over HTTP"],
-    filterCategories: ["backend", "frontend"],
+    group: "backend",
   },
   {
     name: "WebSockets",
@@ -345,7 +323,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Bidirectional Streaming",
       "Persistent Connections",
     ],
-    filterCategories: ["backend", "real-time"],
+    group: "backend",
   },
   {
     name: "Socket.io",
@@ -359,7 +337,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Event-driven Architecture",
       "Auto-reconnection",
     ],
-    filterCategories: ["backend", "frontend", "real-time"],
+    group: "backend",
   },
   {
     name: "Zod",
@@ -368,7 +346,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-09",
     category: ["Runtime Validation", "Schema Definition", "Type Inference"],
-    filterCategories: ["backend", "frontend"],
+    group: "backend",
   },
   {
     name: "Kafka",
@@ -382,7 +360,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Distributed Messaging",
       "High-throughput Systems",
     ],
-    filterCategories: ["backend", "real-time", "big-data"],
+    group: "backend",
   },
   {
     name: "RabbitMQ",
@@ -391,7 +369,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-12",
     category: ["Message Queues", "Exchange Routing", "Async Processing"],
-    filterCategories: ["backend", "real-time"],
+    group: "backend",
   },
   {
     name: "RxJava",
@@ -400,7 +378,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-01",
     category: ["Reactive Streams", "Async Composition", "Backpressure"],
-    filterCategories: ["backend", "real-time"],
+    group: "backend",
   },
   {
     name: "BullMQ",
@@ -410,7 +388,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-12",
     category: ["Background Jobs", "Task Queues", "Retry Strategies"],
-    filterCategories: ["backend", "real-time"],
+    group: "backend",
   },
   {
     name: "Celery",
@@ -420,7 +398,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2026-06",
     category: ["Distributed Tasks", "Worker Queues", "Scheduled Jobs"],
-    filterCategories: ["backend", "real-time"],
+    group: "backend",
   },
   {
     name: "River",
@@ -433,7 +411,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Transactional Enqueue",
       "Postgres-backed Queue",
     ],
-    filterCategories: ["backend", "database", "real-time"],
+    group: "backend",
   },
   {
     name: "ReactJS",
@@ -447,7 +425,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Hooks & Rendering",
       "SPA Development",
     ],
-    filterCategories: ["frontend"],
+    group: "frontend",
   },
   {
     name: "Next.js",
@@ -457,7 +435,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-10",
     category: ["SSR / SSG", "Full-stack Framework", "Server Components"],
-    filterCategories: ["frontend", "backend"],
+    group: "frontend",
   },
   {
     name: "Astro",
@@ -470,7 +448,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Island Architecture",
       "Content-driven Sites",
     ],
-    filterCategories: ["frontend"],
+    group: "frontend",
   },
   {
     name: "D3.js",
@@ -483,7 +461,7 @@ const technicalSkills: TechnicalSkill[] = [
       "SVG Visualizations",
       "Data Binding",
     ],
-    filterCategories: ["frontend"],
+    group: "frontend",
   },
   {
     name: "Tailwind CSS",
@@ -492,7 +470,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Advanced",
     experienceStart: "2025-07",
     category: ["Utility-first Styling", "Responsive Design", "UI Engineering"],
-    filterCategories: ["frontend"],
+    group: "frontend",
   },
   {
     name: "Sass",
@@ -501,7 +479,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2026-12",
     category: ["SCSS", "Nesting", "Mixins & Variables"],
-    filterCategories: ["frontend"],
+    group: "frontend",
   },
   {
     name: "Redux",
@@ -514,7 +492,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Reducers & Actions",
       "Middleware & DevTools",
     ],
-    filterCategories: ["frontend"],
+    group: "frontend",
   },
   {
     name: "Zustand",
@@ -523,7 +501,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2026-04",
     category: ["State Management", "Minimal Boilerplate", "Hook-based Store"],
-    filterCategories: ["frontend"],
+    group: "frontend",
   },
   {
     name: "TanStack Query",
@@ -536,7 +514,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Caching & Revalidation",
       "Optimistic Updates",
     ],
-    filterCategories: ["frontend"],
+    group: "frontend",
   },
   {
     name: "shadcn/ui",
@@ -546,7 +524,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-10",
     category: ["Composable Components", "Radix Primitives", "Accessible UI"],
-    filterCategories: ["frontend"],
+    group: "frontend",
   },
   {
     name: "PostgreSQL",
@@ -559,7 +537,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Indexing Strategies",
       "Query Optimization",
     ],
-    filterCategories: ["database"],
+    group: "database",
   },
   {
     name: "MongoDB",
@@ -572,7 +550,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Flexible Schemas",
       "Aggregation Pipelines",
     ],
-    filterCategories: ["database"],
+    group: "database",
   },
   {
     name: "Redis",
@@ -581,7 +559,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-09",
     category: ["In-memory Store", "Caching Strategies", "Pub/Sub Messaging"],
-    filterCategories: ["database", "backend", "real-time"],
+    group: "database",
   },
   {
     name: "Upstash",
@@ -595,7 +573,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Edge-compatible Access",
       "Event-driven Systems",
     ],
-    filterCategories: ["database", "cloud", "real-time"],
+    group: "database",
   },
   {
     name: "Qdrant",
@@ -604,7 +582,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2026-06",
     category: ["Vector Database", "Semantic Search", "Embedding Indexes"],
-    filterCategories: ["database", "backend", "ai-ml"],
+    group: "database",
   },
   {
     name: "ClickHouse",
@@ -618,7 +596,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Time-series Analytics",
       "High-throughput Ingestion",
     ],
-    filterCategories: ["database", "backend", "big-data"],
+    group: "database",
   },
   {
     name: "Neo4j",
@@ -627,7 +605,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2026-05",
     category: ["Graph Databases", "Cypher Queries", "Relationship Modeling"],
-    filterCategories: ["database"],
+    group: "database",
   },
   {
     name: "Apache Cassandra",
@@ -636,7 +614,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2026-05",
     category: ["Distributed Database", "High Write Throughput", "NoSQL"],
-    filterCategories: ["database", "big-data"],
+    group: "database",
   },
   {
     name: "RocksDB",
@@ -649,7 +627,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Embedded Key-Value Store",
       "Write-optimized Engines",
     ],
-    filterCategories: ["database", "backend", "low-level"],
+    group: "database",
   },
   {
     name: "Prisma",
@@ -659,7 +637,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-09",
     category: ["ORM", "Type-safe Queries", "Database Abstraction"],
-    filterCategories: ["database", "backend"],
+    group: "database",
   },
   {
     name: "Drizzle ORM",
@@ -673,7 +651,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Schema Management",
       "Relational Querying",
     ],
-    filterCategories: ["database", "backend"],
+    group: "database",
   },
   {
     name: "SQLAlchemy",
@@ -682,7 +660,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2026-06",
     category: ["Async ORM", "Schema Modeling", "Database Migrations"],
-    filterCategories: ["database", "backend"],
+    group: "database",
   },
   {
     name: "sqlc",
@@ -691,7 +669,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2026-03",
     category: ["Type-safe SQL", "Code Generation", "Go / PostgreSQL"],
-    filterCategories: ["database", "backend"],
+    group: "database",
   },
   {
     name: "Huma",
@@ -700,7 +678,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2026-11",
     category: ["Typed HTTP Handlers", "OpenAPI from Go Types", "net/http"],
-    filterCategories: ["backend"],
+    group: "backend",
   },
   {
     name: "Linux",
@@ -709,7 +687,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-01",
     category: ["Process Management", "Server Operations", "Shell Environment"],
-    filterCategories: ["devops", "low-level"],
+    group: "devops",
   },
   {
     name: "Git",
@@ -718,7 +696,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Advanced",
     experienceStart: "2024-10",
     category: ["Version Control", "Branching Strategies", "Collaboration"],
-    filterCategories: ["devops"],
+    group: "devops",
   },
   {
     name: "Docker",
@@ -731,7 +709,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Image Optimization",
       "Local Dev Environments",
     ],
-    filterCategories: ["devops", "cloud"],
+    group: "devops",
   },
   {
     name: "eBPF",
@@ -744,7 +722,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Linux Observability",
       "Tracepoints & Kprobes",
     ],
-    filterCategories: ["backend", "devops", "low-level", "observability"],
+    group: "backend",
   },
   {
     name: "Aya",
@@ -757,7 +735,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Kernel-space Programming",
       "Userspace Loaders",
     ],
-    filterCategories: ["backend", "devops", "low-level"],
+    group: "backend",
   },
   {
     name: "Kubernetes",
@@ -770,7 +748,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Cluster Management",
       "Horizontal Scaling",
     ],
-    filterCategories: ["devops", "cloud"],
+    group: "devops",
   },
   {
     name: "Red Hat OpenShift",
@@ -783,7 +761,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Routes & Operators",
       "Application Deployment",
     ],
-    filterCategories: ["devops", "cloud"],
+    group: "devops",
   },
   {
     name: "Helm",
@@ -793,7 +771,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2026-01",
     category: ["K8s Templating", "Release Management", "Chart Packaging"],
-    filterCategories: ["devops", "cloud"],
+    group: "devops",
   },
   {
     name: "ArgoCD",
@@ -802,7 +780,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2026-01",
     category: ["GitOps", "Continuous Delivery", "Declarative Deployments"],
-    filterCategories: ["devops", "cloud"],
+    group: "devops",
   },
   {
     name: "GitHub Actions",
@@ -811,7 +789,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-11",
     category: ["CI/CD Workflows", "Automated Testing", "Image Publishing"],
-    filterCategories: ["devops"],
+    group: "devops",
   },
   {
     name: "Jenkins",
@@ -820,7 +798,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2026-07",
     category: ["CI/CD Pipelines", "Build Automation", "Pipeline Orchestration"],
-    filterCategories: ["devops"],
+    group: "devops",
   },
   {
     name: "Terraform",
@@ -833,7 +811,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Cloud Provisioning",
       "Remote State Management",
     ],
-    filterCategories: ["devops", "cloud"],
+    group: "devops",
   },
   {
     name: "OpenTofu",
@@ -846,7 +824,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Terraform-compatible",
       "Cloud Provisioning",
     ],
-    filterCategories: ["devops", "cloud"],
+    group: "devops",
   },
   {
     name: "Ansible",
@@ -860,7 +838,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Infrastructure Automation",
       "Server Provisioning",
     ],
-    filterCategories: ["devops", "cloud"],
+    group: "devops",
   },
   {
     name: "Puppet",
@@ -873,7 +851,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Declarative Manifests",
       "Infrastructure Automation",
     ],
-    filterCategories: ["devops", "cloud"],
+    group: "devops",
   },
   {
     name: "NGINX",
@@ -882,7 +860,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-12",
     category: ["Reverse Proxy", "Load Balancing", "Traffic Routing"],
-    filterCategories: ["devops", "backend"],
+    group: "devops",
   },
   {
     name: "Kong",
@@ -892,7 +870,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2026-03",
     category: ["API Gateway", "Plugin Ecosystem", "Rate Limiting"],
-    filterCategories: ["backend", "devops"],
+    group: "backend",
   },
   {
     name: "Prometheus",
@@ -901,7 +879,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-12",
     category: ["Metrics Collection", "Time-series Database", "Alerting"],
-    filterCategories: ["devops", "observability"],
+    group: "devops",
   },
   {
     name: "Grafana",
@@ -914,7 +892,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Metrics Visualization",
       "Data Source Integration",
     ],
-    filterCategories: ["devops", "observability"],
+    group: "devops",
   },
   {
     name: "Nagios",
@@ -927,7 +905,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Alerting",
       "Service Health Checks",
     ],
-    filterCategories: ["devops", "observability"],
+    group: "devops",
   },
   {
     name: "Headlamp",
@@ -940,7 +918,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Cluster Management",
       "Workload Monitoring",
     ],
-    filterCategories: ["devops", "cloud", "observability"],
+    group: "devops",
   },
   {
     name: "OpenTelemetry",
@@ -954,7 +932,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Telemetry Instrumentation",
       "Observability Standards",
     ],
-    filterCategories: ["devops", "cloud", "observability"],
+    group: "devops",
   },
   {
     name: "Loki",
@@ -967,7 +945,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Structured Logging",
       "Observability Pipelines",
     ],
-    filterCategories: ["devops", "observability"],
+    group: "devops",
   },
   {
     name: "Jaeger",
@@ -980,7 +958,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Distributed Systems Debugging",
       "Latency Analysis",
     ],
-    filterCategories: ["devops", "observability"],
+    group: "devops",
   },
   {
     name: "Datadog",
@@ -989,7 +967,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2026-01",
     category: ["APM", "Metrics Monitoring", "Infrastructure Dashboards"],
-    filterCategories: ["devops", "cloud", "observability"],
+    group: "devops",
   },
   {
     name: "Vector",
@@ -998,7 +976,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2026-05",
     category: ["Telemetry Pipelines", "VRL Transforms", "Event Routing"],
-    filterCategories: ["devops", "observability", "real-time"],
+    group: "devops",
   },
   {
     name: "Sentry",
@@ -1008,7 +986,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2026-06",
     category: ["Error Tracking", "Performance Monitoring", "Release Health"],
-    filterCategories: ["observability", "frontend", "backend"],
+    group: "observability",
   },
   {
     name: "AWS",
@@ -1018,7 +996,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-07",
     category: ["Compute Services", "Networking", "Cloud Architecture"],
-    filterCategories: ["cloud"],
+    group: "cloud",
   },
   {
     name: "GCP",
@@ -1027,7 +1005,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-09",
     category: ["Compute Engine", "Cloud Run", "Cloud Architecture"],
-    filterCategories: ["cloud"],
+    group: "cloud",
   },
   {
     name: "Firebase",
@@ -1036,7 +1014,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2026-10",
     category: ["Backend-as-a-Service", "Authentication", "Firestore"],
-    filterCategories: ["cloud", "database", "backend"],
+    group: "cloud",
   },
   {
     name: "Cloudflare",
@@ -1045,7 +1023,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-12",
     category: ["CDN", "Edge Security", "Traffic Optimization"],
-    filterCategories: ["cloud"],
+    group: "cloud",
   },
   {
     name: "Vercel",
@@ -1055,7 +1033,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Advanced",
     experienceStart: "2025-01",
     category: ["Serverless Hosting", "Frontend Deployment", "Edge Functions"],
-    filterCategories: ["cloud", "frontend"],
+    group: "cloud",
   },
   {
     name: "Supabase",
@@ -1064,7 +1042,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-02",
     category: ["Backend-as-a-Service", "Managed Database", "Authentication"],
-    filterCategories: ["cloud", "database", "backend"],
+    group: "cloud",
   },
   {
     name: "Jest",
@@ -1073,7 +1051,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-10",
     category: ["Unit Testing", "Mocking", "Test Automation"],
-    filterCategories: ["testing", "frontend", "backend"],
+    group: "testing",
   },
   {
     name: "k6",
@@ -1086,7 +1064,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Performance Benchmarking",
       "Reliability Testing",
     ],
-    filterCategories: ["testing", "devops"],
+    group: "testing",
   },
   {
     name: "Playwright",
@@ -1099,7 +1077,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Cross-browser Automation",
       "Trace Viewer Debugging",
     ],
-    filterCategories: ["testing", "frontend"],
+    group: "testing",
   },
   {
     name: "Cypress",
@@ -1108,7 +1086,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2025-07",
     category: ["Browser Testing", "Component Testing", "Time-travel Debugging"],
-    filterCategories: ["testing", "frontend"],
+    group: "testing",
   },
   {
     name: "Selenium",
@@ -1117,7 +1095,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2025-07",
     category: ["WebDriver", "Browser Automation", "Regression Testing"],
-    filterCategories: ["testing", "frontend"],
+    group: "testing",
   },
   {
     name: "Vitest",
@@ -1126,7 +1104,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-01",
     category: ["Fast Unit Tests", "Mocking & Coverage", "Vite-native Runner"],
-    filterCategories: ["testing", "frontend"],
+    group: "testing",
   },
   {
     name: "JUnit",
@@ -1135,7 +1113,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-01",
     category: ["Unit Testing", "Parameterized Tests", "Java Test Suites"],
-    filterCategories: ["testing", "backend"],
+    group: "testing",
   },
   {
     name: "pytest",
@@ -1144,7 +1122,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-01",
     category: ["Unit Testing", "Fixtures & Parametrization", "Async Testing"],
-    filterCategories: ["testing", "backend"],
+    group: "testing",
   },
   {
     name: "Apache Hadoop",
@@ -1153,7 +1131,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2026-07",
     category: ["Distributed Storage", "Batch Processing", "MapReduce"],
-    filterCategories: ["big-data", "backend"],
+    group: "big-data",
   },
   {
     name: "Apache Spark",
@@ -1166,7 +1144,7 @@ const technicalSkills: TechnicalSkill[] = [
       "In-memory Processing",
       "Data Analytics",
     ],
-    filterCategories: ["big-data", "backend", "data-science"],
+    group: "big-data",
   },
   {
     name: "Apache Hive",
@@ -1175,7 +1153,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2026-07",
     category: ["SQL on Hadoop", "Data Warehousing", "ETL"],
-    filterCategories: ["big-data", "database"],
+    group: "big-data",
   },
   {
     name: "Apache HBase",
@@ -1189,7 +1167,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Row-key Design",
       "HDFS-backed Storage",
     ],
-    filterCategories: ["big-data", "database"],
+    group: "big-data",
   },
   {
     name: "Apache ZooKeeper",
@@ -1202,7 +1180,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Service Discovery",
       "Leader Election",
     ],
-    filterCategories: ["big-data", "backend", "devops"],
+    group: "big-data",
   },
   {
     name: "etcd",
@@ -1215,7 +1193,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Raft Consensus",
       "Cluster State",
     ],
-    filterCategories: ["backend", "devops", "cloud"],
+    group: "backend",
   },
   {
     name: "Apache Pig",
@@ -1224,7 +1202,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2026-07",
     category: ["Pig Latin", "Data Flow Scripting", "Hadoop ETL"],
-    filterCategories: ["big-data", "backend"],
+    group: "big-data",
   },
   {
     name: "Apache ActiveMQ",
@@ -1233,7 +1211,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2026-07",
     category: ["Message Broker", "JMS", "Pub/Sub Messaging"],
-    filterCategories: ["backend", "devops"],
+    group: "backend",
   },
   {
     name: "OpenSearch",
@@ -1246,7 +1224,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Distributed Indexing",
       "Observability Analytics",
     ],
-    filterCategories: ["big-data", "database", "backend", "observability"],
+    group: "big-data",
   },
   {
     name: "Elasticsearch",
@@ -1255,7 +1233,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2026-07",
     category: ["Search Engine", "Full-text Search", "Inverted Indexing"],
-    filterCategories: ["big-data", "database", "backend", "observability"],
+    group: "big-data",
   },
   {
     name: "Logstash",
@@ -1264,7 +1242,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2026-07",
     category: ["Data Ingestion", "Log Processing", "ETL Pipelines"],
-    filterCategories: ["big-data", "backend", "observability"],
+    group: "big-data",
   },
   {
     name: "Kibana",
@@ -1273,7 +1251,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2026-07",
     category: ["Log Exploration", "Search Dashboards", "Data Visualization"],
-    filterCategories: ["big-data", "frontend", "observability"],
+    group: "big-data",
   },
   {
     name: "NumPy",
@@ -1282,7 +1260,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-12",
     category: ["Numerical Computing", "Array Processing", "Linear Algebra"],
-    filterCategories: ["data-science"],
+    group: "data-science",
   },
   {
     name: "Pandas",
@@ -1292,7 +1270,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-12",
     category: ["Data Manipulation", "DataFrame Analysis", "Data Cleaning"],
-    filterCategories: ["data-science"],
+    group: "data-science",
   },
   {
     name: "Matplotlib",
@@ -1302,7 +1280,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-12",
     category: ["Static Plotting", "Figure Customization", "Exploratory Charts"],
-    filterCategories: ["data-science"],
+    group: "data-science",
   },
   {
     name: "Seaborn",
@@ -1315,7 +1293,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Exploratory Analysis",
       "Distribution Plots",
     ],
-    filterCategories: ["data-science"],
+    group: "data-science",
   },
   {
     name: "Ollama",
@@ -1325,7 +1303,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2026-04",
     category: ["Local LLMs", "Model Orchestration", "AI Agents"],
-    filterCategories: ["ai-ml", "backend"],
+    group: "ai-ml",
   },
   {
     name: "LangChain",
@@ -1334,7 +1312,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2026-06",
     category: ["Text Splitters", "RAG Pipelines", "LLM Tooling"],
-    filterCategories: ["ai-ml", "backend"],
+    group: "ai-ml",
   },
   {
     name: "LangGraph",
@@ -1343,7 +1321,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2026-06",
     category: ["Agent Workflows", "State Graphs", "LLM Orchestration"],
-    filterCategories: ["ai-ml", "backend"],
+    group: "ai-ml",
   },
   {
     name: "Tesseract OCR",
@@ -1356,7 +1334,7 @@ const technicalSkills: TechnicalSkill[] = [
       "Document Parsing",
       "Text Extraction",
     ],
-    filterCategories: ["ai-ml"],
+    group: "ai-ml",
   },
   {
     name: "PaddleOCR",
@@ -1365,7 +1343,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2026-03",
     category: ["Document OCR", "Text Detection", "Layout Analysis"],
-    filterCategories: ["ai-ml"],
+    group: "ai-ml",
   },
   {
     name: "Hugging Face",
@@ -1375,7 +1353,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2026-03",
     category: ["Pretrained Transformers", "Sentence Embeddings", "Model Hub"],
-    filterCategories: ["ai-ml"],
+    group: "ai-ml",
   },
   {
     name: "OpenCV",
@@ -1384,7 +1362,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2025-12",
     category: ["Image Processing", "Computer Vision", "Object Detection"],
-    filterCategories: ["ai-ml"],
+    group: "ai-ml",
   },
   {
     name: "scikit-learn",
@@ -1393,7 +1371,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2025-12",
     category: ["Machine Learning", "Model Training", "Model Evaluation"],
-    filterCategories: ["ai-ml", "data-science"],
+    group: "ai-ml",
   },
   {
     name: "spaCy",
@@ -1402,7 +1380,7 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Intermediate",
     experienceStart: "2026-04",
     category: ["NLP Preprocessing", "Tokenization", "Linguistic Analysis"],
-    filterCategories: ["ai-ml"],
+    group: "ai-ml",
   },
   {
     name: "PyTorch",
@@ -1411,11 +1389,6 @@ const technicalSkills: TechnicalSkill[] = [
     level: "Beginner",
     experienceStart: "2026-04",
     category: ["Deep Learning", "Tensor Computing", "Model Inference"],
-    filterCategories: ["ai-ml"],
+    group: "ai-ml",
   },
 ];
-
-export const skills: Skill[] = technicalSkills.map((skill) => ({
-  ...skill,
-  experience: calculateExperience(skill.experienceStart),
-}));

@@ -11,12 +11,10 @@ function formatSince(since: string) {
   return `${MONTHS[Number(month) - 1]} ${year}`;
 }
 
-// Leaving reverses in order: the tags fade out first, then level and date return.
 const EASE =
   "ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-reduce:delay-0";
 
 function Item({ name, logo, darkLogo, level, since, tags }: StackItem) {
-  // Skills swap level and date for their tags; tools show tags all the time.
   const swaps = Boolean(level && since);
   const { play } = useSound();
 
