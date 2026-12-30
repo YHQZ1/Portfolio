@@ -168,7 +168,7 @@ export default function StackCluster({
 
   const open = (name: string) => (block: SVGGElement) => {
     trigger.current = block;
-    play("press");
+    play("open");
     const origin = block.getBoundingClientRect();
     const inFront: DOMRect[] = [];
     let next = block.nextElementSibling as SVGGElement | null;

@@ -118,36 +118,29 @@ describe("Projects", () => {
 });
 
 describe("Stack", () => {
-  const rows = () =>
-    screen
-      .getAllByRole("button", { expanded: false })
-      .filter((button) => button.closest("h2"));
+  const section = (name: string) =>
+    within(screen.getByRole("region", { name }));
 
-  it("starts on skills with every category closed", () => {
+  it("starts on every skill, with level and start date", () => {
     renderAt("/stack");
 
     expect(
       screen.getByRole("tab", { name: "Skills", selected: true })
     ).toBeTruthy();
-    expect(screen.queryAllByRole("button", { expanded: true })).toHaveLength(0);
-    expect(screen.getByRole("button", { name: "Languages" })).toBeTruthy();
-    expect(rows().length).toBeGreaterThan(2);
+    const go = section("Languages").getByText("Go").closest("li")!;
+    expect(go.textContent).toContain("Intermediate");
+    expect(go.textContent).toContain("Since Mar 2026");
   });
 
-  it("opens one category at a time and closes it again", () => {
+  it("jumps to a category from the row of links", () => {
+    const scrolled = vi.spyOn(Element.prototype, "scrollIntoView");
     renderAt("/stack");
-    const languages = screen.getByRole("button", { name: "Languages" });
-    const frontend = screen.getByRole("button", { name: "Frontend" });
 
-    fireEvent.click(languages);
-    expect(languages.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: "Frontend" }));
 
-    fireEvent.click(frontend);
-    expect(languages.getAttribute("aria-expanded")).toBe("false");
-    expect(frontend.getAttribute("aria-expanded")).toBe("true");
-
-    fireEvent.click(frontend);
-    expect(frontend.getAttribute("aria-expanded")).toBe("false");
+    expect(scrolled.mock.contexts.at(-1)).toBe(
+      screen.getByRole("region", { name: "Frontend" })
+    );
   });
 
   it("switches between skills and tools", () => {
@@ -159,7 +152,7 @@ describe("Stack", () => {
       screen.getByRole("tab", { name: "Tools", selected: true })
     ).toBeTruthy();
     expect(screen.getByRole("heading", { name: "AI Coding" })).toBeTruthy();
-    expect(screen.queryByRole("button", { name: "AI Coding" })).toBeNull();
+    expect(screen.getByRole("button", { name: "AI Coding" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Languages" })).toBeNull();
   });
 

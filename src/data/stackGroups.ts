@@ -55,10 +55,21 @@ const TIER_ORDER: Record<SkillTier, number> = {
   exploration: 2,
 };
 
-const toItem = ({ name, logo, darkLogo }: Skill | Tool): StackItem => ({
-  name,
-  logo,
-  darkLogo,
+const toSkillItem = (skill: Skill): StackItem => ({
+  name: skill.name,
+  logo: skill.logo,
+  darkLogo: skill.darkLogo,
+  tier: skill.tier,
+  level: skill.level,
+  since: skill.experienceStart,
+  tags: skill.category,
+});
+
+const toToolItem = (tool: Tool): StackItem => ({
+  name: tool.name,
+  logo: tool.logo,
+  darkLogo: tool.darkLogo,
+  tags: tool.category,
 });
 
 export const skillGroups: StackGroupData[] = SKILL_GROUP_ORDER.map((label) => ({
@@ -67,7 +78,7 @@ export const skillGroups: StackGroupData[] = SKILL_GROUP_ORDER.map((label) => ({
   items: skills
     .filter((skill) => SKILL_GROUP[skill.filterCategories[0]] === label)
     .sort((a, b) => TIER_ORDER[a.tier] - TIER_ORDER[b.tier])
-    .map(toItem),
+    .map(toSkillItem),
 })).filter((group) => group.items.length > 0);
 
 export const toolGroups: StackGroupData[] = [
@@ -75,5 +86,7 @@ export const toolGroups: StackGroupData[] = [
 ].map((label) => ({
   label,
   blurb: BLURBS[label],
-  items: toolsAndWorkflow.filter((tool) => tool.group === label).map(toItem),
+  items: toolsAndWorkflow
+    .filter((tool) => tool.group === label)
+    .map(toToolItem),
 }));

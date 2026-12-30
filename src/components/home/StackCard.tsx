@@ -228,7 +228,7 @@ export default function StackCard({
   const close = useCallback(() => {
     if (closing.current) return;
     closing.current = true;
-    sound("press");
+    sound("close");
     play(0, CLOSE_MS, onClose);
   }, [play, onClose, sound]);
 

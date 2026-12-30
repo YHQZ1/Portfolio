@@ -6,7 +6,6 @@ import CodeLink from "../ui/CodeLink";
 import Collapse from "../ui/Collapse";
 import TextLink from "../ui/TextLink";
 import ThemedImage from "../ui/ThemedImage";
-import { useSound } from "../../context/useSound";
 
 const ACCENTS: Record<string, string> = {
   trixie: "#d97757",
@@ -21,7 +20,6 @@ const ROW_GRID = "grid grid-cols-[minmax(0,1fr)] gap-x-10 md:grid-cols-12";
 
 function ArchiveRow({ project }: { project: Project }) {
   const [open, setOpen] = useState(false);
-  const { play } = useSound();
   const panelId = `archive-${project.slug}`;
   const accent = ACCENTS[project.slug] ?? "currentColor";
 
@@ -47,7 +45,6 @@ function ArchiveRow({ project }: { project: Project }) {
               aria-controls={panelId}
               onClick={() => {
                 setOpen((value) => !value);
-                play("press", { level: 0.35 });
               }}
               className="cursor-pointer text-left underline-offset-4 outline-none focus-visible:underline after:absolute after:inset-0"
             >

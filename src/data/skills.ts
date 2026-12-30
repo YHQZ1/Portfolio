@@ -1,6 +1,6 @@
 export type SkillTier = "core" | "applied" | "exploration";
 
-type SkillLevel = "Beginner" | "Intermediate" | "Advanced";
+export type SkillLevel = "Beginner" | "Intermediate" | "Advanced";
 
 export type FilterKey =
   | "languages"

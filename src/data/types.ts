@@ -1,4 +1,4 @@
-import type { SkillTier } from "./skills";
+import type { SkillLevel, SkillTier } from "./skills";
 
 export interface StackItem {
   name: string;
@@ -8,6 +8,8 @@ export interface StackItem {
   tagsLabel?: string;
   tags?: string[];
   tier?: SkillTier;
+  level?: SkillLevel;
+  since?: string;
 }
 
 export interface StackGroupData {

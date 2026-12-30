@@ -21,7 +21,7 @@ afterEach(() => {
 });
 
 describe("sound cues", () => {
-  it("presses when a tool card opens and again when it closes", () => {
+  it("sounds one cue when a tool card opens and another when it closes", () => {
     const restore = setMedia("reduced-motion");
     renderWithSound(<StackCluster />);
 
@@ -29,7 +29,7 @@ describe("sound cues", () => {
     expect(play).toHaveBeenCalledTimes(1);
 
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
-    expect(play.mock.calls).toEqual([["press"], ["press"]]);
+    expect(play.mock.calls).toEqual([["open"], ["close"]]);
     restore();
   });
 

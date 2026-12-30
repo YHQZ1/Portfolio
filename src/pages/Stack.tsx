@@ -1,11 +1,10 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { usePageMeta, type PageMeta } from "../hooks/usePageMeta";
 import ScrollProgress from "../components/layout/ScrollProgress";
-import StackDrawers from "../components/ui/StackDrawers";
+import StackSections from "../components/ui/StackSections";
 import { skillGroups, toolGroups } from "../data/stackGroups";
 import Container from "../components/ui/Container";
 import PageHeader from "../components/ui/PageHeader";
-import { useSound } from "../context/useSound";
 
 const PAGE_META: PageMeta = {
   title: "Stack | Uttkarsh Ruparel",
@@ -23,7 +22,6 @@ export default function Stack() {
   usePageMeta(PAGE_META);
   const { hash } = useLocation();
   const navigate = useNavigate();
-  const { play } = useSound();
   const active = TABS.find((tab) => `#${tab.id}` === hash) ?? TABS[0];
 
   return (
@@ -32,7 +30,11 @@ export default function Stack() {
 
       <Container>
         <div className="pb-10">
-          <PageHeader label="Stack" title="What I" faint="build with." />
+          <PageHeader
+            label="Stack"
+            title="What I build with,"
+            faint="from the first idea to production."
+          />
         </div>
 
         <section className="pb-16 sm:pb-20">
@@ -46,7 +48,6 @@ export default function Stack() {
                 aria-selected={tab === active}
                 onClick={() => {
                   navigate({ hash: tab.id }, { replace: true });
-                  play("press", { level: 0.35 });
                 }}
                 className={`cursor-pointer border-b pb-2 text-lg transition-colors ${tab === active ? "border-fg text-fg" : "border-transparent text-muted hover:text-fg"}`}
               >
@@ -55,7 +56,7 @@ export default function Stack() {
             ))}
           </div>
           <div role="tabpanel" aria-labelledby={active.id}>
-            <StackDrawers key={active.id} groups={active.groups} />
+            <StackSections key={active.id} groups={active.groups} />
           </div>
         </section>
       </Container>

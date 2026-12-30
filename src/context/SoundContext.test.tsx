@@ -30,6 +30,21 @@ class FakeAudioContext {
     };
   }
 
+  sampleRate = 100;
+
+  createBuffer(_: number, length: number, sampleRate: number) {
+    const data = new Float32Array(length);
+    return { sampleRate, getChannelData: () => data };
+  }
+
+  createBiquadFilter() {
+    return { type: "", frequency: { value: 0 }, connect: vi.fn() };
+  }
+
+  createBufferSource() {
+    return { buffer: null, connect: vi.fn(), start: vi.fn(), stop: vi.fn() };
+  }
+
   createOscillator() {
     created.oscillators += 1;
     return {
