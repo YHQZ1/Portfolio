@@ -83,7 +83,20 @@ export default function RightNow() {
         </time>{" "}
         IST · {pune.weekday}, {pune.day}
       </p>
-      <p className="mt-3 text-base text-fg">{status}</p>
+      <p className="mt-3 text-base text-fg">
+        <span className="sr-only">{status}</span>
+        <span key={status} aria-hidden="true" className="split-flap">
+          {Array.from(status, (letter, index) => (
+            <span
+              key={index}
+              className="inline-block"
+              style={{ animationDelay: `${index * 60}ms` }}
+            >
+              {letter}
+            </span>
+          ))}
+        </span>
+      </p>
     </section>
   );
 }

@@ -57,6 +57,13 @@ describe("RightNow", () => {
     expect(await screen.findByText("Overclocking.")).toBeTruthy();
   });
 
+  it("spells the status out letter by letter for the flip", () => {
+    const { container } = show("2026-12-29T05:45:00Z");
+
+    const letters = container.querySelectorAll(".split-flap > span");
+    expect(letters).toHaveLength("Architecting.".length);
+  });
+
   it("keeps time and stops when removed", async () => {
     const view = show("2026-12-29T06:30:00Z");
     await waitFor(() => expect(view.fetchMock).toHaveBeenCalled());

@@ -122,6 +122,27 @@ html.theme-switching *::after {
   }
 }
 
+.split-flap > span {
+  animation: split-flap 5s ease-in-out infinite;
+}
+
+@keyframes split-flap {
+  0%,
+  84%,
+  100% {
+    transform: rotateX(0);
+  }
+  92% {
+    transform: rotateX(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split-flap > span {
+    animation: none;
+  }
+}
+
 @utility link-line {
   padding-bottom: 2px;
   background: linear-gradient(currentColor, currentColor) left bottom / 0 1px
