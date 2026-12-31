@@ -190,7 +190,7 @@ describe("Project detail", () => {
       screen.getByRole("heading", { level: 1, name: "kprobe" })
     ).toBeTruthy();
     expect(
-      screen.getByRole("img", { name: /architecture diagram/i })
+      screen.getByRole("img", { name: /system design diagram/i })
     ).toBeTruthy();
     expect(
       screen

@@ -15,7 +15,7 @@ const respond = (body: unknown, ok = true) =>
 
 describe("SiteStats", () => {
   it("registers the first visit of the day and shows the totals", async () => {
-    respond({ visitors: 2041, countries: 23, since: "2026-11-06" });
+    respond({ visitors: 2041, countries: 23 });
 
     render(<SiteStats />);
 
@@ -25,7 +25,7 @@ describe("SiteStats", () => {
   });
 
   it("only reads the totals on later visits the same day", async () => {
-    respond({ visitors: 5, countries: 1, since: null });
+    respond({ visitors: 5, countries: 1 });
     const first = render(<SiteStats />);
     await screen.findByText("5");
     first.unmount();

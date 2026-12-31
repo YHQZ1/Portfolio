@@ -3,7 +3,6 @@
 const KEYS = {
   total: "visitors:total",
   countries: "visitors:countries",
-  since: "visitors:since",
 } as const;
 
 const STARTING_VISITORS = 2000;
@@ -47,16 +46,14 @@ async function redis(creds: Credentials, commands: Command[]) {
 }
 
 async function readStats(creds: Credentials) {
-  const [total, countries, since] = await redis(creds, [
+  const [total, countries] = await redis(creds, [
     ["GET", KEYS.total],
     ["SCARD", KEYS.countries],
-    ["GET", KEYS.since],
   ]);
 
   return {
     visitors: STARTING_VISITORS + Number(total ?? 0),
     countries: Number(countries ?? 0),
-    since: typeof since === "string" ? since : null,
   };
 }
 
@@ -115,10 +112,7 @@ export async function POST(request: Request) {
 
       if (fresh === "OK") {
         const country = request.headers.get("x-vercel-ip-country") ?? "";
-        const commands: Command[] = [
-          ["INCR", KEYS.total],
-          ["SETNX", KEYS.since, day],
-        ];
+        const commands: Command[] = [["INCR", KEYS.total]];
         if (COUNTRY.test(country))
           commands.push(["SADD", KEYS.countries, country]);
         await redis(creds, commands);

@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 export interface SiteStats {
   visitors: number;
   countries: number;
-  since: string | null;
 }
 
 const STORAGE_KEY = "visit-registered";

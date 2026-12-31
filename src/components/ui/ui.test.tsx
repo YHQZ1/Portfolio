@@ -3,7 +3,6 @@ import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import Organization from "../about/Organization";
 import LinkRow from "./LinkRow";
-import StackIndex from "./StackIndex";
 import ThemedImage from "./ThemedImage";
 
 describe("LinkRow", () => {
@@ -36,24 +35,6 @@ describe("ThemedImage", () => {
 
     rerender(<ThemedImage light="a.svg" dark="b.svg" alt="a" />);
     expect(container.querySelectorAll("img")).toHaveLength(2);
-  });
-});
-
-describe("StackIndex", () => {
-  it("lists each item under its label with a count", () => {
-    render(
-      <StackIndex
-        label="Built with"
-        items={[
-          { name: "Go", logo: "a.svg" },
-          { name: "Redis", logo: "b.svg" },
-        ]}
-      />
-    );
-
-    expect(screen.getByRole("heading").textContent).toContain("Built with");
-    expect(screen.getAllByRole("listitem")).toHaveLength(2);
-    expect(screen.getByText("02")).toBeTruthy();
   });
 });
 

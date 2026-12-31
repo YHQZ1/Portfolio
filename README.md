@@ -46,7 +46,7 @@ It is a client-rendered React application with a handful of pages, a small depen
 | `/`               | Home: a short introduction, an interactive diagram of nine featured tools, three featured projects and visit numbers |
 | `/projects`       | Projects: selected work, smaller builds and GitHub activity                                                          |
 | `/stack`          | Stack: technical skills and tools                                                                                    |
-| `/projects/:slug` | A selected project: logo panel, architecture diagram, overview, highlights and the stack it uses                     |
+| `/projects/:slug` | A selected project: the problem, targets, system and delivery diagrams, tech stack, decisions and how it works       |
 | `/about`          | About: introduction and portrait, key figures, core competencies, work experience and community roles                |
 | `/contact`        | Contact: direct channels, call booking and a message form delivered through Resend                                   |
 | `*`               | Not found                                                                                                            |
@@ -55,7 +55,8 @@ It is a client-rendered React application with a handful of pages, a small depen
 
 - **Skills index.** Skills are grouped by what they are used for (languages, backend, frontend, data stores, cloud and DevOps, big data, AI and data science, testing) and drawn as a grid of logos with level and start date. Hovering or tapping one enlarges it, dims the others and reveals what it is used for. A row of category links stays at the top while you scroll.
 - **Stack diagram.** The home page draws nine featured tools as blocks joined by wires. Clicking a block lifts it into a card that says why the tool is used and where; the text is in `src/data/stackStories.ts`.
-- **Project showcase.** Selected projects appear as line drawings that dim the others on hover and open a detail page with a logo panel, an animated architecture diagram, an overview, highlights and the stack used. Focused projects live in an expandable list. Each links to its repository and, when one exists, a live demo.
+- **Project showcase.** Selected projects appear as line drawings that dim the others on hover. Focused projects live in an expandable list. Each links to its repository and, when one exists, a live site.
+- **Project pages.** Each has its own animated artwork, a section row that follows the page, and two diagrams of the intended design: the system itself, and how it is built, deployed and monitored. The text and figures are in `src/data/caseStudies.ts`; the figures are design targets until measured.
 - **Tools and workflow.** The editors, API clients, package managers and collaboration tools I work with, grouped the same way on a second tab of the stack page.
 - **GitHub activity.** Total contributions, active days, longest streak and busiest month for the last 12 months, above a grayscale contribution grid (hover or tap a day for its count; phones show the latest six months). Data comes from the public contributions API.
 - **Command palette.** Press `Ctrl+K` or `Cmd+K` on the projects and about pages to jump to any section, with full keyboard navigation.
@@ -93,20 +94,21 @@ It is a client-rendered React application with a handful of pages, a small depen
 ├── src/
 │   ├── components/
 │   │   ├── ui/              Small reusable pieces: Container, SectionHeading, TextLink,
-│   │   │                    LinkRow, CodeLink, ThemedImage, ProjectLogo, Collapse, StackIndex,
+│   │   │                    LinkRow, CodeLink, ThemedImage, ProjectLogo, Collapse,
 │   │   │                    StackSections, CategoryNav, BookingDialog, PageHeader, HoverHeading
 │   │   ├── layout/          PageLayout, ErrorBoundary, nav/ (Navbar and its parts),
 │   │   │                    ScrollProgress, ScrollToTop, ScrollToTopButton,
 │   │   │                    CommandPalette, ShortcutHint
 │   │   ├── home/            FluidName, ProjectDrawing, RightNow, SiteStats, StackCluster, StackCard
 │   │   ├── project/         ProjectShowcase, ProjectArchive, GitHubActivity,
-│   │   │                    ArchitectureDiagram, ProjectPager
+│   │   │                    HeroArt, SystemDiagram, ProjectPager
 │   │   └── about/           Organization
 │   ├── context/             ThemeProvider and SoundProvider with their hooks
 │   ├── data/
 │   │   ├── skills.ts        Skills, tiers, levels and topics
 │   │   ├── tools.ts         Tools and workflow
 │   │   ├── projects.ts      Selected and focused projects
+│   │   ├── caseStudies.ts   Text, figures and diagrams for the project pages
 │   │   ├── featured.ts      Projects and skills shown on the home page
 │   │   ├── stackStories.ts  Text on the home page's tool cards
 │   │   ├── about.ts         About page copy, competencies and roles
@@ -207,19 +209,17 @@ All content lives in `src/data`. Add, change or remove an entry and the page upd
   title: "Hatch",
   category: "selected",
   summary: "Render-style deploys into your own AWS account...",
-  description: "Render-style deploys into your own AWS account...",
   tags: ["Distributed Systems", "Cloud Infrastructure", "DevOps"],
   github: "https://github.com/YHQZ1/Hatch",
   live: null,
   logo: { light: "/projects/hatch-light.svg", dark: "/projects/hatch-dark.svg" },
-  highlights: ["..."],
-  architecture: { stages: [...], nodes: [...], edges: [...] },
+  status: "Being rebuilt",
 }
 ```
 
-`category` is `selected` or `focused`. Selected projects get a drawing on the projects page (add one for the new slug in `src/components/home/ProjectDrawing.tsx`) and a detail page at `/projects/<slug>`. Focused projects only need `slug`, `title`, `summary`, `description`, `tags`, `github` and `live`, and appear in the expandable list. When `live` is `null`, the demo link is hidden.
+`category` is `selected` or `focused`. Selected projects get a drawing on the projects page (add one for the new slug in `src/components/home/ProjectDrawing.tsx`) and a detail page at `/projects/<slug>`, which also needs an entry in `caseStudies.ts` and artwork in `src/components/project/HeroArt.tsx`. Focused projects only need `slug`, `title`, `summary`, `description`, `tags`, `github` and `live`, and appear in the expandable list. When `live` is `null`, a selected project's page shows "Offline for now" and the list hides the link.
 
-Architecture diagrams are plain data and flow left to right: `stages` are the labelled columns, and each node has a `col` (its stage) and a `row` (rows can be fractional, for example `0.5`, to centre a node between two others), a `title`, an optional `sub` line, optional `icons` (names of skills or tools, so their logos are reused, including dark variants) and a `kind` of `service`, `store` or `external`. Each edge connects two node ids. The diagram is drawn from this and follows the light and dark themes.
+Diagrams are plain data. `zones` are the labelled boxes, each node has an `id`, a `col` and `row` (rows can be fractional), a `title`, short `lines`, an optional `icon` (the name of a skill or tool, so its logo is reused) and an optional `external` flag, and each edge joins two node ids with a `label`. `both` draws arrows at both ends, and `shift`, `startDy` and `endDy` nudge a line or its label when two would overlap. Every technology named in `stack` needs a matching skill or tool so it has a logo.
 
 ### Tools and links
 
@@ -276,7 +276,7 @@ npm run coverage
 
 `npm run coverage` measures every file in `src` and `api` and fails if statements, branches, functions or lines fall below 100%. It prints a summary and writes a browsable report to `coverage/index.html`. The thresholds are set in `vite.config.ts`.
 
-The suite renders every route, drives the interactive parts (navigation, the command palette, the tool cards, the GitHub grid, the contact form), tests both serverless functions, and checks the data: project slugs are unique, architecture diagrams are consistent, diagram icons resolve to logos and every local logo file exists. Coverage shows that code ran under test; it does not check how the pages look.
+The suite renders every route, drives the interactive parts (navigation, the command palette, the tool cards, the GitHub grid, the contact form), tests both serverless functions, and checks the data: project slugs are unique, project diagrams are consistent, diagram icons resolve to logos and every local logo file exists. Coverage shows that code ran under test; it does not check how the pages look.
 
 ## Code quality
 
@@ -284,7 +284,7 @@ The suite renders every route, drives the interactive parts (navigation, the com
 - **ESLint** runs the recommended rules with typescript-eslint, React Hooks and React Refresh checks. `npm run lint` fails on any warning.
 - **Prettier** formats the whole repository. Its settings are in `.prettierrc`, and `.prettierignore` skips build output, dependencies and static assets.
 - **Design tokens.** Colours are semantic tokens (`bg`, `face`, `surface`, `raised`, `line`, `line-strong`, `fg`, `muted`, `faint`) defined once in `src/index.css` for light (warm cream) and dark, and used as Tailwind classes such as `bg-surface` or `text-muted`. Switching theme flips a class on the page. Brand colours for logos and projects are the exception. Shared recipes such as `eyebrow`, `body-text` and `link-line` (the underline that draws in on hover) sit next to the tokens. `index.html` repeats the two background colours so the page does not flash before the CSS loads; keep them in sync.
-- **Screen sizes.** Layouts adapt from small phones to wide monitors. Below 1024px the navbar becomes a full-screen menu that locks page scroll and closes on Escape or navigation. The contribution grid shows the latest 18 weeks on phones and can be scrubbed by dragging across it, and the architecture diagram scrolls sideways to keep its text readable.
+- **Screen sizes.** Layouts adapt from small phones to wide monitors. Below 1024px the navbar becomes a full-screen menu that locks page scroll and closes on Escape or navigation. The contribution grid shows the latest 18 weeks on phones and can be scrubbed by dragging across it, and the project diagrams scroll sideways to keep its text readable.
 - **Theme switching.** The theme change spreads across the page in a circle from the toggle button (the View Transitions API, with a half-second clip-path animation on the new theme; the toggle icon turns in step). It falls back to an instant switch in browsers without the API, when the person prefers reduced motion, or if the browser never renders the transition (a safety timeout applies the theme anyway). CSS transitions are paused for the swap (the `theme-switching` class), so every colour changes in the same frame.
 - **Sound (opt-in).** The speaker button in the navbar turns on small synthesized sounds (Web Audio, so no audio files): a pitched tick as you move across the contribution grid, a sweep with the theme change, a soft click when you open or close a tool card, a quiet note as you hover a skill or tool on the stack page, a click when you copy the Discord handle, a chime when a message sends and a low tone when it fails. It is off by default, remembers your choice, stays silent until you have interacted with the page, and never plays in a background tab. The engine is in `src/lib/sounds.ts` and the opt-in state in `src/context/SoundContext.tsx`.
 - **Resilience.** An error boundary in `PageLayout` shows a reload prompt if a page throws, and resets when you navigate.

@@ -62,7 +62,7 @@ describe("returning from a project", () => {
       </MemoryRouter>
     );
 
-    fireEvent.click(screen.getByRole("link", { name: /all projects/i }));
+    fireEvent.click(screen.getByRole("link", { name: "Back to projects" }));
 
     expect(screen.getByTestId("where").textContent).toBe("/projects");
   });

@@ -14,7 +14,6 @@ describe("computeStats", () => {
     expect(stats.total).toBe(0);
     expect(stats.activeDays).toBe(0);
     expect(stats.longestStreak).toBe(0);
-    expect(stats.currentStreak).toBe(0);
     expect(stats.busiestMonth.count).toBe(0);
   });
 
@@ -39,27 +38,6 @@ describe("computeStats", () => {
     ]);
 
     expect(stats.longestStreak).toBe(3);
-    expect(stats.currentStreak).toBe(1);
-  });
-
-  it("does not break the current streak when today has no activity yet", () => {
-    const stats = computeStats([
-      day("2026-03-01", 1),
-      day("2026-03-02", 4),
-      day("2026-03-03", 0),
-    ]);
-
-    expect(stats.currentStreak).toBe(2);
-  });
-
-  it("ends the current streak after a gap of more than today", () => {
-    const stats = computeStats([
-      day("2026-03-01", 1),
-      day("2026-03-02", 0),
-      day("2026-03-03", 0),
-    ]);
-
-    expect(stats.currentStreak).toBe(0);
   });
 
   it("picks the busiest month by total contributions", () => {

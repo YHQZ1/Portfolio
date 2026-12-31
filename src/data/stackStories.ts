@@ -107,12 +107,6 @@ export const STACK_STORIES: Record<string, StackStory> = {
         what: "where I deploy and check changes.",
       },
       {
-        slug: "kprobe",
-        project: "kprobe",
-        lead: "Every node",
-        what: "gets the probe, as a DaemonSet.",
-      },
-      {
         slug: "provenance",
         project: "Provenance",
         lead: "5 services",

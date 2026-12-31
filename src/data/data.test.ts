@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { caseStudies } from "./caseStudies";
 import { getLogo } from "./logos";
 import { projects } from "./projects";
 import { skills } from "./skills";
@@ -18,14 +19,14 @@ describe("projects", () => {
     expect(new Set(slugs).size).toBe(slugs.length);
   });
 
-  it("gives every selected project a logo, highlights and a diagram", () => {
-    for (const project of projects.filter((p) => p.category === "selected")) {
+  it("gives every selected project a logo and a case study", () => {
+    const selected = projects.filter((p) => p.category === "selected");
+
+    expect(Object.keys(caseStudies).sort()).toEqual(
+      selected.map((p) => p.slug).sort()
+    );
+    for (const project of selected) {
       expect(project.logo, `${project.slug} logo`).toBeTruthy();
-      expect(
-        project.highlights?.length,
-        `${project.slug} highlights`
-      ).toBeGreaterThan(0);
-      expect(project.architecture, `${project.slug} architecture`).toBeTruthy();
     }
   });
 
@@ -35,47 +36,28 @@ describe("projects", () => {
     }
   });
 
-  it("builds architecture diagrams that are internally consistent", () => {
-    for (const project of projects) {
-      const architecture = project.architecture;
-      if (!architecture) continue;
+  it("draws system diagrams whose nodes and edges are consistent", () => {
+    const diagrams = Object.entries(caseStudies).flatMap(
+      ([slug, { system, operations, stack }]) => [
+        { slug, system, stack },
+        { slug: `${slug} operations`, system: operations, stack },
+      ]
+    );
 
-      const ids = new Set(architecture.nodes.map((node) => node.id));
-      expect(ids.size, `${project.slug} node ids`).toBe(
-        architecture.nodes.length
-      );
+    for (const { slug, system, stack } of diagrams) {
+      const ids = new Set(system.nodes.map((node) => node.id));
+      expect(ids.size, `${slug} node ids`).toBe(system.nodes.length);
+      const spots = system.nodes.map((node) => `${node.col},${node.row}`);
+      expect(new Set(spots).size, `${slug} positions`).toBe(spots.length);
 
-      for (const node of architecture.nodes) {
-        expect(
-          node.col,
-          `${project.slug}/${node.id} col`
-        ).toBeGreaterThanOrEqual(0);
-        expect(node.col, `${project.slug}/${node.id} col`).toBeLessThan(
-          architecture.stages.length
-        );
+      for (const edge of system.edges) {
+        expect(ids.has(edge.from), `${slug} edge from ${edge.from}`).toBe(true);
+        expect(ids.has(edge.to), `${slug} edge to ${edge.to}`).toBe(true);
       }
 
-      for (const edge of architecture.edges) {
-        expect(
-          ids.has(edge.from),
-          `${project.slug} edge from ${edge.from}`
-        ).toBe(true);
-        expect(ids.has(edge.to), `${project.slug} edge to ${edge.to}`).toBe(
-          true
-        );
-      }
-    }
-  });
-
-  it("only references diagram icons that have a logo", () => {
-    for (const project of projects) {
-      for (const node of project.architecture?.nodes ?? []) {
-        for (const icon of node.icons ?? []) {
-          expect(
-            getLogo(icon),
-            `${project.slug}/${node.id} icon "${icon}"`
-          ).toBeTruthy();
-        }
+      const icons = system.nodes.flatMap((node) => node.icon ?? []);
+      for (const name of [...icons, ...stack.map((item) => item.name)]) {
+        expect(getLogo(name), `${slug} "${name}"`).toBeTruthy();
       }
     }
   });

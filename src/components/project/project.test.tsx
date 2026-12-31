@@ -1,59 +1,13 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { Architecture, Project } from "../../data/projects";
-import ArchitectureDiagram from "./ArchitectureDiagram";
+import type { Project } from "../../data/projects";
 import GitHubActivity from "./GitHubActivity";
 import ProjectArchive from "./ProjectArchive";
 
 afterEach(() => {
   vi.unstubAllGlobals();
   Reflect.deleteProperty(document, "elementFromPoint");
-});
-
-const architecture: Architecture = {
-  stages: ["One", "Two"],
-  nodes: [
-    { id: "a", col: 0, row: 0, title: "A", icons: ["Go", "Nothing"] },
-    { id: "b", col: 0, row: 1, title: "B", sub: "below", kind: "store" },
-    { id: "c", col: 1, row: 1, title: "C", kind: "external" },
-  ],
-  edges: [
-    { from: "a", to: "b" },
-    { from: "b", to: "a" },
-    { from: "a", to: "c" },
-    { from: "b", to: "c" },
-    { from: "a", to: "ghost" },
-  ],
-};
-
-describe("ArchitectureDiagram", () => {
-  it("reveals itself once it scrolls into view", () => {
-    let notify: (entries: { isIntersecting: boolean }[]) => void = () => {};
-    const disconnect = vi.fn();
-    vi.stubGlobal(
-      "IntersectionObserver",
-      class {
-        constructor(callback: typeof notify) {
-          notify = callback;
-        }
-        observe() {}
-        disconnect = disconnect;
-      }
-    );
-    const view = render(
-      <ArchitectureDiagram architecture={architecture} title="Test" />
-    );
-    const node = screen.getByText("C").closest("div")!;
-
-    act(() => notify([{ isIntersecting: false }]));
-    expect(node.className).toContain("opacity-0");
-
-    act(() => notify([{ isIntersecting: true }]));
-    expect(node.className).toContain("opacity-100");
-    view.unmount();
-    expect(disconnect).toHaveBeenCalled();
-  });
 });
 
 const days = Array.from({ length: 160 }, (_, i) => {

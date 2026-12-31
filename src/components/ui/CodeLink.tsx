@@ -19,7 +19,7 @@ export default function CodeLink({
       aria-label={label}
       className={`group/code tap-area inline-flex items-center gap-2 text-sm text-fg ${className}`}
     >
-      <FaGithub className="text-base" />
+      <FaGithub className="-translate-y-px text-base" />
       <span className="link-line">Code</span>
     </a>
   );

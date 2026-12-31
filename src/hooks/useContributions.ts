@@ -10,7 +10,6 @@ interface ContributionStats {
   total: number;
   activeDays: number;
   longestStreak: number;
-  currentStreak: number;
   busiestMonth: { label: string; count: number };
 }
 
@@ -41,14 +40,6 @@ export function computeStats(days: ContributionDay[]): ContributionStats {
     months.set(key, (months.get(key) ?? 0) + day.count);
   }
 
-  let currentStreak = 0;
-  let index = days.length - 1;
-  if (index >= 0 && days[index].count === 0) index -= 1;
-  while (index >= 0 && days[index].count > 0) {
-    currentStreak += 1;
-    index -= 1;
-  }
-
   let busiest = { key: "", count: 0 };
   for (const [key, count] of months) {
     if (count > busiest.count) busiest = { key, count };
@@ -64,7 +55,6 @@ export function computeStats(days: ContributionDay[]): ContributionStats {
     total,
     activeDays,
     longestStreak,
-    currentStreak,
     busiestMonth: { label, count: busiest.count },
   };
 }

@@ -1,10 +1,6 @@
 ## What changed
 
-<!-- A short summary of the change and why it is needed. -->
-
 ## How to check it
-
-<!-- Pages or flows to open, and in which themes or screen sizes. -->
 
 ## Checklist
 

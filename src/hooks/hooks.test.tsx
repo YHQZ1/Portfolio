@@ -86,7 +86,7 @@ describe("useSiteStats", () => {
       .fn()
       .mockResolvedValueOnce({
         ok: true,
-        json: async () => ({ visitors: 1, countries: 1, since: null }),
+        json: async () => ({ visitors: 1, countries: 1 }),
       })
       .mockRejectedValueOnce(new Error("offline"));
     vi.stubGlobal("fetch", fetch);
