@@ -16,7 +16,7 @@
       ]
     },
     {
-      "source": "/(skills|projects|contact|experience)/(.*)",
+      "source": "/(skills|projects|contact|experience)/(.*)\\.(webp|svg)",
       "headers": [
         {
           "key": "Cache-Control",
