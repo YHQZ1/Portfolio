@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import { Link } from "react-router-dom";
 
 interface BaseProps {
@@ -12,7 +12,7 @@ interface BaseProps {
 type LinkRowProps = BaseProps &
   (
     | { to: string; href?: never; onClick?: never }
-    | { href: string; to?: never; onClick?: never }
+    | { href: string; to?: never; onClick?: (event: MouseEvent) => void }
     | { onClick: () => void; to?: never; href?: never }
   );
 
@@ -60,6 +60,7 @@ export default function LinkRow({
     return (
       <a
         href={href}
+        onClick={onClick}
         target="_blank"
         rel="noopener noreferrer"
         className={rowClass}

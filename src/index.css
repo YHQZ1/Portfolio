@@ -95,20 +95,29 @@ html.theme-switching *::after {
   z-index: 2;
 }
 
-.icon-swap {
-  animation: icon-swap 450ms cubic-bezier(0.22, 1, 0.36, 1);
+.half-turn {
+  animation: half-turn 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes icon-swap {
+@keyframes half-turn {
   from {
-    opacity: 0;
-    rotate: -90deg;
-    scale: 0.5;
+    rotate: -180deg;
+  }
+}
+
+.sound-bar {
+  animation: sound-bar 600ms ease-in-out 3 alternate;
+}
+
+@keyframes sound-bar {
+  to {
+    scale: 1 0.35;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .icon-swap {
+  .half-turn,
+  .sound-bar {
     animation: none;
   }
 }

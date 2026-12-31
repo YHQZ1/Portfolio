@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { FaMoon, FaSun } from "react-icons/fa";
-import { FiChevronDown, FiVolume2, FiVolumeX } from "react-icons/fi";
+import { FiChevronDown } from "react-icons/fi";
 import { useSound } from "../../../context/useSound";
-import BookingLink from "../../ui/BookingLink";
+import { BOOKING_URL, openBooking } from "../../../lib/booking";
 import { FiCalendar } from "react-icons/fi";
 import { socialLinks } from "../../../data/links";
 import resumePDF from "/Resume.pdf";
@@ -64,8 +63,16 @@ export function NavLinks({ gap = "gap-8" }: { gap?: string }) {
   );
 }
 
+function useHasChanged(value: boolean) {
+  const [initial] = useState(value);
+  const [changed, setChanged] = useState(false);
+  if (!changed && value !== initial) setChanged(true);
+  return changed;
+}
+
 export function ThemeButton() {
   const { darkMode, toggleTheme } = useNavState();
+  const switched = useHasChanged(darkMode);
 
   return (
     <button
@@ -74,17 +81,29 @@ export function ThemeButton() {
       aria-label={darkMode ? "Switch to light theme" : "Switch to dark theme"}
       className="flex size-9 cursor-pointer items-center justify-center rounded-full text-muted transition-colors hover:text-fg"
     >
-      {darkMode ? (
-        <FaSun key="sun" className="icon-swap size-4" />
-      ) : (
-        <FaMoon key="moon" className="icon-swap size-4" />
-      )}
+      <svg
+        key={darkMode ? "dark" : "light"}
+        viewBox="0 0 16 16"
+        aria-hidden="true"
+        className={switched ? "half-turn size-4" : "size-4"}
+      >
+        <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" />
+        <path d="M8 1a7 7 0 0 1 0 14Z" fill="currentColor" />
+      </svg>
     </button>
   );
 }
 
+const BARS = [
+  { height: 8, delay: "0ms" },
+  { height: 14, delay: "150ms" },
+  { height: 10, delay: "300ms" },
+  { height: 6, delay: "450ms" },
+];
+
 export function SoundButton() {
   const { enabled, toggle } = useSound();
+  const switched = useHasChanged(enabled);
 
   return (
     <button
@@ -94,11 +113,15 @@ export function SoundButton() {
       aria-label={enabled ? "Turn sound off" : "Turn sound on"}
       className="flex size-9 cursor-pointer items-center justify-center rounded-full text-muted transition-colors hover:text-fg"
     >
-      {enabled ? (
-        <FiVolume2 key="on" className="icon-swap size-4" />
-      ) : (
-        <FiVolumeX key="off" className="icon-swap size-4" />
-      )}
+      <span aria-hidden="true" className="flex h-4 items-center gap-[2px]">
+        {BARS.map(({ height, delay }) => (
+          <span
+            key={delay}
+            style={{ height: enabled ? height : 2, animationDelay: delay }}
+            className={`w-[2px] rounded-full bg-current transition-[height] duration-300 ${enabled && switched ? "sound-bar" : ""}`}
+          />
+        ))}
+      </span>
     </button>
   );
 }
@@ -152,12 +175,22 @@ export function ConnectMenu() {
           role="menu"
           className="absolute top-full right-0 mt-5 w-56 overflow-hidden rounded-lg border border-line-strong bg-bg py-1.5 shadow-lg"
         >
-          <BookingLink role="menuitem" className={row}>
+          <a
+            href={BOOKING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            role="menuitem"
+            className={row}
+            onClick={(event) => {
+              setOpen(false);
+              openBooking(event);
+            }}
+          >
             <span className="flex items-center gap-3">
               <FiCalendar className="size-4 text-muted" />
               Book a call
             </span>
-          </BookingLink>
+          </a>
           {socialLinks.map(({ name, url, icon: Icon }) => (
             <a
               key={name}

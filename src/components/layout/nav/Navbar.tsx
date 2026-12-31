@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { FiMenu, FiX } from "react-icons/fi";
 import { socialLinks } from "../../../data/links";
-import { BOOKING_URL } from "../../ui/BookingLink";
+import { BOOKING_URL, openBooking } from "../../../lib/booking";
 import resumePDF from "/Resume.pdf";
 import {
   ConnectMenu,
@@ -112,6 +112,10 @@ export default function Navbar() {
             <li>
               <a
                 href={BOOKING_URL}
+                onClick={(event) => {
+                  setMenuOpen(false);
+                  openBooking(event);
+                }}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 py-2 text-4xl font-extralight tracking-tight text-fg opacity-60"

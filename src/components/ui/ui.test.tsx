@@ -1,71 +1,10 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import Organization from "../about/Organization";
-import BookingLink from "./BookingLink";
 import LinkRow from "./LinkRow";
 import StackIndex from "./StackIndex";
 import ThemedImage from "./ThemedImage";
-
-const cal = vi.hoisted(() => ({ getCalApi: vi.fn() }));
-vi.mock("@calcom/embed-react", () => cal);
-
-afterEach(() => {
-  vi.restoreAllMocks();
-  cal.getCalApi.mockReset();
-  document.head.querySelectorAll("script").forEach((node) => node.remove());
-});
-
-describe("BookingLink", () => {
-  const link = () => screen.getByRole("link");
-
-  it("leaves modified clicks to the browser", () => {
-    render(<BookingLink>Book</BookingLink>);
-
-    for (const extra of [
-      { button: 1 },
-      { metaKey: true },
-      { ctrlKey: true },
-      { shiftKey: true },
-      { altKey: true },
-    ]) {
-      expect(fireEvent.click(link(), extra)).toBe(true);
-    }
-    expect(cal.getCalApi).not.toHaveBeenCalled();
-  });
-
-  it("opens the calendar, then falls back if its script fails", async () => {
-    const api = vi.fn();
-    let resolve!: (value: unknown) => void;
-    cal.getCalApi.mockReturnValue(new Promise((done) => (resolve = done)));
-    const script = document.createElement("script");
-    script.src = "https://app.cal.com/embed/embed.js";
-    document.head.append(script);
-    render(<BookingLink>Book</BookingLink>);
-
-    fireEvent.click(link());
-    expect(screen.getByText("Loading calendar")).toBeTruthy();
-    fireEvent.click(link());
-    await vi.waitFor(() => expect(cal.getCalApi).toHaveBeenCalledTimes(1));
-    await act(async () => resolve(api));
-    expect(api).toHaveBeenCalledWith("modal", {
-      calLink: "uttkarsh-ruparel/connect",
-    });
-
-    act(() => void script.dispatchEvent(new Event("error")));
-    expect(screen.getByText("Open in new tab")).toBeTruthy();
-    expect(fireEvent.click(link())).toBe(true);
-  });
-
-  it("falls back when the calendar cannot load", async () => {
-    cal.getCalApi.mockRejectedValue(new Error("offline"));
-    render(<BookingLink>Book</BookingLink>);
-
-    fireEvent.click(link());
-
-    expect(await screen.findByText("Open in new tab")).toBeTruthy();
-  });
-});
 
 describe("LinkRow", () => {
   it("renders as a route, an outside link or a button", () => {

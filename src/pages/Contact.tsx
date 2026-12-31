@@ -6,7 +6,7 @@ import { CONTACT_EMAIL, CONTACT_MAIL_HREF } from "../data/site";
 import PageHeader from "../components/ui/PageHeader";
 import Container from "../components/ui/Container";
 import LinkRow from "../components/ui/LinkRow";
-import { BOOKING_URL } from "../components/ui/BookingLink";
+import { BOOKING_URL, openBooking } from "../lib/booking";
 import ScrollProgress from "../components/layout/ScrollProgress";
 import { FaDiscord } from "react-icons/fa";
 import ThemedImage from "../components/ui/ThemedImage";
@@ -139,6 +139,7 @@ export default function Contact() {
                     />
                   }
                   href={BOOKING_URL}
+                  onClick={openBooking}
                 />
               </li>
               {socialLinks.map(({ name, url, icon: Icon }) => (

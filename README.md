@@ -94,7 +94,7 @@ It is a client-rendered React application with a handful of pages, a small depen
 │   ├── components/
 │   │   ├── ui/              Small reusable pieces: Container, SectionHeading, TextLink,
 │   │   │                    LinkRow, CodeLink, ThemedImage, ProjectLogo, Collapse, StackIndex,
-│   │   │                    StackSections, CategoryNav, BookingLink, PageHeader, HoverHeading
+│   │   │                    StackSections, CategoryNav, BookingDialog, PageHeader, HoverHeading
 │   │   ├── layout/          PageLayout, ErrorBoundary, nav/ (Navbar and its parts),
 │   │   │                    ScrollProgress, ScrollToTop, ScrollToTopButton,
 │   │   │                    CommandPalette, ShortcutHint

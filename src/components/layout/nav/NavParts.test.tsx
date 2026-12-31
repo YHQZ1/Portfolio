@@ -32,6 +32,35 @@ describe("Navbar controls", () => {
     expect(screen.getAllByLabelText("Turn sound off")).toHaveLength(2);
   });
 
+  it("animates the icons after a change, not on load", () => {
+    localStorage.setItem("theme", "light");
+    localStorage.setItem("sound", "on");
+    const { container } = setup();
+    expect(container.querySelector(".half-turn, .sound-bar")).toBeNull();
+
+    fireEvent.click(screen.getAllByLabelText("Switch to dark theme")[0]);
+    expect(container.querySelector(".half-turn")).toBeTruthy();
+
+    fireEvent.click(screen.getAllByLabelText("Turn sound off")[0]);
+    fireEvent.click(screen.getAllByLabelText("Turn sound on")[0]);
+    expect(container.querySelector(".sound-bar")).toBeTruthy();
+  });
+
+  it("closes the menu and opens the booking panel", () => {
+    const show = vi.fn();
+    window.addEventListener("booking:open", show);
+    setup();
+
+    fireEvent.click(button("Connect"));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Book a call/ }));
+    expect(screen.queryByRole("menu")).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: /menu/i }));
+    fireEvent.click(screen.getByRole("link", { name: /Book a call/ }));
+    expect(show).toHaveBeenCalledTimes(2);
+    window.removeEventListener("booking:open", show);
+  });
+
   it("opens the connect menu and closes it from outside or with escape", () => {
     vi.useFakeTimers();
     const writeText = vi.fn();
