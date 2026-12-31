@@ -3,9 +3,20 @@ import { useContributions } from "../../hooks/useContributions";
 import { GITHUB_USERNAME } from "../../data/site";
 
 const ZONE = "Asia/Kolkata";
-const WAKE = 6;
-const WORK_START = 11;
-const WORK_END = 17;
+const at = (hour: number, minute = 0) => hour * 60 + minute;
+
+const WAKE = at(7);
+const WORK_START = at(11);
+const WORK_END = at(19, 30);
+const OWN_TIME = at(21, 30);
+
+const WORKDAY: Record<string, string> = {
+  Monday: "Orchestrating.",
+  Tuesday: "Architecting.",
+  Wednesday: "Synthesizing.",
+  Thursday: "Untangling.",
+  Friday: "Calibrating.",
+};
 
 const formatter = (locale: string, options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat(locale, { timeZone: ZONE, ...options });
@@ -26,7 +37,7 @@ function readPune() {
   const time = TIME.format(now);
   const weekday = WEEKDAY.format(now);
   const day = DAY.format(now);
-  const hour = Number(time.slice(0, 2));
+  const minutes = at(Number(time.slice(0, 2)), Number(time.slice(3, 5)));
 
   return {
     date,
@@ -34,19 +45,20 @@ function readPune() {
     seconds: time.slice(6, 8),
     weekday,
     day,
-    hour,
-    weekend: weekday === "Saturday" || weekday === "Sunday",
+    minutes,
   };
 }
 
 type Pune = ReturnType<typeof readPune>;
 
-function describe({ hour, weekend }: Pune, pushed: boolean) {
-  if (hour < WAKE) return pushed ? "One more commit." : "Asleep, hopefully.";
-  if (weekend) return pushed ? "Shipping my own stuff." : "No deploys today.";
-  if (hour < WORK_START) return "Not at my desk yet.";
-  if (hour < WORK_END) return "At my desk at TraceLink.";
-  return "Logged off, mostly.";
+function describe({ minutes, weekday }: Pune, pushed: boolean) {
+  if (minutes < WAKE) return pushed ? "Overclocking." : "Hibernating.";
+  if (weekday === "Saturday") return pushed ? "Building." : "Idling.";
+  if (weekday === "Sunday") return pushed ? "Shipping." : "Idling.";
+  if (minutes < WORK_START) return "Percolating.";
+  if (minutes < WORK_END) return WORKDAY[weekday];
+  if (minutes < OWN_TIME) return "Unwinding.";
+  return "Prototyping.";
 }
 
 export default function RightNow() {

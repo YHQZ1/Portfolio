@@ -24,27 +24,37 @@ afterEach(() => {
 
 describe("RightNow", () => {
   it.each([
-    ["before work", "2026-12-29T03:00:00Z", "Not at my desk yet."],
-    ["a weekday at work", "2026-12-29T05:45:00Z", "At my desk at TraceLink."],
-    ["a weekday evening", "2026-12-29T13:00:00Z", "Logged off, mostly."],
-    ["a quiet weekend", "2027-01-02T06:45:00Z", "No deploys today."],
-    ["a quiet night", "2026-12-28T20:00:00Z", "Asleep, hopefully."],
+    ["the early hours", "2026-12-28T20:00:00Z", "Hibernating."],
+    ["before work", "2026-12-29T03:00:00Z", "Percolating."],
+    ["a Monday at work", "2026-12-28T05:45:00Z", "Orchestrating."],
+    ["a Tuesday at work", "2026-12-29T05:45:00Z", "Architecting."],
+    ["a Wednesday at work", "2026-12-30T05:45:00Z", "Synthesizing."],
+    ["a Thursday at work", "2026-12-31T05:45:00Z", "Untangling."],
+    ["a Friday at work", "2027-01-01T05:45:00Z", "Calibrating."],
+    ["the last minute of work", "2026-12-29T13:59:00Z", "Architecting."],
+    ["the evening break", "2026-12-29T14:00:00Z", "Unwinding."],
+    ["own time", "2026-12-29T16:00:00Z", "Prototyping."],
+    ["a quiet Saturday", "2027-01-02T06:45:00Z", "Idling."],
+    ["a quiet Sunday", "2027-01-03T06:45:00Z", "Idling."],
   ])("describes %s", (_, instant, line) => {
     show(instant);
 
     expect(screen.getByText(line)).toBeTruthy();
   });
 
-  it("says shipping on a weekend with something pushed", async () => {
-    show("2027-01-02T05:30:00Z", pushed("2027-01-02", 4));
+  it.each([
+    ["Saturday", "2027-01-02", "Building."],
+    ["Sunday", "2027-01-03", "Shipping."],
+  ])("notices a push on %s", async (_, date, line) => {
+    show(`${date}T05:30:00Z`, pushed(date, 4));
 
-    expect(await screen.findByText("Shipping my own stuff.")).toBeTruthy();
+    expect(await screen.findByText(line)).toBeTruthy();
   });
 
   it("notices a late night of work", async () => {
     show("2026-12-28T20:00:00Z", pushed("2026-12-29", 2));
 
-    expect(await screen.findByText("One more commit.")).toBeTruthy();
+    expect(await screen.findByText("Overclocking.")).toBeTruthy();
   });
 
   it("keeps time and stops when removed", async () => {
