@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { caseStudies } from "./caseStudies";
@@ -60,6 +60,30 @@ describe("projects", () => {
         expect(getLogo(name), `${slug} "${name}"`).toBeTruthy();
       }
     }
+  });
+});
+
+describe("the title shown before the app loads", () => {
+  const script = readFileSync(join(process.cwd(), "index.html"), "utf8")
+    .split("<script>")
+    .find((block) => block.includes("document.title"))!
+    .split("</script>")[0];
+
+  const titleAt = (pathname: string) => {
+    const page = { title: "default" };
+    new Function("location", "document", script)({ pathname }, page);
+    return page.title;
+  };
+
+  it("matches the title of every project page", () => {
+    for (const slug of Object.keys(caseStudies)) {
+      const project = projects.find((entry) => entry.slug === slug)!;
+
+      expect(titleAt(`/projects/${slug}`)).toBe(
+        `${project.title} | Uttkarsh Ruparel`
+      );
+    }
+    expect(titleAt("/projects")).toBe("Projects | Uttkarsh Ruparel");
   });
 });
 

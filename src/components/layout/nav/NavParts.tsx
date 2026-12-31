@@ -1,12 +1,32 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { FiChevronDown } from "react-icons/fi";
+import { SiGmail } from "react-icons/si";
 import { useSound } from "../../../context/useSound";
 import { BOOKING_URL, openBooking } from "../../../lib/booking";
-import { FiCalendar } from "react-icons/fi";
 import { socialLinks } from "../../../data/links";
 import resumePDF from "/Resume.pdf";
 import { PAGES, discord, useNavState } from "./useNavState";
+
+const CalMark = () => (
+  <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 text-muted">
+    <mask id="cal-mark">
+      <rect width="16" height="16" rx="2.5" fill="white" />
+      <text
+        x="8"
+        y="11"
+        textAnchor="middle"
+        fontSize="8.5"
+        fontWeight="700"
+        letterSpacing="-0.3"
+        fill="black"
+      >
+        Cal
+      </text>
+    </mask>
+    <rect width="16" height="16" fill="currentColor" mask="url(#cal-mark)" />
+  </svg>
+);
 
 export function Logo({ className = "h-8 w-8" }: { className?: string }) {
   return (
@@ -127,7 +147,7 @@ export function SoundButton() {
 }
 
 export function ConnectMenu() {
-  const { copied, copyDiscord } = useNavState();
+  const { copied, copyDiscord, copyEmail } = useNavState();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const DiscordIcon = discord?.icon;
@@ -175,6 +195,20 @@ export function ConnectMenu() {
           role="menu"
           className="absolute top-full right-0 mt-5 w-56 overflow-hidden rounded-lg border border-line-strong bg-bg py-1.5 shadow-lg"
         >
+          <button
+            type="button"
+            role="menuitem"
+            onClick={copyEmail}
+            className={row}
+          >
+            <span className="flex items-center gap-3">
+              <SiGmail className="size-4 text-muted" />
+              Email
+            </span>
+            <span className="text-xs text-faint">
+              {copied === "email" ? "Copied!" : "Copy address"}
+            </span>
+          </button>
           <a
             href={BOOKING_URL}
             target="_blank"
@@ -187,7 +221,7 @@ export function ConnectMenu() {
             }}
           >
             <span className="flex items-center gap-3">
-              <FiCalendar className="size-4 text-muted" />
+              <CalMark />
               Book a call
             </span>
           </a>
@@ -218,7 +252,7 @@ export function ConnectMenu() {
                 Discord
               </span>
               <span className="text-xs text-faint">
-                {copied ? "Copied!" : "Copy handle"}
+                {copied === "discord" ? "Copied!" : "Copy handle"}
               </span>
             </button>
           )}

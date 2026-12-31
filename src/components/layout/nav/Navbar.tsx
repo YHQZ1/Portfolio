@@ -15,7 +15,7 @@ import { PAGES, discord, useNavState } from "./useNavState";
 
 export default function Navbar() {
   const { pathname } = useLocation();
-  const { isActive, copied, copyDiscord } = useNavState();
+  const { isActive, copied, copyDiscord, copyEmail } = useNavState();
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -126,6 +126,13 @@ export default function Navbar() {
           </ul>
 
           <div className="mt-6 flex flex-wrap gap-x-6 border-t border-line pt-4 text-base text-muted">
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="cursor-pointer py-2.5 transition-colors hover:text-fg"
+            >
+              {copied === "email" ? "Copied!" : "Email"}
+            </button>
             {socialLinks.map(({ name, url }) => (
               <a
                 key={name}
@@ -143,7 +150,7 @@ export default function Navbar() {
                 onClick={copyDiscord}
                 className="cursor-pointer py-2.5 transition-colors hover:text-fg"
               >
-                {copied ? "Copied!" : "Discord"}
+                {copied === "discord" ? "Copied!" : "Discord"}
               </button>
             )}
           </div>

@@ -3,6 +3,7 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { SoundProvider } from "../../../context/SoundContext";
 import { ThemeProvider } from "../../../context/ThemeContext";
+import { CONTACT_EMAIL } from "../../../data/site";
 import Navbar from "./Navbar";
 
 afterEach(() => vi.useRealTimers());
@@ -90,6 +91,32 @@ describe("Navbar controls", () => {
     fireEvent.click(button("Connect"));
     fireEvent.pointerDown(document.body);
     expect(screen.queryByRole("menu")).toBeNull();
+  });
+
+  it("copies the email address from both menus", () => {
+    vi.useFakeTimers();
+    const writeText = vi.fn();
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    setup();
+
+    fireEvent.click(button("Connect"));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Email/ }));
+    expect(writeText).toHaveBeenCalledWith(CONTACT_EMAIL);
+    expect(screen.getByText("Copied!")).toBeTruthy();
+    fireEvent.click(screen.getByRole("menuitem", { name: /Discord/ }));
+    expect(screen.getByText("Copy address")).toBeTruthy();
+    act(() => {
+      vi.advanceTimersByTime(1400);
+    });
+    expect(screen.getByText("Copy handle")).toBeTruthy();
+    fireEvent.keyDown(document, { key: "Escape" });
+
+    fireEvent.click(button("Open menu"));
+    fireEvent.click(button("Email"));
+    expect(button("Copied!")).toBeTruthy();
   });
 
   it("copies Discord from the phone menu", () => {

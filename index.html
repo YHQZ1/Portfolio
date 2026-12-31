@@ -56,7 +56,15 @@
           about: "About",
           contact: "Contact",
         };
-        var name = names[location.pathname.split("/")[1]];
+        var projects = {
+          kprobe: "kprobe",
+          esx: "Escrow Stock Exchange | ESX",
+          provenance: "Provenance",
+          hatch: "Hatch",
+        };
+        var parts = location.pathname.split("/");
+        var name =
+          (parts[1] === "projects" && projects[parts[2]]) || names[parts[1]];
         if (name) document.title = name + " | Uttkarsh Ruparel";
       })();
     </script>

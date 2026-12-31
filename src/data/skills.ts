@@ -910,7 +910,8 @@ export const skills: Skill[] = [
   {
     name: "Headlamp",
     tier: "exploration",
-    logo: "/skills/headlamp.webp",
+    logo: "/skills/headlamp-light.webp",
+    darkLogo: "/skills/headlamp-dark.png",
     level: "Beginner",
     experienceStart: "2026-12",
     category: [

@@ -223,7 +223,7 @@ Diagrams are plain data. `zones` are the labelled boxes, each node has an `id`, 
 
 ### Tools and links
 
-`src/data/tools.ts` lists tools with a `name`, a `group`, a `logo` and three `category` tags. `src/data/links.ts` holds the social links shown in the navbar and on the contact page, plus the Discord shortcut.
+`src/data/tools.ts` lists tools with a `name`, a `group`, a `logo` and three `category` tags. `src/data/links.ts` holds the social links shown in the navbar and on the contact page, plus the Discord shortcut. The navbar menus also copy the address in `site.ts`.
 
 ### Contact form
 
