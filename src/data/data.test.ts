@@ -88,6 +88,14 @@ describe("the title shown before the app loads", () => {
 });
 
 describe("logo files", () => {
+  it("serves every logo from this site", () => {
+    const remote = [...skills, ...toolsAndWorkflow]
+      .flatMap(({ logo, darkLogo }) => [logo, darkLogo])
+      .filter((source) => source && !source.startsWith("/"));
+
+    expect(remote).toEqual([]);
+  });
+
   it("exist on disk for every local project, skill and tool logo", () => {
     const paths = localPaths([
       ...projects.flatMap((p) => [p.logo?.light, p.logo?.dark]),

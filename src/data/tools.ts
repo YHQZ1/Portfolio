@@ -61,7 +61,7 @@ export const toolsAndWorkflow: Tool[] = [
   {
     name: "Jupyter Notebook",
     group: "Editors & IDEs",
-    logo: "https://cdn.simpleicons.org/jupyter/F37626",
+    logo: "/skills/jupyter.webp",
     category: [
       "Interactive Computing",
       "Data Exploration",
@@ -71,7 +71,7 @@ export const toolsAndWorkflow: Tool[] = [
   {
     name: "Postman",
     group: "API & Databases",
-    logo: "https://cdn.simpleicons.org/postman/FF6C37",
+    logo: "/skills/postman.webp",
     category: [
       "API Testing",
       "Collections & Environments",
@@ -81,7 +81,7 @@ export const toolsAndWorkflow: Tool[] = [
   {
     name: "Insomnia",
     group: "API & Databases",
-    logo: "https://cdn.simpleicons.org/insomnia/4000BF",
+    logo: "/skills/insomnia.webp",
     category: [
       "gRPC & GraphQL Client",
       "Request Debugging",
@@ -91,8 +91,8 @@ export const toolsAndWorkflow: Tool[] = [
   {
     name: "cURL",
     group: "API & Databases",
-    logo: "https://cdn.simpleicons.org/curl/073551",
-    darkLogo: "https://cdn.simpleicons.org/curl/FFFFFF",
+    logo: "/skills/curl-light.webp",
+    darkLogo: "/skills/curl-dark.webp",
     category: ["HTTP Requests", "Network Debugging", "Command-line Tooling"],
   },
   {
@@ -104,8 +104,8 @@ export const toolsAndWorkflow: Tool[] = [
   {
     name: "Swagger UI",
     group: "API & Databases",
-    logo: "https://cdn.simpleicons.org/swagger/60B812",
-    darkLogo: "https://cdn.simpleicons.org/swagger/85EA2D",
+    logo: "/skills/swagger-light.webp",
+    darkLogo: "/skills/swagger-dark.webp",
     category: [
       "API Documentation",
       "Interactive API Explorer",
@@ -115,13 +115,13 @@ export const toolsAndWorkflow: Tool[] = [
   {
     name: "Yarn",
     group: "Packaging & Build",
-    logo: "https://cdn.simpleicons.org/yarn/2C8EBB",
+    logo: "/skills/yarn.webp",
     category: ["Package Management", "Lockfile Determinism", "Workspaces"],
   },
   {
     name: "Maven",
     group: "Packaging & Build",
-    logo: "https://cdn.simpleicons.org/apachemaven/C71A36",
+    logo: "/skills/apachemaven.webp",
     category: ["Dependency Management", "Build Lifecycle", "Java Projects"],
   },
   {
@@ -147,8 +147,8 @@ export const toolsAndWorkflow: Tool[] = [
   {
     name: "GitHub",
     group: "Collaboration",
-    logo: "https://cdn.simpleicons.org/github/181717",
-    darkLogo: "https://cdn.simpleicons.org/github/FFFFFF",
+    logo: "/skills/github-light.webp",
+    darkLogo: "/skills/github-dark.webp",
     category: [
       "Pull Request Workflow",
       "Code Review",
@@ -168,7 +168,7 @@ export const toolsAndWorkflow: Tool[] = [
   {
     name: "Jira",
     group: "Collaboration",
-    logo: "https://cdn.simpleicons.org/jira/0052CC",
+    logo: "/skills/jira.webp",
     category: ["Issue Tracking", "Sprint Planning", "Agile Workflows"],
   },
   {
@@ -186,14 +186,14 @@ export const toolsAndWorkflow: Tool[] = [
   {
     name: "Obsidian",
     group: "Collaboration",
-    logo: "https://cdn.simpleicons.org/obsidian/7C3AED",
+    logo: "/skills/obsidian.webp",
     category: ["Knowledge Management", "Note-taking", "Personal Wiki"],
   },
   {
     name: "Notion",
     group: "Collaboration",
-    logo: "https://cdn.simpleicons.org/notion/000000",
-    darkLogo: "https://cdn.simpleicons.org/notion/FFFFFF",
+    logo: "/skills/notion-light.webp",
+    darkLogo: "/skills/notion-dark.webp",
     category: ["Documentation", "Project Planning", "Team Wikis"],
   },
 ];

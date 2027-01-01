@@ -30,8 +30,8 @@ export const skills: Skill[] = [
   {
     name: "JavaScript",
     tier: "core",
-    logo: "https://cdn.simpleicons.org/javascript/B8A407",
-    darkLogo: "https://cdn.simpleicons.org/javascript/F7DF1E",
+    logo: "/skills/javascript-light.webp",
+    darkLogo: "/skills/javascript-dark.webp",
     level: "Advanced",
     experienceStart: "2024-07",
     category: [
@@ -44,7 +44,7 @@ export const skills: Skill[] = [
   {
     name: "TypeScript",
     tier: "core",
-    logo: "/skills/typescript-3178c6.svg",
+    logo: "/skills/typescript.svg",
     level: "Intermediate",
     experienceStart: "2025-10",
     category: ["Static Typing", "Interface Contracts", "Scalable Codebases"],
@@ -53,7 +53,7 @@ export const skills: Skill[] = [
   {
     name: "Go",
     tier: "core",
-    logo: "/skills/go-00add8.svg",
+    logo: "/skills/go.svg",
     level: "Intermediate",
     experienceStart: "2026-03",
     category: ["Goroutine Concurrency", "Microservices", "Systems Programming"],
@@ -62,8 +62,8 @@ export const skills: Skill[] = [
   {
     name: "Rust",
     tier: "applied",
-    logo: "/skills/rust-000000.svg",
-    darkLogo: "/skills/rust-ffffff.svg",
+    logo: "/skills/rust-light.svg",
+    darkLogo: "/skills/rust-dark.svg",
     level: "Intermediate",
     experienceStart: "2026-04",
     category: [
@@ -164,7 +164,7 @@ export const skills: Skill[] = [
   {
     name: "Bash",
     tier: "core",
-    logo: "https://cdn.simpleicons.org/gnubash/4EAA25",
+    logo: "/skills/gnubash.webp",
     level: "Intermediate",
     experienceStart: "2024-08",
     category: ["Shell Scripting", "System Automation", "CLI Tooling"],
@@ -173,7 +173,7 @@ export const skills: Skill[] = [
   {
     name: "Node.js",
     tier: "core",
-    logo: "https://cdn.simpleicons.org/nodedotjs/339933",
+    logo: "/skills/nodedotjs.webp",
     level: "Advanced",
     experienceStart: "2024-10",
     category: ["Event Loop", "Backend Services", "Streams & Async I/O"],
@@ -191,8 +191,8 @@ export const skills: Skill[] = [
   {
     name: "Express.js",
     tier: "core",
-    logo: "https://cdn.simpleicons.org/express/000000",
-    darkLogo: "https://cdn.simpleicons.org/express/FFFFFF",
+    logo: "/skills/express-light.webp",
+    darkLogo: "/skills/express-dark.webp",
     level: "Advanced",
     experienceStart: "2024-10",
     category: ["REST APIs", "Middleware Architecture", "Web Servers"],
@@ -201,7 +201,7 @@ export const skills: Skill[] = [
   {
     name: "FastAPI",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/fastapi/009688",
+    logo: "/skills/fastapi.webp",
     level: "Advanced",
     experienceStart: "2025-06",
     category: ["Async APIs", "Pydantic Validation", "OpenAPI Docs"],
@@ -228,8 +228,8 @@ export const skills: Skill[] = [
   {
     name: "Fastify",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/fastify/000000",
-    darkLogo: "https://cdn.simpleicons.org/fastify/FFFFFF",
+    logo: "/skills/fastify-light.webp",
+    darkLogo: "/skills/fastify-dark.webp",
     level: "Intermediate",
     experienceStart: "2026-01",
     category: [
@@ -242,7 +242,7 @@ export const skills: Skill[] = [
   {
     name: "NestJS",
     tier: "exploration",
-    logo: "https://cdn.simpleicons.org/nestjs/E0234E",
+    logo: "/skills/nestjs.webp",
     level: "Beginner",
     experienceStart: "2026-03",
     category: ["Modular Architecture", "REST & GraphQL APIs", "Microservices"],
@@ -261,7 +261,7 @@ export const skills: Skill[] = [
   {
     name: "GraphQL",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/graphql/E10098",
+    logo: "/skills/graphql.webp",
     level: "Intermediate",
     experienceStart: "2025-10",
     category: ["Schema Design", "Query Resolution", "API Aggregation"],
@@ -306,7 +306,7 @@ export const skills: Skill[] = [
   {
     name: "tRPC",
     tier: "exploration",
-    logo: "https://cdn.simpleicons.org/trpc/2596be",
+    logo: "/skills/trpc.webp",
     level: "Beginner",
     experienceStart: "2026-05",
     category: ["Typesafe APIs", "End-to-end Type Safety", "RPC over HTTP"],
@@ -328,8 +328,8 @@ export const skills: Skill[] = [
   {
     name: "Socket.io",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/socketdotio/010101",
-    darkLogo: "https://cdn.simpleicons.org/socketdotio/FFFFFF",
+    logo: "/skills/socketdotio-light.webp",
+    darkLogo: "/skills/socketdotio-dark.webp",
     level: "Intermediate",
     experienceStart: "2026-04",
     category: [
@@ -342,7 +342,7 @@ export const skills: Skill[] = [
   {
     name: "Zod",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/zod/408AFF",
+    logo: "/skills/zod.webp",
     level: "Intermediate",
     experienceStart: "2025-09",
     category: ["Runtime Validation", "Schema Definition", "Type Inference"],
@@ -351,8 +351,8 @@ export const skills: Skill[] = [
   {
     name: "Kafka",
     tier: "applied",
-    logo: "/skills/apachekafka-231f20.svg",
-    darkLogo: "/skills/apachekafka-ffffff.svg",
+    logo: "/skills/apachekafka-light.svg",
+    darkLogo: "/skills/apachekafka-dark.svg",
     level: "Intermediate",
     experienceStart: "2025-12",
     category: [
@@ -365,7 +365,7 @@ export const skills: Skill[] = [
   {
     name: "RabbitMQ",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/rabbitmq/FF6600",
+    logo: "/skills/rabbitmq.webp",
     level: "Intermediate",
     experienceStart: "2025-12",
     category: ["Message Queues", "Exchange Routing", "Async Processing"],
@@ -394,7 +394,7 @@ export const skills: Skill[] = [
     name: "Celery",
     tier: "applied",
     logo: "/skills/celery-light.webp",
-    darkLogo: "/skills/celery.webp",
+    darkLogo: "/skills/celery-dark.webp",
     level: "Intermediate",
     experienceStart: "2026-06",
     category: ["Distributed Tasks", "Worker Queues", "Scheduled Jobs"],
@@ -416,8 +416,8 @@ export const skills: Skill[] = [
   {
     name: "ReactJS",
     tier: "core",
-    logo: "https://cdn.simpleicons.org/react/06AEDC",
-    darkLogo: "https://cdn.simpleicons.org/react/61DAFB",
+    logo: "/skills/react-light.webp",
+    darkLogo: "/skills/react-dark.webp",
     level: "Advanced",
     experienceStart: "2024-09",
     category: [
@@ -430,8 +430,8 @@ export const skills: Skill[] = [
   {
     name: "Next.js",
     tier: "core",
-    logo: "https://cdn.simpleicons.org/nextdotjs/000000",
-    darkLogo: "https://cdn.simpleicons.org/nextdotjs/FFFFFF",
+    logo: "/skills/nextdotjs-light.webp",
+    darkLogo: "/skills/nextdotjs-dark.webp",
     level: "Intermediate",
     experienceStart: "2025-10",
     category: ["SSR / SSG", "Full-stack Framework", "Server Components"],
@@ -440,7 +440,7 @@ export const skills: Skill[] = [
   {
     name: "Astro",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/astro/FF5D01",
+    logo: "/skills/astro.webp",
     level: "Intermediate",
     experienceStart: "2026-05",
     category: [
@@ -453,7 +453,7 @@ export const skills: Skill[] = [
   {
     name: "D3.js",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/d3/F9A03C",
+    logo: "/skills/d3.webp",
     level: "Beginner",
     experienceStart: "2026-05",
     category: [
@@ -466,7 +466,7 @@ export const skills: Skill[] = [
   {
     name: "Tailwind CSS",
     tier: "core",
-    logo: "https://cdn.simpleicons.org/tailwindcss/06B6D4",
+    logo: "/skills/tailwindcss.webp",
     level: "Advanced",
     experienceStart: "2025-07",
     category: ["Utility-first Styling", "Responsive Design", "UI Engineering"],
@@ -484,7 +484,7 @@ export const skills: Skill[] = [
   {
     name: "Redux",
     tier: "exploration",
-    logo: "https://cdn.simpleicons.org/redux/764ABC",
+    logo: "/skills/redux.webp",
     level: "Beginner",
     experienceStart: "2026-04",
     category: [
@@ -506,7 +506,7 @@ export const skills: Skill[] = [
   {
     name: "TanStack Query",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/reactquery/FF4154",
+    logo: "/skills/reactquery.webp",
     level: "Intermediate",
     experienceStart: "2026-03",
     category: [
@@ -519,8 +519,8 @@ export const skills: Skill[] = [
   {
     name: "shadcn/ui",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/shadcnui/000000",
-    darkLogo: "https://cdn.simpleicons.org/shadcnui/FFFFFF",
+    logo: "/skills/shadcnui-light.webp",
+    darkLogo: "/skills/shadcnui-dark.webp",
     level: "Intermediate",
     experienceStart: "2025-10",
     category: ["Composable Components", "Radix Primitives", "Accessible UI"],
@@ -529,7 +529,7 @@ export const skills: Skill[] = [
   {
     name: "PostgreSQL",
     tier: "core",
-    logo: "/skills/postgresql-4169e1.svg",
+    logo: "/skills/postgresql.svg",
     level: "Advanced",
     experienceStart: "2025-03",
     category: [
@@ -542,7 +542,7 @@ export const skills: Skill[] = [
   {
     name: "MongoDB",
     tier: "core",
-    logo: "https://cdn.simpleicons.org/mongodb/47A248",
+    logo: "/skills/mongodb.webp",
     level: "Intermediate",
     experienceStart: "2024-10",
     category: [
@@ -555,7 +555,7 @@ export const skills: Skill[] = [
   {
     name: "Redis",
     tier: "core",
-    logo: "https://www.svgrepo.com/show/303460/redis-logo.svg",
+    logo: "/skills/redis.webp",
     level: "Intermediate",
     experienceStart: "2025-09",
     category: ["In-memory Store", "Caching Strategies", "Pub/Sub Messaging"],
@@ -564,8 +564,8 @@ export const skills: Skill[] = [
   {
     name: "Upstash",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/upstash/00B67F",
-    darkLogo: "https://cdn.simpleicons.org/upstash/00E9A3",
+    logo: "/skills/upstash-light.webp",
+    darkLogo: "/skills/upstash-dark.webp",
     level: "Beginner",
     experienceStart: "2025-11",
     category: [
@@ -587,8 +587,8 @@ export const skills: Skill[] = [
   {
     name: "ClickHouse",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/clickhouse/C39C00",
-    darkLogo: "https://cdn.simpleicons.org/clickhouse/FFCC01",
+    logo: "/skills/clickhouse-light.webp",
+    darkLogo: "/skills/clickhouse-dark.webp",
     level: "Intermediate",
     experienceStart: "2026-05",
     category: [
@@ -610,7 +610,7 @@ export const skills: Skill[] = [
   {
     name: "Apache Cassandra",
     tier: "exploration",
-    logo: "https://cdn.simpleicons.org/apachecassandra/1287B1",
+    logo: "/skills/apachecassandra.webp",
     level: "Beginner",
     experienceStart: "2026-05",
     category: ["Distributed Database", "High Write Throughput", "NoSQL"],
@@ -632,8 +632,8 @@ export const skills: Skill[] = [
   {
     name: "Prisma",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/prisma/2D3748",
-    darkLogo: "https://cdn.simpleicons.org/prisma/FFFFFF",
+    logo: "/skills/prisma-light.webp",
+    darkLogo: "/skills/prisma-dark.webp",
     level: "Intermediate",
     experienceStart: "2025-09",
     category: ["ORM", "Type-safe Queries", "Database Abstraction"],
@@ -642,8 +642,8 @@ export const skills: Skill[] = [
   {
     name: "Drizzle ORM",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/drizzle/7DAF08",
-    darkLogo: "https://cdn.simpleicons.org/drizzle/C5F74F",
+    logo: "/skills/drizzle-light.webp",
+    darkLogo: "/skills/drizzle-dark.webp",
     level: "Intermediate",
     experienceStart: "2026-03",
     category: [
@@ -656,7 +656,7 @@ export const skills: Skill[] = [
   {
     name: "SQLAlchemy",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/sqlalchemy/D71F00",
+    logo: "/skills/sqlalchemy.webp",
     level: "Intermediate",
     experienceStart: "2026-06",
     category: ["Async ORM", "Schema Modeling", "Database Migrations"],
@@ -692,7 +692,7 @@ export const skills: Skill[] = [
   {
     name: "Git",
     tier: "core",
-    logo: "https://cdn.simpleicons.org/git/F05032",
+    logo: "/skills/git.webp",
     level: "Advanced",
     experienceStart: "2024-10",
     category: ["Version Control", "Branching Strategies", "Collaboration"],
@@ -701,7 +701,7 @@ export const skills: Skill[] = [
   {
     name: "Docker",
     tier: "core",
-    logo: "/skills/docker-2496ed.svg",
+    logo: "/skills/docker.svg",
     level: "Advanced",
     experienceStart: "2025-06",
     category: [
@@ -740,7 +740,7 @@ export const skills: Skill[] = [
   {
     name: "Kubernetes",
     tier: "applied",
-    logo: "/skills/kubernetes-326ce5.svg",
+    logo: "/skills/kubernetes.svg",
     level: "Intermediate",
     experienceStart: "2025-09",
     category: [
@@ -766,8 +766,8 @@ export const skills: Skill[] = [
   {
     name: "Helm",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/helm/0F1689",
-    darkLogo: "https://cdn.simpleicons.org/helm/87CEEB",
+    logo: "/skills/helm-light.webp",
+    darkLogo: "/skills/helm-dark.webp",
     level: "Intermediate",
     experienceStart: "2026-01",
     category: ["K8s Templating", "Release Management", "Chart Packaging"],
@@ -776,7 +776,7 @@ export const skills: Skill[] = [
   {
     name: "ArgoCD",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/argo/EF7B4D",
+    logo: "/skills/argo.webp",
     level: "Beginner",
     experienceStart: "2026-01",
     category: ["GitOps", "Continuous Delivery", "Declarative Deployments"],
@@ -785,7 +785,7 @@ export const skills: Skill[] = [
   {
     name: "GitHub Actions",
     tier: "core",
-    logo: "https://cdn.simpleicons.org/githubactions/2088FF",
+    logo: "/skills/githubactions.webp",
     level: "Intermediate",
     experienceStart: "2025-11",
     category: ["CI/CD Workflows", "Automated Testing", "Image Publishing"],
@@ -803,7 +803,7 @@ export const skills: Skill[] = [
   {
     name: "Terraform",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/terraform/844FBA",
+    logo: "/skills/terraform.webp",
     level: "Beginner",
     experienceStart: "2025-12",
     category: [
@@ -829,8 +829,8 @@ export const skills: Skill[] = [
   {
     name: "Ansible",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/ansible/000000",
-    darkLogo: "https://cdn.simpleicons.org/ansible/FFFFFF",
+    logo: "/skills/ansible-light.webp",
+    darkLogo: "/skills/ansible-dark.webp",
     level: "Beginner",
     experienceStart: "2026-08",
     category: [
@@ -843,7 +843,7 @@ export const skills: Skill[] = [
   {
     name: "Puppet",
     tier: "exploration",
-    logo: "https://cdn.simpleicons.org/puppet/FFAE1A",
+    logo: "/skills/puppet.webp",
     level: "Beginner",
     experienceStart: "2026-11",
     category: [
@@ -856,7 +856,7 @@ export const skills: Skill[] = [
   {
     name: "NGINX",
     tier: "core",
-    logo: "https://cdn.simpleicons.org/nginx/009639",
+    logo: "/skills/nginx.webp",
     level: "Intermediate",
     experienceStart: "2025-12",
     category: ["Reverse Proxy", "Load Balancing", "Traffic Routing"],
@@ -865,8 +865,8 @@ export const skills: Skill[] = [
   {
     name: "Kong",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/kong/003459",
-    darkLogo: "https://cdn.simpleicons.org/kong/FFFFFF",
+    logo: "/skills/kong-light.webp",
+    darkLogo: "/skills/kong-dark.webp",
     level: "Intermediate",
     experienceStart: "2026-03",
     category: ["API Gateway", "Plugin Ecosystem", "Rate Limiting"],
@@ -875,7 +875,7 @@ export const skills: Skill[] = [
   {
     name: "Prometheus",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/prometheus/E6522C",
+    logo: "/skills/prometheus.webp",
     level: "Intermediate",
     experienceStart: "2025-12",
     category: ["Metrics Collection", "Time-series Database", "Alerting"],
@@ -884,7 +884,7 @@ export const skills: Skill[] = [
   {
     name: "Grafana",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/grafana/F46800",
+    logo: "/skills/grafana.webp",
     level: "Intermediate",
     experienceStart: "2025-12",
     category: [
@@ -924,8 +924,8 @@ export const skills: Skill[] = [
   {
     name: "OpenTelemetry",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/opentelemetry/000000",
-    darkLogo: "https://cdn.simpleicons.org/opentelemetry/FFFFFF",
+    logo: "/skills/opentelemetry-light.webp",
+    darkLogo: "/skills/opentelemetry-dark.webp",
     level: "Beginner",
     experienceStart: "2026-03",
     category: [
@@ -964,7 +964,7 @@ export const skills: Skill[] = [
   {
     name: "Datadog",
     tier: "exploration",
-    logo: "https://cdn.simpleicons.org/datadog/632CA6",
+    logo: "/skills/datadog.webp",
     level: "Beginner",
     experienceStart: "2026-01",
     category: ["APM", "Metrics Monitoring", "Infrastructure Dashboards"],
@@ -982,8 +982,8 @@ export const skills: Skill[] = [
   {
     name: "Sentry",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/sentry/362D59",
-    darkLogo: "https://cdn.simpleicons.org/sentry/FFFFFF",
+    logo: "/skills/sentry-light.webp",
+    darkLogo: "/skills/sentry-dark.webp",
     level: "Beginner",
     experienceStart: "2026-06",
     category: ["Error Tracking", "Performance Monitoring", "Release Health"],
@@ -1020,7 +1020,7 @@ export const skills: Skill[] = [
   {
     name: "Cloudflare",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/cloudflare/F38020",
+    logo: "/skills/cloudflare.webp",
     level: "Intermediate",
     experienceStart: "2025-12",
     category: ["CDN", "Edge Security", "Traffic Optimization"],
@@ -1029,8 +1029,8 @@ export const skills: Skill[] = [
   {
     name: "Vercel",
     tier: "core",
-    logo: "https://cdn.simpleicons.org/vercel/000000",
-    darkLogo: "https://cdn.simpleicons.org/vercel/FFFFFF",
+    logo: "/skills/vercel-light.webp",
+    darkLogo: "/skills/vercel-dark.webp",
     level: "Advanced",
     experienceStart: "2025-01",
     category: ["Serverless Hosting", "Frontend Deployment", "Edge Functions"],
@@ -1039,7 +1039,7 @@ export const skills: Skill[] = [
   {
     name: "Supabase",
     tier: "core",
-    logo: "https://cdn.simpleicons.org/supabase/3FCF8E",
+    logo: "/skills/supabase.webp",
     level: "Intermediate",
     experienceStart: "2025-02",
     category: ["Backend-as-a-Service", "Managed Database", "Authentication"],
@@ -1048,7 +1048,7 @@ export const skills: Skill[] = [
   {
     name: "Jest",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/jest/C21325",
+    logo: "/skills/jest.webp",
     level: "Intermediate",
     experienceStart: "2025-10",
     category: ["Unit Testing", "Mocking", "Test Automation"],
@@ -1057,7 +1057,7 @@ export const skills: Skill[] = [
   {
     name: "k6",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/k6/FF6A00",
+    logo: "/skills/k6.webp",
     level: "Intermediate",
     experienceStart: "2025-12",
     category: [
@@ -1083,7 +1083,7 @@ export const skills: Skill[] = [
   {
     name: "Cypress",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/cypress/69D3A7",
+    logo: "/skills/cypress.webp",
     level: "Beginner",
     experienceStart: "2025-07",
     category: ["Browser Testing", "Component Testing", "Time-travel Debugging"],
@@ -1092,7 +1092,7 @@ export const skills: Skill[] = [
   {
     name: "Selenium",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/selenium/43B02A",
+    logo: "/skills/selenium.webp",
     level: "Beginner",
     experienceStart: "2025-07",
     category: ["WebDriver", "Browser Automation", "Regression Testing"],
@@ -1101,7 +1101,7 @@ export const skills: Skill[] = [
   {
     name: "Vitest",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/vitest/6E9F18",
+    logo: "/skills/vitest.webp",
     level: "Intermediate",
     experienceStart: "2025-01",
     category: ["Fast Unit Tests", "Mocking & Coverage", "Vite-native Runner"],
@@ -1119,7 +1119,7 @@ export const skills: Skill[] = [
   {
     name: "pytest",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/pytest/0A9EDC",
+    logo: "/skills/pytest.webp",
     level: "Intermediate",
     experienceStart: "2025-01",
     category: ["Unit Testing", "Fixtures & Parametrization", "Async Testing"],
@@ -1137,7 +1137,7 @@ export const skills: Skill[] = [
   {
     name: "Apache Spark",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/apachespark/E25A1C",
+    logo: "/skills/apachespark.webp",
     level: "Beginner",
     experienceStart: "2026-07",
     category: [
@@ -1159,8 +1159,8 @@ export const skills: Skill[] = [
   {
     name: "Apache HBase",
     tier: "exploration",
-    logo: "https://cdn.simpleicons.org/apachehbase/000000",
-    darkLogo: "https://cdn.simpleicons.org/apachehbase/FFFFFF",
+    logo: "/skills/apachehbase-light.webp",
+    darkLogo: "/skills/apachehbase-dark.webp",
     level: "Beginner",
     experienceStart: "2026-07",
     category: [
@@ -1277,7 +1277,7 @@ export const skills: Skill[] = [
     name: "Matplotlib",
     tier: "applied",
     logo: "/skills/matplotlib-light.webp",
-    darkLogo: "/skills/matplotlib.webp",
+    darkLogo: "/skills/matplotlib-dark.webp",
     level: "Intermediate",
     experienceStart: "2025-12",
     category: ["Static Plotting", "Figure Customization", "Exploratory Charts"],
@@ -1299,8 +1299,8 @@ export const skills: Skill[] = [
   {
     name: "Ollama",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/ollama/000000",
-    darkLogo: "https://cdn.simpleicons.org/ollama/FFFFFF",
+    logo: "/skills/ollama-light.webp",
+    darkLogo: "/skills/ollama-dark.webp",
     level: "Intermediate",
     experienceStart: "2026-04",
     category: ["Local LLMs", "Model Orchestration", "AI Agents"],
@@ -1349,8 +1349,8 @@ export const skills: Skill[] = [
   {
     name: "Hugging Face",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/huggingface/C69F00",
-    darkLogo: "https://cdn.simpleicons.org/huggingface/FFD21E",
+    logo: "/skills/huggingface-light.webp",
+    darkLogo: "/skills/huggingface-dark.webp",
     level: "Beginner",
     experienceStart: "2026-03",
     category: ["Pretrained Transformers", "Sentence Embeddings", "Model Hub"],
@@ -1368,7 +1368,7 @@ export const skills: Skill[] = [
   {
     name: "scikit-learn",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/scikitlearn/F7931E",
+    logo: "/skills/scikitlearn.webp",
     level: "Intermediate",
     experienceStart: "2025-12",
     category: ["Machine Learning", "Model Training", "Model Evaluation"],
@@ -1377,7 +1377,7 @@ export const skills: Skill[] = [
   {
     name: "spaCy",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/spacy/09A3D5",
+    logo: "/skills/spacy.webp",
     level: "Intermediate",
     experienceStart: "2026-04",
     category: ["NLP Preprocessing", "Tokenization", "Linguistic Analysis"],
@@ -1386,7 +1386,7 @@ export const skills: Skill[] = [
   {
     name: "PyTorch",
     tier: "applied",
-    logo: "https://cdn.simpleicons.org/pytorch/EE4C2C",
+    logo: "/skills/pytorch.webp",
     level: "Beginner",
     experienceStart: "2026-04",
     category: ["Deep Learning", "Tensor Computing", "Model Inference"],

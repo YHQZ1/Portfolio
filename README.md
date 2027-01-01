@@ -72,7 +72,7 @@ It is a client-rendered React application with a handful of pages, a small depen
 | Routing   | React Router 7                                                       |
 | Build     | Vite 8 with the React plugin                                         |
 | Styling   | Tailwind CSS 4, PostCSS, self-hosted Raleway                         |
-| Icons     | React Icons, plus local and remote logos for skills                  |
+| Icons     | React Icons, plus locally hosted logos for skills and tools          |
 | Data      | Public GitHub contributions API                                      |
 | Email     | Resend, called from a Vercel function (`api/contact.ts`)             |
 | Quality   | tsc, ESLint 9, Prettier, Vitest with Testing Library, GitHub Actions |
@@ -182,7 +182,7 @@ All content lives in `src/data`. Add, change or remove an entry and the page upd
 {
   name: "Go",
   tier: "core",
-  logo: "https://cdn.simpleicons.org/go/00ADD8",
+  logo: "/skills/go.svg",
   level: "Intermediate",
   experienceStart: "2026-03",
   category: ["Goroutine Concurrency", "Microservices", "Systems Programming"],
@@ -197,7 +197,7 @@ All content lives in `src/data`. Add, change or remove an entry and the page upd
 | `experienceStart`  | `YYYY-MM`. Shown as the start date, for example `Since Mar 2026`.                                                                                                |
 | `category`         | Exactly three short descriptive tags.                                                                                                                            |
 | `group`            | Where the skill is listed: `languages`, `frontend`, `backend`, `database`, `cloud`, `devops`, `observability`, `big-data`, `data-science`, `ai-ml` or `testing`. |
-| `logo`, `darkLogo` | A URL or a path under `public/skills` (use a small WebP, 96px on the longest side). `darkLogo` is optional and used in dark mode.                                |
+| `logo`, `darkLogo` | A path under `public/skills` (use a small WebP or SVG, never another site's URL). `darkLogo` is optional and used in dark mode.                                  |
 
 ### Projects
 
