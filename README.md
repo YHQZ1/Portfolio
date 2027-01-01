@@ -8,7 +8,7 @@
 Projects, skills and background, built as a fast, data-driven single page app.
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
-![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 ![React Router](https://img.shields.io/badge/React_Router-7-CA4245?style=flat-square&logo=reactrouter&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
@@ -41,15 +41,15 @@ This site is the single place that presents my work: the systems I have built, t
 
 It is a client-rendered React application with a handful of pages, a small dependency footprint and one small serverless function (the contact form). All pages ship in one bundle, so a reload or a page change never waits on a second download. The contact form posts to that function, which sends the message through Resend.
 
-| Route             | Page                                                                                                                 |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `/`               | Home: a short introduction, an interactive diagram of nine featured tools, three featured projects and visit numbers |
-| `/projects`       | Projects: selected work, smaller builds and GitHub activity                                                          |
-| `/stack`          | Stack: technical skills and tools                                                                                    |
-| `/projects/:slug` | A selected project: the problem, targets, system and delivery diagrams, tech stack, decisions and how it works       |
-| `/about`          | About: introduction and portrait, key figures, core competencies, work experience and community roles                |
-| `/contact`        | Contact: direct channels, call booking and a message form delivered through Resend                                   |
-| `*`               | Not found                                                                                                            |
+| Route             | Page                                                                                                                |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `/`               | Home: a short introduction, an interactive diagram of nine featured tools, four featured projects and visit numbers |
+| `/projects`       | Projects: selected work, smaller builds and GitHub activity                                                         |
+| `/stack`          | Stack: technical skills and tools                                                                                   |
+| `/projects/:slug` | A selected project: the problem, targets, system and delivery diagrams, tech stack, decisions and how it works      |
+| `/about`          | About: introduction and portrait, key figures, core competencies, work experience and community roles               |
+| `/contact`        | Contact: direct channels, call booking and a message form delivered through Resend                                  |
+| `*`               | Not found                                                                                                           |
 
 ## Features
 
