@@ -11,7 +11,7 @@ const STORAGE_KEY = "sound";
 
 export function SoundProvider({ children }: { children: ReactNode }) {
   const [enabled, setEnabled] = useState(
-    () => localStorage.getItem(STORAGE_KEY) === "on"
+    () => localStorage.getItem(STORAGE_KEY) !== "off"
   );
 
   const play = useCallback(

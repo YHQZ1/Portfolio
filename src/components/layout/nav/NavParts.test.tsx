@@ -29,8 +29,8 @@ describe("Navbar controls", () => {
     fireEvent.click(screen.getAllByLabelText("Switch to dark theme")[0]);
     expect(screen.getAllByLabelText("Switch to light theme")).toHaveLength(2);
 
-    fireEvent.click(screen.getAllByLabelText("Turn sound on")[0]);
-    expect(screen.getAllByLabelText("Turn sound off")).toHaveLength(2);
+    fireEvent.click(screen.getAllByLabelText("Turn sound off")[0]);
+    expect(screen.getAllByLabelText("Turn sound on")).toHaveLength(2);
   });
 
   it("animates the icons after a change, not on load", () => {

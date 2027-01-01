@@ -97,7 +97,18 @@ describe("sound", () => {
     vi.unstubAllGlobals();
   });
 
-  it("is off by default and makes no noise until it is turned on", async () => {
+  it("is on by default", async () => {
+    const user = userEvent.setup();
+    renderProbe();
+
+    expect(screen.getByRole("button", { name: "on" })).toBeTruthy();
+
+    await user.click(screen.getByRole("button", { name: "fail" }));
+    expect(created.oscillators).toBe(1);
+  });
+
+  it("stays off and silent when it was turned off last time", async () => {
+    localStorage.setItem("sound", "off");
     const user = userEvent.setup();
     renderProbe();
 
@@ -107,18 +118,18 @@ describe("sound", () => {
     expect(created.oscillators).toBe(0);
   });
 
-  it("turns on, confirms with a sound and remembers the choice", async () => {
+  it("turns off, back on with a sound, and remembers the choice", async () => {
     const user = userEvent.setup();
     renderProbe();
 
-    await user.click(screen.getByRole("button", { name: "off" }));
-
-    expect(screen.getByRole("button", { name: "on" })).toBeTruthy();
-    expect(localStorage.getItem("sound")).toBe("on");
-    expect(created.oscillators).toBeGreaterThan(0);
-
     await user.click(screen.getByRole("button", { name: "on" }));
     expect(localStorage.getItem("sound")).toBe("off");
+    expect(created.oscillators).toBe(0);
+
+    await user.click(screen.getByRole("button", { name: "off" }));
+
+    expect(localStorage.getItem("sound")).toBe("on");
+    expect(created.oscillators).toBeGreaterThan(0);
   });
 
   it("starts on when it was left on last time", () => {
