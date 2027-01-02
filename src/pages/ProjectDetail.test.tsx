@@ -31,7 +31,7 @@ describe("project page", () => {
 
       for (const name of [
         "The problem",
-        "Targets",
+        caseStudies[slug].measured ? "Results" : "Targets",
         "System design",
         "Tech stack",
         "Decisions",

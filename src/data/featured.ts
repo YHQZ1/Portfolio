@@ -1,4 +1,4 @@
-export const FEATURED_PROJECTS = ["provenance", "kprobe", "esx", "hatch"];
+export const FEATURED_PROJECTS = ["provenance", "kprobe", "openbell", "hatch"];
 
 export const FEATURED_SKILLS = [
   "Go",

@@ -68,7 +68,7 @@ describe("returning from a project", () => {
   });
 
   it("renders every selected project", () => {
-    for (const slug of ["kprobe", "esx", "provenance", "hatch"]) {
+    for (const slug of ["kprobe", "openbell", "provenance", "hatch"]) {
       const view = render(
         <MemoryRouter initialEntries={[`/projects/${slug}`]}>
           <Routes>

@@ -67,123 +67,109 @@ const Waterfall = () => (
   </>
 );
 
-const ASKS = [
-  ["101.45", 230],
-  ["101.40", 180],
-  ["101.35", 140],
-  ["101.30", 95],
-  ["101.25", 55],
+const SELL = "#e5832a";
+
+const BOOK = [
+  ["101.20", "101.21", 60, 45],
+  ["101.19", "101.22", 85, 70],
+  ["101.18", "101.23", 110, 120],
+  ["101.17", "101.24", 150, 135],
+  ["101.16", "101.25", 135, 180],
+  ["101.15", "101.26", 190, 165],
+  ["101.14", "101.27", 215, 200],
 ] as const;
 
-const BIDS = [
-  ["101.15", 65],
-  ["101.10", 100],
-  ["101.05", 155],
-  ["101.00", 190],
-  ["100.95", 240],
-] as const;
-
-function Level({
-  price,
-  width,
-  y,
-  bid = false,
-  best = false,
-}: {
-  price: string;
-  width: number;
-  y: number;
-  bid?: boolean;
-  best?: boolean;
-}) {
-  const d = bid ? `M250 ${y}h-${width}` : `M350 ${y}h${width}`;
-
-  return (
-    <g>
-      <path
-        d={d}
-        strokeWidth="22"
-        className={bid ? "stroke-(--accent)" : ""}
-        opacity={best ? 0.55 : bid ? 0.25 : 0.16}
-      />
-      {best && (
-        <Flow d={bid ? `M10 ${y}H250` : `M590 ${y}H350`} seconds={2.4} />
-      )}
-      <text
-        x="300"
-        y={y + 4}
-        textAnchor="middle"
-        className="fill-current font-mono text-xs"
-        stroke="none"
-      >
-        {price}
-      </text>
-    </g>
-  );
-}
+const REPLICAS = ["leader", "follower", "follower"];
 
 const OrderBook = () => (
   <>
-    <text x="10" y="14" className="fill-current text-xs" stroke="none">
-      bids
-    </text>
-    <text
-      x="590"
-      y="14"
-      textAnchor="end"
-      className="fill-current text-xs"
-      stroke="none"
-    >
-      asks
-    </text>
-    {ASKS.map(([price, width], i) => (
-      <Level
-        key={price}
-        price={price}
-        width={width}
-        y={40 + i * 32}
-        best={i === ASKS.length - 1}
-      />
-    ))}
-    <path d="M0 200H600M0 244H600" opacity="0.5" />
-    <rect
-      x="232"
-      y="200"
-      width="136"
-      height="44"
-      className="fill-(--accent)"
-      stroke="none"
-      opacity="0.16"
-    />
-    <text
-      x="300"
-      y="228"
-      textAnchor="middle"
-      className="fill-fg font-mono text-base"
-      stroke="none"
-    >
-      101.20
-    </text>
-    <circle
-      cx="216"
-      cy="222"
-      r="5"
-      className="fill-(--accent) motion-safe:animate-pulse"
-      stroke="none"
-    />
-    <text x="392" y="227" className="fill-current text-xs" stroke="none">
-      matched
-    </text>
-    {BIDS.map(([price, width], i) => (
-      <Level
-        key={price}
-        price={price}
-        width={width}
-        y={272 + i * 32}
-        bid
-        best={i === 0}
-      />
-    ))}
+    <g className="text-xs">
+      <text x="10" y="14" className="fill-current" stroke="none">
+        BRASSOWL
+      </text>
+      <text
+        x="262"
+        y="14"
+        textAnchor="end"
+        className="fill-(--accent)"
+        stroke="none"
+      >
+        Buyers
+      </text>
+      <text x="338" y="14" className="fill-(--sell)" stroke="none">
+        Sellers
+      </text>
+    </g>
+    {BOOK.map(([bid, ask, bought, sold], i) => {
+      const y = 48 + i * 38;
+      const best = i === 0;
+
+      return (
+        <g key={bid}>
+          <path
+            d={`M230 ${y}h-${bought}`}
+            strokeWidth="26"
+            className="stroke-(--accent)"
+            opacity={best ? 0.65 : 0.24}
+          />
+          <path
+            d={`M370 ${y}h${sold}`}
+            strokeWidth="26"
+            className="stroke-(--sell)"
+            opacity={best ? 0.65 : 0.24}
+          />
+          <text
+            x="266"
+            y={y + 4}
+            textAnchor="middle"
+            className="fill-(--accent) font-mono text-xs"
+            stroke="none"
+          >
+            {bid}
+          </text>
+          <text
+            x="334"
+            y={y + 4}
+            textAnchor="middle"
+            className="fill-(--sell) font-mono text-xs"
+            stroke="none"
+          >
+            {ask}
+          </text>
+        </g>
+      );
+    })}
+    <Flow d="M10 48H230" seconds={2.4} />
+    <g style={{ ["--accent" as string]: SELL }}>
+      <Flow d="M590 48H370" seconds={2.8} />
+    </g>
+    <path d="M10 324H590" opacity="0.5" />
+    <path d="M100 372H500" strokeDasharray="3 5" />
+    <Flow d="M100 372H500" seconds={3.2} />
+    {REPLICAS.map((role, i) => {
+      const x = 100 + i * 200;
+      const leader = i === 0;
+
+      return (
+        <g key={x}>
+          <circle
+            cx={x}
+            cy="372"
+            r="7"
+            className={leader ? "fill-(--accent)" : "fill-bg"}
+          />
+          <text
+            x={x}
+            y="400"
+            textAnchor="middle"
+            className={leader ? "fill-fg text-xs" : "fill-current text-xs"}
+            stroke="none"
+          >
+            {role}
+          </text>
+        </g>
+      );
+    })}
   </>
 );
 
@@ -266,7 +252,7 @@ const Sorting = () => (
 
 const ART: Record<string, { accent: string; Art: () => ReactNode }> = {
   kprobe: { accent: "#f29f0f", Art: Waterfall },
-  esx: { accent: "#02a3e0", Art: OrderBook },
+  openbell: { accent: "#4c95f0", Art: OrderBook },
   provenance: { accent: "#468a4a", Art: Sorting },
   hatch: { accent: "#a78bfa", Art: Stack },
 };
@@ -288,7 +274,7 @@ export default function HeroArt({
       fill="none"
       stroke="currentColor"
       className={`text-faint ${className}`}
-      style={{ ["--accent" as string]: art.accent }}
+      style={{ ["--accent" as string]: art.accent, ["--sell" as string]: SELL }}
     >
       <art.Art />
     </svg>

@@ -113,20 +113,30 @@ const Recorder = () => (
   </>
 );
 
+const shade = (color: string) =>
+  `color-mix(in srgb, ${color}, black var(--c-accent-shade))`;
+
+const LEVELS = [40, 30, 20, 10, 10, 20, 30, 40];
+
+const level = (h: number, i: number) => (
+  <Box key={i} x={i} y={0} w={0.7} d={1.5} h={h} lit={i === 3 || i === 4} />
+);
+
 const OrderBook = () => (
   <>
-    {[40, 30, 20, 10, 10, 20, 30, 40].map((h, i) => (
-      <Box key={i} x={i} y={0} w={0.7} d={1.5} h={h} lit={i === 3 || i === 4} />
-    ))}
+    {LEVELS.slice(0, 4).map(level)}
     <Wire d={line([0, 2.4], [3.85, 2.4])} seconds={2.8} />
-    <Wire d={line([7.7, 2.4], [3.85, 2.4])} seconds={2.8} />
+    <g style={{ color: shade("#e5832a") }}>
+      {LEVELS.slice(4).map((h, i) => level(h, i + 4))}
+      <Wire d={line([7.7, 2.4], [3.85, 2.4])} seconds={2.8} />
+    </g>
   </>
 );
 
 const ACCENTS: Record<string, string> = {
   provenance: "#468a4a",
   kprobe: "#f29f0f",
-  esx: "#02a3e0",
+  openbell: "#4c95f0",
   hatch: "#c4b5fd",
 };
 
@@ -161,7 +171,7 @@ const DRAWINGS: Record<string, { viewBox: string; Drawing: () => ReactNode }> =
     provenance: { viewBox: "-60 -36 186 118", Drawing: Invoice },
     kprobe: { viewBox: "-70 -60 140 104", Drawing: Recorder },
     hatch: { viewBox: "-52 -40 188 140", Drawing: Deploy },
-    esx: { viewBox: "-44 -44 172 132", Drawing: OrderBook },
+    openbell: { viewBox: "-44 -44 172 132", Drawing: OrderBook },
   };
 
 export default function ProjectDrawing({
@@ -183,7 +193,7 @@ export default function ProjectDrawing({
       stroke="currentColor"
       className={className}
       style={{
-        ["--accent" as string]: `color-mix(in srgb, ${ACCENTS[slug]}, black var(--c-accent-shade))`,
+        ["--accent" as string]: shade(ACCENTS[slug]),
       }}
     >
       <drawing.Drawing />

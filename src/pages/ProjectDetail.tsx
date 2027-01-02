@@ -43,20 +43,27 @@ const CELL = "border-r border-b border-line p-6 sm:p-7";
 
 function Section({
   index,
+  label,
   aside,
   children,
 }: {
   index: number;
+  label?: string;
   aside?: string;
   children: ReactNode;
 }) {
-  const { id, label } = SECTIONS[index];
+  const { id, label: fallback } = SECTIONS[index];
+  const heading = label ?? fallback;
 
   return (
-    <section id={id} aria-label={label} className="scroll-mt-32 pt-16 sm:pt-24">
+    <section
+      id={id}
+      aria-label={heading}
+      className="scroll-mt-32 pt-16 sm:pt-24"
+    >
       <div className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mb-10">
         <h2 className="text-3xl leading-[1.15] font-light tracking-tight text-fg sm:text-[44px]">
-          {label}
+          {heading}
         </h2>
         <span
           aria-hidden="true"
@@ -175,7 +182,13 @@ export default function ProjectDetail() {
 
         <Hero project={project} study={study} />
 
-        <CategoryNav categories={SECTIONS} />
+        <CategoryNav
+          categories={SECTIONS.map((section) =>
+            section.id === "targets" && study.measured
+              ? { ...section, label: "Results" }
+              : section
+          )}
+        />
 
         <Section index={0}>
           <p className="max-w-4xl text-xl leading-[1.7] font-light text-fg sm:text-[28px] sm:leading-[1.6]">
@@ -191,7 +204,11 @@ export default function ProjectDetail() {
           </ul>
         </Section>
 
-        <Section index={1} aside="Design goals, not yet measured">
+        <Section
+          index={1}
+          label={study.measured ? "Results" : undefined}
+          aside={study.measured ?? "Design goals, not yet measured"}
+        >
           <dl className={`${CELLS} grid-cols-2 lg:grid-cols-4`}>
             {study.targets.map(({ value, label }) => (
               <div

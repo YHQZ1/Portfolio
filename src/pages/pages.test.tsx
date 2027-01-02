@@ -83,7 +83,7 @@ describe("Home", () => {
     expect(hrefs().filter((href) => href?.startsWith("/projects/"))).toEqual([
       "/projects/provenance",
       "/projects/kprobe",
-      "/projects/esx",
+      "/projects/openbell",
       "/projects/hatch",
     ]);
     expect(screen.queryByText("Smaller Builds")).toBeNull();
@@ -109,7 +109,7 @@ describe("Projects", () => {
     for (const heading of ["Selected Work", "Smaller Builds", "Activity"]) {
       expect(screen.getByRole("heading", { name: heading })).toBeTruthy();
     }
-    for (const slug of ["kprobe", "esx", "provenance", "hatch"]) {
+    for (const slug of ["kprobe", "openbell", "provenance", "hatch"]) {
       expect(hrefs()).toContain(`/projects/${slug}`);
     }
 

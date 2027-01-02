@@ -8,14 +8,8 @@ export interface StackStory {
 export const STACK_STORIES: Record<string, StackStory> = {
   Go: {
     why: "My first pick when a system has many things happening at once.",
-    tags: ["Microservices", "Concurrency", "gRPC", "Kafka"],
+    tags: ["Concurrency", "gRPC", "Kafka"],
     uses: [
-      {
-        slug: "esx",
-        project: "ESX",
-        lead: "8 services",
-        what: "that take an order from intake to settlement, talking over Kafka and gRPC.",
-      },
       {
         slug: "kprobe",
         project: "kprobe",
@@ -36,8 +30,8 @@ export const STACK_STORIES: Record<string, StackStory> = {
       },
     ],
     path: {
-      label: "An order through ESX",
-      steps: ["Order", "Risk", "Match", "Clear", "Settle"],
+      label: "A deploy through Hatch",
+      steps: ["Push", "Build", "Ship", "Run"],
     },
   },
   Redis: {
@@ -68,12 +62,6 @@ export const STACK_STORIES: Record<string, StackStory> = {
     why: "When services shouldn't have to wait on each other, I put a log between them.",
     tags: ["Event streaming", "Async services"],
     uses: [
-      {
-        slug: "esx",
-        project: "ESX",
-        lead: "Service to service",
-        what: "is how the parts of the exchange talk.",
-      },
       {
         slug: "kprobe",
         project: "kprobe",
@@ -143,10 +131,10 @@ export const STACK_STORIES: Record<string, StackStory> = {
     tags: ["Transactions", "Ledgers"],
     uses: [
       {
-        slug: "esx",
-        project: "ESX",
-        lead: "One database per service",
-        what: "with an atomic double-entry ledger.",
+        slug: "openbell",
+        project: "Openbell",
+        lead: "Accounts and logins",
+        what: "for its web service, kept off the trading path.",
       },
       {
         slug: "hatch",
@@ -193,6 +181,12 @@ export const STACK_STORIES: Record<string, StackStory> = {
         project: "kprobe",
         lead: "eBPF probes",
         what: "written with Aya, from kernel to userspace.",
+      },
+      {
+        slug: "openbell",
+        project: "Openbell",
+        lead: "An exchange core",
+        what: "with its own Raft replication across three copies.",
       },
       {
         slug: "bumper",

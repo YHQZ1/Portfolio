@@ -1,4 +1,11 @@
 {
+  "redirects": [
+    {
+      "source": "/projects/esx",
+      "destination": "/projects/openbell",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/).*)",

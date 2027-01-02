@@ -18,7 +18,7 @@ export default function ProjectShowcase({ projects }: { projects: Project[] }) {
             />
             <div className="mt-6 flex flex-1 flex-col">
               <h3 className="text-xl leading-[1.3] font-extralight tracking-tight text-fg sm:text-2xl">
-                {project.title.split(" | ")[0]}
+                {project.title}
               </h3>
               <p className="mx-auto mt-3 max-w-md text-sm leading-[1.8] text-muted">
                 {project.summary}

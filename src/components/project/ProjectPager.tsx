@@ -9,7 +9,6 @@ function PagerLink({
   direction: "previous" | "next";
 }) {
   const isNext = direction === "next";
-  const [name, short] = project.title.split(" | ");
 
   return (
     <Link
@@ -26,8 +25,7 @@ function PagerLink({
         </span>
       </span>
       <span className="text-3xl leading-[1.15] font-extralight tracking-tight text-balance text-fg sm:text-4xl lg:text-5xl">
-        {name}
-        {short && <span className="ml-3 text-faint">{short}</span>}
+        {project.title}
       </span>
       <span className="max-w-sm text-xs leading-[1.7] text-faint">
         {project.tags.join(" · ")}

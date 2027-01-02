@@ -81,9 +81,7 @@ export default function Home() {
                         className="size-7"
                       />
                     )}
-                    <span className="link-line">
-                      {project.title.split(" | ")[0]}
-                    </span>
+                    <span className="link-line">{project.title}</span>
                   </span>
                   <span className="mt-2 block text-xs leading-relaxed text-muted sm:text-sm">
                     {project.tagline}

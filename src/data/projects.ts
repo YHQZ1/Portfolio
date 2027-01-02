@@ -39,18 +39,19 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "esx",
-    title: "Escrow Stock Exchange | ESX",
+    slug: "openbell",
+    title: "Openbell",
     category: "selected",
     summary:
-      "A securities exchange built from scratch: FIX order intake, price-time matching, central clearing and atomic settlement across eight Go microservices.",
-    tagline: "A stock exchange built from scratch in eight Go services.",
-    tags: ["Distributed Systems", "FinTech", "Event-Driven Architecture"],
-    github: "https://github.com/YHQZ1/esx",
+      "A Nasdaq-style stock exchange core in Rust: price-time matching, Nasdaq's own message formats, and three replicated copies that survive losing any one.",
+    tagline: "A stock exchange in Rust that survives losing a machine.",
+    tags: ["Rust", "Distributed Systems", "FinTech"],
+    github: "https://github.com/YHQZ1/openbell",
     live: null,
+    status: "In development",
     logo: {
-      light: "/projects/esx.webp",
-      dark: "/projects/esx.webp",
+      light: "/projects/openbell-light.svg",
+      dark: "/projects/openbell-dark.svg",
     },
   },
   {
