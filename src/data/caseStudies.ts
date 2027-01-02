@@ -509,7 +509,7 @@ export const caseStudies: Record<string, CaseStudy> = {
           row: 1,
           title: "Order gateway",
           lines: ["OUCH over", "SoupBinTCP"],
-          icon: "Rust",
+          icon: "ITCH, OUCH and SoupBinTCP",
         },
         {
           id: "web",
@@ -517,7 +517,7 @@ export const caseStudies: Record<string, CaseStudy> = {
           row: 2,
           title: "Web service",
           lines: ["GitHub login,", "accounts in Postgres"],
-          icon: "PostgreSQL",
+          icon: "Axum",
         },
         {
           id: "followers",
@@ -525,7 +525,7 @@ export const caseStudies: Record<string, CaseStudy> = {
           row: 0,
           title: "Two followers",
           lines: ["Full copies,", "ready to lead"],
-          icon: "Rust",
+          icon: "Raft",
         },
         {
           id: "sequencer",
@@ -610,7 +610,7 @@ export const caseStudies: Record<string, CaseStudy> = {
           row: 2,
           title: "Fuzz and coverage",
           lines: ["Random input into", "the parsers"],
-          icon: "Rust",
+          icon: "Cargo",
         },
         {
           id: "sim",
@@ -665,30 +665,43 @@ export const caseStudies: Record<string, CaseStudy> = {
     stack: [
       {
         name: "Rust",
-        why: "No garbage collector pauses, and one protocol library shared by every program.",
+        why: "The exchange, bots and services. No garbage collector pauses, and one protocol library shared by every program.",
       },
       {
-        name: "TypeScript",
-        why: "The terminal and the pages, typed end to end.",
+        name: "Raft",
+        why: "Written from scratch. An order is confirmed only after two of three copies have saved it.",
       },
       {
-        name: "ReactJS",
-        why: "Order book, price chart, depth heatmap and portfolio in the browser.",
+        name: "ITCH, OUCH and SoupBinTCP",
+        why: "Nasdaq's published formats for market data, orders and connections.",
       },
-      { name: "WebSockets", why: "Pushes the live market to the terminal." },
+      {
+        name: "Tokio",
+        why: "Runs the async networking in the live market data service and the website's backend.",
+      },
+      {
+        name: "Axum",
+        why: "Serves the website's backend requests and WebSocket connections.",
+      },
+      { name: "WebSockets", why: "Push the live market to the browser." },
       {
         name: "PostgreSQL",
-        why: "Accounts and logins only. It stays off the trading path.",
+        why: "People, logins and bot keys only. Orders and balances live in the exchange's own log.",
       },
       {
-        name: "GitHub",
-        why: "Sign in to get play money and a key for your own bot.",
+        name: "React",
+        why: "Order book, portfolio, and charts drawn on Canvas without a chart library.",
       },
+      { name: "TypeScript", why: "Type-checks the whole web app." },
+      {
+        name: "Cargo",
+        why: "Builds the Rust workspace and runs its tests, including proptest's random orders and cargo-fuzz's broken messages.",
+      },
+      { name: "Vitest", why: "Tests for every screen." },
       {
         name: "GitHub Actions",
-        why: "Formatting, lints, unused code, licences, tests and fuzzing on every change.",
+        why: "Formatting, lints, unused dependencies, licences, tests and fuzzing on every change.",
       },
-      { name: "Vitest", why: "Tests for the terminal and the pages." },
     ],
     decisions: [
       {

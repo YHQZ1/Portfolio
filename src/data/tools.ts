@@ -135,6 +135,16 @@ export const toolsAndWorkflow: Tool[] = [
     ],
   },
   {
+    name: "Cargo",
+    group: "Packaging & Build",
+    logo: "/skills/cargo.webp",
+    category: [
+      "Rust Workspaces",
+      "Dependency Management",
+      "Build & Test Runner",
+    ],
+  },
+  {
     name: "Turborepo",
     group: "Packaging & Build",
     logo: "/skills/turborepo.webp",

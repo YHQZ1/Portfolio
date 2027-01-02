@@ -15,5 +15,11 @@ for (const entry of [...skills, ...toolsAndWorkflow]) {
   });
 }
 
+registry.set("react", registry.get("reactjs")!);
+registry.set("itch, ouch and soupbintcp", { logo: "/skills/nasdaq.webp" });
+
+registry.set("tokio", registry.get("tokio & axum")!);
+registry.set("axum", registry.get("tokio & axum")!);
+
 export const getLogo = (name: string): LogoSource | undefined =>
   registry.get(name.toLowerCase());
